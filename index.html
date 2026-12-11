@@ -838,6 +838,7 @@ input,textarea,select{font-family:inherit;}
   line-height:1.45;
   color:var(--ink);
 }
+.creator-card .travel-disclosure{margin-top:20px}
 .creator-card p{
   margin:0;
   color:var(--ink-soft);
@@ -1308,6 +1309,63 @@ input,textarea,select{font-family:inherit;}
 /* Unlimited-reward cards show actual recorded spending without a misleading limit bar */
 .lulu-rewards-unlimited-spend{margin-top:8px;color:#2E7066;font-size:14px;font-weight:600;line-height:1.6}
 .lulu-rewards-unlimited-spend strong{font-size:14px;font-variant-numeric:tabular-nums}
+
+/* Home-screen guide — flight radar layout */
+.plantrip-install{margin:14px 0 20px;padding:12px 15px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);box-shadow:none}
+.plantrip-install summary{display:block;cursor:pointer;list-style:none}
+.plantrip-install summary::-webkit-details-marker{display:none}
+.plantrip-install summary:focus-visible{outline:2px solid var(--brass);outline-offset:4px;border-radius:5px}
+.ri-heading{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:700}
+.ri-heading .ri-chevron{margin-left:auto;transition:transform .2s}
+.plantrip-install[open] .ri-chevron{transform:rotate(180deg)}
+.plantrip-install svg{width:22px;height:22px;fill:none;stroke:var(--brass);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.ri-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:12px}
+.ri-step{display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;font-size:12px;color:var(--ink-soft);line-height:1.5}
+.ri-guide{border-top:1px solid var(--line);margin-top:12px;padding-top:10px;font-size:13px;line-height:1.7;color:var(--ink-soft)}
+.ri-guide p{margin:5px 0 9px}.ri-guide strong{color:var(--ink)}
+
+ .ov .ov-nav{position:static;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible;align-items:stretch}
+ .ov .ov-nav button{white-space:normal;text-align:center;min-width:0;padding:7px 4px;font-size:clamp(11px,2.8vw,13px);overflow-wrap:anywhere}
+ .ov-row,.ov-row .ov-title{font-size:13px}.ov-row .ov-title{font-weight:550}
+ .ov-hero .trip-title-input:focus{border-bottom-color:transparent}
+ .ov-return{font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--white);color:var(--ink)}
+ .ov-calendar-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+ .ov-calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+ #overview-dialog .ov-calendar button{text-align:center;padding:7px 0}
+ #overview-dialog .ov-calendar button[aria-pressed=true]{background:var(--ink);color:var(--white)}
+ #overview-dialog button:disabled{opacity:.4;cursor:default}
+
+.ov-hero .th-dates{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);width:min(100%,260px);align-items:center}
+.ov-hero .th-dates .ov-return{display:grid;place-items:center;min-width:0;min-height:40px;padding:6px 3px;font-size:14px;line-height:1.25;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ov-hero .ov-countdown{font-size:11px;line-height:1.3;padding:4px 8px}
+.ov .ov-nav,.ov .ov-days{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible;align-items:stretch;gap:6px}
+.ov .ov-nav button,.ov .ov-days button{box-sizing:border-box;display:grid;place-items:center;text-align:center;min-width:0;min-height:34px;height:34px;padding:0 2px;white-space:nowrap;font-size:11px;line-height:1.2}
+.ov .ov-row{font-size:12px}
+.ov .ov-row .ov-title{font-size:12px;font-weight:550;line-height:1.35;padding:5px 7px}
+#overview-dialog:focus{outline:none}
+#overview-dialog .ov-formgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#overview-dialog .ov-formgrid label{min-width:0}
+#overview-dialog .ov-formgrid input{box-sizing:border-box;max-width:100%;min-width:0}
+#overview-dialog input:is([type=date],[type=time]){-webkit-appearance:none;appearance:none}
+#overview-dialog input:is([type=date],[type=time])::-webkit-date-and-time-value{text-align:left}
+@media(max-width:480px){.ov .ov-nav,.ov .ov-days{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+.travel-recommendations,.ov-feedback{min-width:0;overflow-wrap:anywhere}
+.travel-recommendations{display:grid;justify-items:start;gap:7px;margin:10px 0 0}
+.travel-link,.travel-copy .travel-link{display:inline-block;max-width:100%;box-sizing:border-box;background:var(--white);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:7px 10px;font:inherit;font-size:13px;line-height:1.4;white-space:normal;text-decoration:none;cursor:pointer}
+.travel-copy{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.travel-copy code{-webkit-user-select:text;user-select:text}
+.travel-copy-status:empty{display:none}
+.ov-feedback{margin-top:18px;padding:14px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card)}
+.ov-feedback h3{margin:8px 0}
+.ov-feedback ol{padding-inline-start:22px;font-size:14px}
+.ov-feedback{line-height:1.75}
+.ov-feedback li+li{margin-top:14px}
+.ov-feedback h3{line-height:1.45}
+.ov-feedback .travel-link{margin-top:4px}
+.ov-feedback-tag,.ov-feedback-note,.travel-disclosure{color:var(--ink-soft)}
+.ov-feedback-note{display:block;margin-top:8px}
+@media(max-width:360px){.ov .ov-nav,.ov .ov-days{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <style id="lulu-rewards-addon">.lulu-rewards-details p.lulu-rewards-need-text{line-height:1.55!important;margin-top:3px!important;margin-bottom:10px!important}.lulu-rewards{background:#fffaf0;border:1px solid #dec784;border-radius:14px;padding:13px;margin:12px 0;color:#243b47;font-size:12px}.lulu-rewards-title{font-weight:800;font-size:16px;display:flex;justify-content:space-between;margin-bottom:10px}.lulu-rewards-picker{background:white;border:1px solid #ddd0a7;border-radius:10px;padding:10px;margin-bottom:12px}.lulu-rewards-picker summary,.lulu-rewards-card summary{cursor:pointer;color:#2f756d;font-weight:700}.lulu-rewards-catalog{max-height:260px;overflow:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:5px;margin-top:9px}.lulu-rewards-catalog label{display:flex;gap:7px;align-items:center;padding:6px;border-bottom:1px solid #eee4cc}.lulu-rewards-catalog input,.lulu-rewards-register input{width:auto;flex:none}.lulu-rewards-catalog small{display:block;color:#71808b}.lulu-rewards-card{background:#fff;border:1px solid #e5dac1;border-radius:11px;padding:12px;margin:9px 0}.lulu-rewards-card-head{display:flex;align-items:center;justify-content:space-between;gap:6px}.lulu-rewards-card-head button{font-size:11px;color:#9a493b;background:#fff0ed;border:0;padding:5px 9px;border-radius:8px;cursor:pointer}.lulu-rewards-card small,.lulu-rewards-foot{font-size:11px;line-height:1.6;color:#697987}.lulu-rewards-stats{margin:9px 0;line-height:2}.lulu-rewards-stats input{width:100px;max-width:28%;padding:5px;border:1px solid #ddd0a7;border-radius:6px}.lulu-rewards-bar{height:8px;border-radius:20px;background:#ede4ce;overflow:hidden;margin:8px 0}.lulu-rewards-bar i{display:block;background:#2f756d;height:100%}.lulu-rewards-register{display:flex;align-items:center;gap:6px;margin:10px 0}.lulu-rewards-details{white-space:normal;line-height:1.7;padding:8px 0}.lulu-rewards-details p{margin:3px 0 10px}.lulu-rewards-details a{color:#2f756d}.lulu-rewards-rates{padding:9px;background:#f4eddc;border-radius:9px;margin-bottom:10px}.lulu-rewards-rates label{display:inline-flex;align-items:center;gap:4px;margin:6px}.lulu-rewards-rates input{width:85px;padding:5px}.lulu-rewards-empty{padding:13px;text-align:center;color:#7a827f}.lulu-rewards-foot{display:block;margin-top:10px}.lulu-reward-payment-select{padding:8px;border-radius:8px;border:1px solid #d7c9a8;max-width:100%} .lulu-rewards-catalog label{align-items:flex-start}.lulu-rewards-catalog label>span{min-width:0;flex:1}.lulu-rewards-conditions{margin:5px 0 2px;font-size:11px}.lulu-rewards-conditions summary{color:#2f756d;cursor:pointer;font-weight:700}.lulu-rewards-conditions .lulu-rewards-details{overflow-wrap:anywhere}.lulu-rewards-before{display:flex;align-items:center;gap:8px;flex-wrap:nowrap}.lulu-rewards-before input{flex:0 0 105px;max-width:105px}.lulu-rewards-remaining{display:block}.lulu-rewards-rates label{flex-wrap:wrap}.cat-hint-line>div{display:block;line-height:1.65}  .lulu-rewards-empty{line-height:1.9}.lulu-rewards-foot{line-height:1.95!important;font-size:12px!important}.lulu-rewards-rates-note{font-size:12px;line-height:1.85;margin:5px 0 8px;color:#586b6b}.lulu-rewards-details{background:#f8f3e8;border:1px solid #eee2c9;border-radius:10px;padding:12px 14px!important;margin-top:9px;line-height:1.85}.lulu-rewards-details b{color:#53674f}.lulu-rewards-details p{margin:4px 0 12px}.lulu-rewards-details a{display:inline-block;margin-top:4px}.lulu-rewards-rates label{background:#fffdf8;border-radius:7px;padding:3px 6px} 
 /* Lulu credit rewards: standalone large picker and consistent round FX controls */
@@ -1454,9 +1512,27 @@ input,textarea,select{font-family:inherit;}
 .lulu-rewards-rates-note{line-height:1.7!important}
 @media(max-width:360px){.lulu-rewards-tutorial-steps>div{grid-template-columns:26px minmax(0,1fr)!important;column-gap:7px!important;padding:9px 7px!important}.lulu-rewards-tutorial-steps>div>small{font-size:10px!important}}
 </style>
+
+<style id="lulu-v20-personal-cards">
+.lulu-v20-tabs{display:flex;gap:7px;flex-wrap:wrap;padding:12px 18px;border-bottom:1px solid #eee3cd}.lulu-v20-tabs button{border:1px solid #d7d0b7;background:#fffdf6;border-radius:9px;padding:9px 12px;color:#48695d;font-weight:700;cursor:pointer}.lulu-v20-tabs button.active{background:#e6efe5;border-color:#789e8b;color:#245b48}.lulu-v20-personal-intro{padding:12px 18px;line-height:1.8;font-size:13px;color:#54695e}.lulu-v20-primary{display:block;margin:10px 18px 15px;padding:12px 18px;background:#3f7766;color:white;border:0;border-radius:10px;font-weight:750;cursor:pointer}.lulu-v20-card-actions{display:flex;gap:9px;margin:10px 0}.lulu-v20-card-actions button{border:1px solid #c5d7c8;background:#f4f8f3;border-radius:8px;padding:7px 12px;color:#365e50;cursor:pointer}.lulu-v20-editor{max-width:580px}.lulu-v20-form{overflow:auto;max-height:75vh;padding:12px 18px 24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.lulu-v20-field{display:flex;flex-direction:column;gap:6px;font-size:13px;color:#34594c;font-weight:650;min-width:0}.lulu-v20-field input,.lulu-v20-field textarea{width:100%;box-sizing:border-box;border:1px solid #d4d9c9;border-radius:8px;padding:10px;background:#fff;color:#253b31;font:inherit}.lulu-v20-form .lulu-v20-primary{grid-column:1/-1;margin:8px 0 0}@media(max-width:550px){.lulu-v20-form{grid-template-columns:1fr}.lulu-v20-tabs button{flex:1;padding:9px 5px;font-size:12px}}
+</style>
+
+<style id="all-in-one-daily-overview">
+.ov{margin:0 0 24px;scroll-margin-top:14px;color:var(--ink)}.ov-nav,.ov-days{display:flex;align-items:center;gap:8px;overflow:auto;padding:5px 0 10px;scrollbar-width:thin}.ov-nav{position:sticky;top:0;z-index:3;background:var(--paper)}.ov button,#overview-dialog button,.ov-demo-button{border:1px solid var(--line);background:var(--white);color:var(--ink);border-radius:9px;padding:8px 12px;font:inherit;font-size:13px;font-weight:650;text-align:left;line-height:1.4}.ov button:hover,#overview-dialog button:hover,.ov-demo-button:hover{border-color:var(--brass);background:var(--paper-deep)}.ov-nav button,.ov-days button{border-radius:999px;white-space:nowrap}.ov-nav button:first-child,.ov-days [aria-pressed=true],.ov .ov-primary,#overview-dialog .ov-primary{background:var(--ink);border-color:var(--ink);color:var(--white)}.ov button:focus-visible,#overview-dialog button:focus-visible,#overview-dialog input:focus-visible,#overview-dialog select:focus-visible{outline:2px solid var(--stamp);outline-offset:2px}.ov-board{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:12px}.ov-day{min-width:0;display:flex;flex-direction:column;border:1px solid var(--line);background:var(--card);border-radius:var(--radius);padding:13px}.ov-day h3{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 8px;font-size:14px}.ov-day h3 span,.ov-hero-kicker{padding:4px 9px;border-radius:999px;background:var(--ink);color:var(--white)}.ov-day h3 time{color:var(--ink-soft);font-variant-numeric:tabular-nums}.ov-day-items{flex:1}.ov-day-items>p,.ov-muted,.ov-empty{font-size:13px;color:var(--ink-soft)}.ov-row{display:grid;grid-template-columns:49px minmax(0,1fr);gap:8px;padding:9px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.5}.ov-row>span{font-variant-numeric:tabular-nums;padding-top:4px}.ov-row .ov-title{font-size:14px;font-weight:600;padding:4px 7px;overflow-wrap:anywhere;max-width:100%;white-space:pre-line}.ov-row small,.ov-feature small{display:block;margin:4px 0;color:var(--ink-soft)}.ov-row .ov-warn,#overview-dialog .ov-warn{color:var(--stamp-ink)}.ov-maplink,.ov-transport{font-size:12px}.ov a,#overview-dialog a{color:var(--stamp-ink)}.ov-transport{margin-top:6px;color:var(--ink-soft)}.ov-transport summary{cursor:pointer}.ov-actions{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin-top:10px}.ov-pending{margin:10px 0;padding:10px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card)}.ov-feature,.ov-demo{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:8px 0 12px;padding:12px;border:1px solid var(--line);background:var(--card);border-radius:var(--radius)}.ov-hero{background:radial-gradient(circle at 85% 25%,#ecd39c 0 7%,transparent 7.4%),linear-gradient(160deg,var(--card) 0 68%,var(--paper-deep) 68%);border:1px solid var(--line);border-radius:20px;padding:clamp(15px,4vw,36px);margin-top:12px}.ov-hero .trip-title-input{max-width:100%;width:min(100%,680px);background:transparent;font-size:clamp(25px,5vw,44px);line-height:1.4}.ov-hero .th-row{align-items:flex-end}.ov-countdown{display:inline-block;border-radius:999px;background:var(--stamp);color:#fff;padding:5px 10px;margin:8px 0 0;font-size:13px}.ov-hero small{display:block;margin-top:7px;color:var(--ink-soft)}.cat-card[data-cat]{scroll-margin-top:54px}.ov-rental-add{margin:10px}.ov-rental-add button,.ov-source-button{border:1px solid var(--line);background:var(--white);border-radius:8px;padding:6px 10px;color:var(--ink);font:inherit;font-size:13px}#overview-dialog{width:min(650px,calc(100% - 24px));max-height:88dvh;overflow:auto;padding:20px;border:1px solid var(--line);border-radius:16px;color:var(--ink);background:var(--card)}#overview-dialog::backdrop{background:#1b2a4a9e}#overview-dialog h2{margin:0 0 12px}#overview-dialog label{display:block;margin:7px 0}#overview-dialog input:not([type=checkbox]),#overview-dialog select{font:inherit;display:block;width:100%;min-width:0;margin-top:4px;padding:9px;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:var(--white)}.ov-formgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ov-sticky{position:sticky;bottom:-20px;padding:10px 0;background:var(--card);border-top:1px solid var(--line)}.ov-map{height:190px;position:relative;overflow:hidden;border-radius:12px;background:#e3e9ef}.ov-map:before{content:"";position:absolute;inset:6% 26%;background:#dbc99b;clip-path:polygon(87% 0,100% 6%,91% 24%,77% 28%,76% 45%,60% 49%,46% 72%,37% 72%,31% 93%,2% 100%,0 82%,26% 70%,39% 47%,56% 36%,64% 16%)}#overview-dialog .ov-pin,.ov-airport{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);border-radius:999px;padding:3px 7px;font-size:12px}.ov-airport{left:14%;top:77%;background:var(--paper-deep)}.ov-refgrid{display:grid;gap:8px}.ov-refgrid small,.ov-option small{display:block;color:var(--ink-soft)}.ov-region h3{font-size:14px;background:var(--ink);color:white;width:fit-content;border-radius:999px;padding:4px 10px}.ov-option{padding:6px 0;border-bottom:1px solid var(--line)}#overview-dialog [hidden]{display:none!important}
+@media(max-width:500px){.ov-feature,.ov-demo{align-items:flex-start;flex-direction:column}.ov-day{padding:11px}.ov-formgrid{gap:5px}.ov-hero .th-row{display:block}}
+</style>
+<!-- Google Analytics 4：不使用 GTM，追蹤工具造訪與建立行程事件 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WQ3EJKZK5N"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-WQ3EJKZK5N');
+</script>
 </head>
 <body>
 <div id="app"></div>
+<dialog id="overview-dialog" tabindex="-1" autofocus aria-label="旅行行程設定"><div id="overview-dialog-body"></div></dialog>
 
 
 <!-- Luluplore Mini Creator Card -->
@@ -1471,6 +1547,7 @@ input,textarea,select{font-family:inherit;}
       <a class="creator-card-btn primary" href="https://luluplore.com/" target="_blank" rel="noopener noreferrer">🌏 逛逛 Luluplore →</a>
       <a class="creator-card-btn secondary" href="https://luluplore.com/product/lulu-coffee/" target="_blank" rel="noopener noreferrer">☕ 請 Lulu 喝咖啡 →</a>
     </div>
+    <p class="travel-disclosure">本工具完全免費提供使用<br>部分國外交通、行程體驗與網卡按鈕包含聯盟行銷或好友推薦連結，透過連結預訂不會增加你的費用，卻能支持 Lulu 持續免費維護並開發更多旅遊區域的實走路線功能</p>
   </div>
 </section>
 
@@ -1550,7 +1627,7 @@ const CATS = [
   {id:'flight', label:'機票', icon:'✈️', type:'checklist', hint:'例：10/1 台北→東京：BR198 長榮 09:00 - 13:25'},
   {id:'stay', label:'住宿', icon:'🏨', type:'checklist', hint:'例：東京大飯店 10/5-10/9 訂單號 123456'},
   {id:'visa', label:'簽證／電子入境', icon:'🛂', type:'checklist', hint:'例：填寫 Visit Japan Web / 護照影本預備'},
-  {id:'insurance', label:'保險', icon:'🛡️', type:'checklist', hint:'例：富邦旅平險＋不便險（保單號碼）'},
+  {id:'insurance', label:'保險', icon:'🛡️', type:'checklist', hint:'例：富邦旅平險+不便險（保單號碼）'},
   {id:'sim', label:'手機網路', icon:'📶', type:'checklist', hint:'例：eSIM 每日 2GB / 隨身 WiFi 機'},
   {id:'exchange', label:'換匯', icon:'💱', type:'exchange', hint:'例：台灣銀行提領 50,000 日圓'},
   {id:'packing', label:'行李準備清單', icon:'🧳', type:'checklist', hint:'例：轉接頭、常備藥、充電線'},
@@ -1647,6 +1724,8 @@ function categorySuggestions(trip){
 
 function uid(){ return Math.random().toString(36).slice(2,10) + Date.now().toString(36); }
 
+const LUGGAGE_SCALE = { text: '行李秤', note: '電池要隨身', subgroup: '雜物' };
+
 const DEFAULT_PACKING_STRUCTURE = [
   {
     subgroup: '盥洗用具',
@@ -1666,7 +1745,7 @@ const DEFAULT_PACKING_STRUCTURE = [
   },
   {
     subgroup: '雜物',
-    items: ['室內拖鞋', '抽取式衛生紙', '充電線包', '轉接頭', '小剪刀', '泡泡紙(包液體用)', '吹風機', '雨傘', '輕便雨衣', '快煮壺/鍋', '泡麵', '暖暖包', '禦寒衣物']
+    items: ['行李秤', '室內拖鞋', '抽取式衛生紙', '充電線包', '轉接頭', '小剪刀', '泡泡紙(包液體用)', '吹風機', '雨傘', '輕便雨衣', '快煮壺/鍋', '泡麵', '暖暖包', '禦寒衣物']
   },
   {
     subgroup: '證件/文件',
@@ -1686,10 +1765,10 @@ function emptyCategories(){
       const items = [];
       DEFAULT_PACKING_STRUCTURE.forEach(group => {
         group.items.forEach(text => {
-          items.push({ id: uid(), text, checked: false, note: '', link: '', subgroup: group.subgroup });
+          items.push({ id: uid(), text, checked: false, note: text===LUGGAGE_SCALE.text?LUGGAGE_SCALE.note:'', link: '', subgroup: group.subgroup });
         });
       });
-      o[c.id] = { subgroups, items };
+      o[c.id] = { subgroups, items, luggageScaleAdded: true };
     } else if(c.id === 'shopping'){
       o[c.id] = {
         subgroups: [],
@@ -1716,11 +1795,18 @@ function ensureCategories(cats){
           const defaultItems = [];
           DEFAULT_PACKING_STRUCTURE.forEach(group => {
             group.items.forEach(text => {
-              defaultItems.push({ id: uid(), text, checked:false, note:'', link:'', subgroup:'' });
+              defaultItems.push({ id: uid(), text, checked:false, note:text===LUGGAGE_SCALE.text?LUGGAGE_SCALE.note:'', link:'', subgroup:text===LUGGAGE_SCALE.text?LUGGAGE_SCALE.subgroup:'' });
             });
           });
           base[c.id].items = defaultItems;
           base[c.id].packingDefaultsAdded = true;
+        }
+        const packing=base[c.id];
+        if(!packing.luggageScaleAdded){
+          if(!packing.items.some(item=>item.text?.trim()===LUGGAGE_SCALE.text)&&packing.subgroups.includes(LUGGAGE_SCALE.subgroup)){
+            packing.items.push({ id: uid(), checked:false, link:'', ...LUGGAGE_SCALE });
+          }
+          packing.luggageScaleAdded=true;
         }
       }
     }
@@ -2465,6 +2551,7 @@ supabaseClient.auth.onAuthStateChange((event, session) => {
         }
 
         await loadFromSupabase();
+        await rewardLoadCloudLibrary();
         subscribeRealtime();
       } catch (err) {
         console.error('Auth sync initialization error:', err);
@@ -2475,6 +2562,7 @@ supabaseClient.auth.onAuthStateChange((event, session) => {
     if(!isUserBusy()) render();
   } else {
     currentUser = null;
+    rewardCloudCards=[];rewardCloudLoaded=false;rewardCloudUserId=null;
 
     if (realtimeChannel) {
       supabaseClient.removeChannel(realtimeChannel);
@@ -2863,7 +2951,7 @@ function renderExpenseAddSheet(trip){
   const d=ui.newItem.expenses||{};
   return `<div class="expense-add-overlay" onclick="if(event.target===this)closeExpenseAdd()">
     <div class="expense-add-sheet">
-      <div class="expense-add-sheet-head"><strong>＋ 新增花費</strong><button onclick="closeExpenseAdd()">×</button></div>
+      <div class="expense-add-sheet-head"><strong>+ 新增花費</strong><button onclick="closeExpenseAdd()">×</button></div>
       <div class="expense-add-grid">
         <textarea class="wide" placeholder="品項名稱" rows="2" oninput="setDraftProp('expenses','text',this.value)">${escapeHtml(d.text||'')}</textarea>
         <input type="number" placeholder="金額" value="${escapeAttr(d.amount||'')}" oninput="setDraftProp('expenses','amount',this.value)">
@@ -2961,6 +3049,10 @@ function createTrip(){
     _localPending: true
   };
   state.trips.push(newT);
+  // 僅記錄建立行程動作，不傳送目的地、日期或其他個人資料
+  if (typeof gtag === 'function') {
+    gtag('event', 'trip_created');
+  }
   ui.draft = {destination:'', start:'', end:''};
   scheduleSave();
   state.currentTripId = newT.id;
@@ -3249,6 +3341,8 @@ function updateItem(catId, itemId, key, val){
   if(!trip) return;
   const item = trip.categories[catId].items.find(i=>i.id===itemId);
   if(item){
+    if(catId==='routePlanning'&&key==='day'&&item.date)delete item.date;
+    if(overviewSourceIds.includes(catId)&&key==='date'&&item.overviewSchedule)item.overviewSchedule.startDate=val;
     item[key] = (catId==='expenses' && key==='currency') ? rewardCurrency(val) : (catId==='expenses' && key==='payment' ? rewardNormalizePayment(val) : val);
     if(catId==='expenses' && key==='currency')rememberExpenseCurrency(item[key]);
     if(catId === 'expenses' && key === 'date'){
@@ -3779,6 +3873,23 @@ function renderTripList(){
       <span class="made-by">MADE BY LULUPLORE</span>
     </div>
     <p class="brand-sub">自助旅行SOP，輕鬆整合所有資訊，隨時掌握旅程訊息！</p>
+    <details class="plantrip-install">
+    <summary>
+      <span class="ri-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>把旅行規劃放進手機桌面！<svg class="ri-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+      <span class="ri-steps">
+        <span class="ri-step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M7 10H5v11h14V10h-2"/></svg><span>① 分享網址</span></span>
+        <span class="ri-step"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8m-4-4h8"/></svg><span>② 加入主畫面</span></span>
+        <span class="ri-step"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg><span>③ 隨開隨用</span></span>
+      </span>
+    </summary>
+    <div class="ri-guide">
+      <strong>iPhone｜Safari</strong>
+      <p>分享 → 加入主畫面 → 加入</p>
+      <strong>Android｜Chrome</strong>
+      <p>右上角 ⋮ → 加入主畫面或安裝應用程式</p>
+      <p>若從 Threads 或 LINE 開啟，請先使用 Safari 或 Chrome 開啟網址</p>
+    </div>
+  </details>
     <div class="toolbar">
       <button onclick="exportJSON()">📥 匯出 JSON 備份</button>
       <button onclick="document.getElementById('import-input').click()">📤 匯入 JSON 備份</button>
@@ -3789,6 +3900,7 @@ function renderTripList(){
         <div>未登入時，旅行資料僅儲存在目前的瀏覽器中<br>無法跨裝置同步<br>若清除瀏覽器資料或儲存空間不足<br>可能造成資料遺失<br>建議先匯出 JSON 備份<br>再登入 Google 帳號，將訪客行程匯入雲端 ☁️</div>
       </div>
     ` : ''}
+    <div class="ov-demo"><div><strong>試玩沖繩示範旅程</strong><br><small>含一份四天行程、已填預訂及固定支出。</small></div><button class="ov-demo-button" type="button" data-ov="demo">開啟示範旅程</button></div>
     <div class="tagline-dash"></div>
     ${state.trips.length===0 ? '<p class="empty-hint">目前沒有任何行程，立即在下方新增第一個旅程吧！</p>' : ''}
     <div class="grid">
@@ -3844,20 +3956,24 @@ function renderTripDetail(){
           <button class="trip-delete-lg" onclick="deleteTrip('${trip.id}')">刪除此行程</button>
         </div>
       </div>
+      <div class="ov-hero">
       <div class="th-row">
         <input type="text" class="trip-title-input" value="${escapeAttr(trip.destination)}" 
                onchange="updateTripTitle('${trip.id}', this.value)" placeholder="行程名稱">
         <div class="th-dates">
-          <input type="date" value="${escapeAttr(trip.startDate||'')}" onchange="updateTripDate('${trip.id}', 'startDate', this.value)">
+          <button type="button" class="ov-return" data-ov="return-calendar" data-edge="start" aria-haspopup="dialog" aria-label="選擇去程日期">${trip.startDate?overviewDate(trip.startDate):'選去程日期'}</button>
           <span>-</span>
-          <input type="date" value="${escapeAttr(trip.endDate||'')}" onchange="updateTripDate('${trip.id}', 'endDate', this.value)">
+          <button type="button" class="ov-return" data-ov="return-calendar" aria-haspopup="dialog" aria-label="選擇回程日期">${trip.endDate?overviewDate(trip.endDate):'選回程日期'}</button>
         </div>
         <div class="overall-progress">
           <div class="overall-pct">${pct}%</div>
           <div class="overall-label">OVERALL PROGRESS</div>
         </div>
       </div>
+      ${overviewDays(trip).length ? '<small>'+overviewDays(trip).length+'天'+(overviewDays(trip).length-1)+'夜</small><p class="ov-countdown">'+escapeHtml(overviewCountdown(trip))+'</p>' : ''}
+      </div>
     </div>
+    ${renderDailyOverview(trip)}
     <div class="cats-grid">
       ${catsHtml}
     </div>
@@ -3893,11 +4009,120 @@ function moveCategory(catId, direction){
 
 
 /* Luluplore credit rewards add-on: scoped to each trip, reuses existing save pipeline */
-const LULU_REWARD_CATALOG=[{"id":"ctbc_uniopen_2026h2_0","name":"中國信託 uniopen卡","region":"日本、韓國、泰國、新加坡、美洲、（歐盟排除）","spendType":"海外實體消費","pct":11.0,"composition":"海外一般2%／海外實體3% + 實體加碼8%","cap":6250.0,"method":"OPENPOINT","need":"2026年免領券","registration":"","start":"2026-07-01","valid":"2026-12-31","status":"有效","source":"https://mkt.ctbcbank.com/long/creditcard/N2025052600033_01/index.html?cttrace=1&ctid=25538_uniopen_2025&utm_campaign=25538_uniopen_2025&ctsource=google_keyword&utm_source=google_keyword&ctchannel=google_keyword&utm_medium=google_keyword&Unit=13157&Seed=6688CK001&gad_source=1&gad_campaignid=22920545198&gbraid=0AAAAAq0UcNRRAmno8iW94VuzL7-yalTli&gclid=CjwKCAjw56zWBhB0EiwAdPOQOd48xqrpY8qfeqmRPS7YsPqVVDAjXmbXuaZpP9UX5iivuVKWyuWARxoCwjcQAvD_BwE","luluNote":""},{"id":"sinopac_dual_2026h2_1","name":"永豐 幣倍卡","region":"海外通用","spendType":"海外消費","pct":6.0,"composition":"海外基本2% + 指定加碼4%","cap":20000.0,"method":"折抵帳單","need":"1. 電子帳單+永豐帳戶扣繳 2. 大戶等級或10萬平均資產","registration":"","start":"2026-07-01","valid":"2026-12-31","status":"有效","source":"https://bank.sinopac.com/sinopacBT/personal/credit-card/introduction/bankcard/dual-currency-card.html","luluNote":"新戶/新卡/新幣別+使用AP/GP\n→ 可以額外+2%，上限可刷NT$10,000"},{"id":"dbs_eco_2026h2_2","name":"星展 eco永續卡","region":"日本、韓國、泰國、新加坡、美洲、歐洲","spendType":"海外實體消費","pct":7.0,"composition":"基本1% + 指定地區加碼4% + 限時星願集刷活動加碼2%","cap":25000.0,"method":"現金回饋","need":"","registration":"限時星願集刷活動：每月需登錄（不限額）","start":"2026-07-01","valid":"2026-12-31","status":"有效","source":"https://www.dbs.com.tw/personal-zh/cards/dbs_eco/index.html","luluNote":"花旗轉卡的極簡卡，歐洲不提供回饋。\n⚠️星願集刷活動：以5筆交易為一組，且單筆交易需滿NT$888以上，這5筆交易才能享有2%回饋，每人每月上限可刷NT$25,000。\n💡 白話文解釋：不滿5筆的$888以上之消費 = 不成組\n→ 就沒有額外加碼的2%了！\n💡 無腦作法：刷到NT$15,000拿滿加碼的4%回饋上限後，剩下的就隨緣吧...😂😂\n能刷滿成組就算賺到XD"},{"id":"fubon_costco_2026h2_3","name":"富邦 Costco卡","region":"日本、韓國、泰國、歐洲","spendType":"海外實體消費","pct":5.0,"composition":"基本1% + 海外加碼4%","cap":15000.0,"method":"好多金","need":"","registration":"需登錄（每月5萬名）","start":"2026-07-01","valid":"2027-12-31","status":"有效","source":"https://www.fubon.com/banking/Personal/credit_card/all_card/Costco/costco.htm","luluNote":"每月1日00:00開放"},{"id":"dbs_aov_2026h2_4","name":"星展 傳說對決卡","region":"日本、韓國、泰國、新加坡、美洲","spendType":"海外實體消費","pct":5.0,"composition":"基本1% + 指定地區加碼4%","cap":12500.0,"method":"現金點","need":"星展帳戶扣繳","registration":"","start":"2026-07-01","valid":"2026-12-31","status":"有效","source":"https://www.dbs.com.tw/personal-zh/cards/dbs-aov/index.html","luluNote":"含花旗轉卡"},{"id":"dbs_aov_2026h2_5","name":"星展 傳說對決卡","region":"歐盟","spendType":"海外實體消費","pct":5.0,"composition":"歐盟地區加碼5%","cap":10000.0,"method":"現金點","need":"星展帳戶扣繳","registration":"","start":"2026-07-01","valid":"2026-12-31","status":"有效","source":"https://www.dbs.com.tw/personal-zh/cards/dbs-aov/index.html","luluNote":"含花旗轉卡\n歐洲上限不同其他地區！"},{"id":"sinopac_dawho_2026h2_6","name":"永豐 大戶卡","region":"海外通用","spendType":"海外外幣消費","pct":4.5,"composition":"基本2% + 大戶等級指定任務加碼2.5%","cap":16000.0,"method":"折抵帳單","need":"大戶等級：平均資產30萬或5,000元換匯","registration":"","start":"2026-07-01","valid":"2026-12-31","status":"有效","source":"https://bank.sinopac.com/sinopacBT/personal/credit-card/introduction/bankcard/DAWHO.html","luluNote":""},{"id":"esun_unicard_up_2026h2_7","name":"玉山 Unicard UP選","region":"日本、韓國、泰國等海外指定方案","spendType":"海外消費","pct":4.5,"composition":"基本1% + 加碼3.5%","cap":142857.0,"method":"玉山e-point","need":"1. 電子帳單+玉山帳戶扣繳 2. 月底前需升級UP選，升級需扣e-point 149點","registration":"","start":"2026-07-01","valid":"2026-12-31","status":"有效","source":"https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/unicard","luluNote":"如果當月消費有超過NT$14,900，就建議升級UP選"},{"id":"esun_unicard_2026h2_8","name":"玉山 Unicard 任意選","region":"日本、韓國、泰國等海外指定方案","spendType":"海外消費","pct":3.5,"composition":"基本1% + 加碼2.5%","cap":40000.0,"method":"玉山e-point","need":"1. 電子帳單+玉山帳戶扣繳 2. 任意選需在月底前選好指定店家(國家)","registration":"","start":"2026-07-01","valid":"2026-12-31","status":"有效","source":"https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/unicard","luluNote":""},{"id":"rakuten_panda_j_2026h2_9","name":"樂天 Panda J卡","region":"日本、韓國、泰國","spendType":"海外實體消費","pct":4.0,"composition":"基本1.5% + 加碼2.5%","cap":12000.0,"method":"折抵帳單","need":"","registration":"","start":"2026-07-01","valid":"2026-12-31","status":"有效","source":"https://www.card.rakuten.com.tw/corp/ads/04.xhtml","luluNote":""},{"id":"taishin_richart_2026h2_10","name":"台新 Richart卡","region":"海外通用","spendType":"海外消費","pct":3.3,"composition":"","cap":0,"method":"台新Point","need":"切換「玩旅刷」","registration":"","start":"2026-07-01","valid":"2027-03-31","status":"有效","source":"https://mkp.taishinbank.com.tw/TsCms/marketing/expose/WM_20251216135929999/index.html?utm_source=google&utm_medium=pmax&utm_campaign=cc_20251216135929999&utm_content=dailyshopping&gad_source=1&gad_campaignid=22091010688&gbraid=0AAAAABhSXuQC3w1qZNn2MHImiyasN1dFt&gclid=CjwKCAjw56zWBhB0EiwAdPOQOVZ2a8l4E0q0VHSDy3YZPw4bjtA5n8ok_r2Mhe0jRNrSi_jC4ZvFIBoCc44QAvD_BwE","luluNote":""},{"id":"mega_lido_2026h2_11","name":"兆豐 利多卡","region":"海外通用","spendType":"海外消費","pct":3.1,"composition":"基本2% + 加碼1% + 國外加碼0.1%","cap":500000.0,"method":"現金回饋","need":"電子帳單+兆豐帳戶扣繳+國內1筆消費","registration":"需登錄（不限額）","start":"2026-07-01","valid":"2026-12-31","status":"有效","source":"https://www.megabank.com.tw/personal/credit-card/card/overview/cash-rebate-biz","luluNote":""},{"id":"cathay_cube_2026h2_12","name":"國泰 CUBE卡","region":"海外通用","spendType":"海外實體消費","pct":3.0,"composition":"","cap":0,"method":"小樹點","need":"切換「趣旅行」權益","registration":"","start":"2026-07-01","valid":"2026-12-31","status":"有效","source":"https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list","luluNote":""},{"id":"cathay_cube_2026h2_13","name":"國泰 CUBE卡","region":"日本","spendType":"日本指定通路：\n\n日本實體消費\n\n愛電王實體門市\n\n大丸百貨福岡天神店\nMITSUI OUTLET PARK實體商場\n台場DiverCity Tokyo Plaza\n\nBicCamera集團實體門市\n\nApple錢包指定交通卡(Suica 、PASMO、ICOCA)\n\nGO Taxi App(預約叫車平台)","pct":3.5,"composition":"","cap":0,"method":"小樹點","need":"切換「秋日遊」權益","registration":"","start":"2026-10-01","valid":"2026-11-30","status":"有效","source":"https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list","luluNote":""},{"id":"cathay_cube_2026h2_14","name":"國泰 CUBE卡","region":"日本","spendType":"成田機場指定免稅店：\nFa-So-La DUTY FREE、JAPAN DUTY FREE、JAL DUTYFREE\n\n關西機場指定免稅店：\nKIX DUTY FREE、TRK ARRIVAL Duty Free Shop、關西旅日記\n\n新千歲機場指定免稅店：\nNew Chitose Airport Duty Free Shop\n\n福岡機場免稅店：\nFUKUOKA AIRPORT DUTYFREE SHOP","pct":4.0,"composition":"","cap":0,"method":"小樹點","need":"切換「秋日遊」權益","registration":"","start":"2026-10-01","valid":"2026-11-30","status":"有效","source":"https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list","luluNote":""},{"id":"cathay_cube_2026h2_15","name":"國泰 CUBE卡","region":"日本","spendType":"IP專賣店：\n\n寶可夢中心 5家指定門市\nSANRIO 三麗鷗 14家指定門市\nKIDDY LAND 6家指定門市\n\n人氣愛店：\n\nUNIQLO實體門市\nAlpen GROUP實體門市\nABC-MART實體門市\nLoft實體門市\n3COINS 15家指定門市\n\n餐廳預約平台：\n\nTabelog\nTableCheck\nOMAKASE","pct":5.0,"composition":"","cap":0,"method":"小樹點","need":"切換「秋日遊」權益","registration":"","start":"2026-10-01","valid":"2026-11-30","status":"有效","source":"https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list","luluNote":""},{"id":"skbank_global_2026h2_16","name":"新光 寰宇現金回饋卡","region":"海外通用（歐盟排除）","spendType":"海外消費","pct":3.0,"composition":"基本1.5% + 國內外加碼1.5%","cap":66666.0,"method":"現金回饋","need":"電子帳單+新光帳戶扣繳","registration":"","start":"2026-07-01","valid":"2026-12-27","status":"有效","source":"https://www.skbank.com.tw/credit_card/credit_card/103","luluNote":"⚠2026.10.30停止申辦及進件"},{"id":"ctbc_linepay_2026h2_17","name":"中國信託 LINE Pay卡","region":"海外通用（歐盟排除）","spendType":"海外實體消費","pct":5.0,"composition":"國外實體2.8% + 加碼2.2%","cap":20454.0,"method":"LINE POINTS","need":"限信用卡，不含金融卡","registration":"需登錄（每周二3000名）","start":"2026-07-01","valid":"2026-12-31","status":"有效","source":"https://www.ctbcbank.com/content/dam/minisite/long/creditcard/LINEPay/page_travel.html","luluNote":"每周二00:00開放"},{"id":"esun_kumamon_2026h2_18","name":"玉山 熊本熊卡","region":"日本","spendType":"指定通路：\n\n交通IC卡儲值\nSUICA、PASMO、ICOCA\n\n自駕租車\nTOYOTA Rent a Car、Times Car Rental、NIPPON RENT-A-CAR 、OTS租車、ORIX租車、Budget租車\n\n鐵路購票\nJR鐵路公司\n\n航空訂票\n日本航空\n\n住宿\n樂天旅遊、東橫INN、星野集團、Prince Hotel\n\n樂園\n東京迪士尼樂園、東京華納兄弟哈利波特影城\n日本環球影城\n豪斯登堡、九州非洲獅樂園\n名古屋樂高樂園\n吉伊卡哇樂園\n\n餐廳\n勝烈亭、敘敘苑、牛角、力丸燒肉、六歌仙燒肉\nshake shack\nDOUTOR Coffee、Fuglen\n鳥貴族\n一蘭拉麵\n松屋、SUKIYA\n壽司郎、藏壽司\n人形町今半\n\n家電\nBicCamera、Yodobashi\n\n藥妝\n松本清、唐吉軻德、大國藥妝\n\n生活雜貨\n無印良品\n\n購物商城\n日本MITSUI、LaLaport購物園區\n\n服飾品牌\nUNIQLO、GU、Montbell、Alpen","pct":8.5,"composition":"日本一般消費2.5% + 指定日本商店加碼6%","cap":8333.0,"method":"折抵帳單","need":"","registration":"需登錄1次（不限量）","start":"2026-07-01","valid":"2026-12-31","status":"有效","source":"https://event.esunbank.com.tw/credit/kumamon-card/japan-discount.html","luluNote":""},{"id":"sinopac_cash_jcb_2026h2_19","name":"永豐 現金回饋JCB卡","region":"日本","spendType":"日本日幣消費","pct":10.0,"composition":"2%無上限 + 3%日本加碼回饋 + 單季滿額加碼5%","cap":20000.0,"method":"折抵帳單","need":"1. 電子帳單+永豐帳戶扣繳；2. 單季滿額加碼活動需單季在日本/韓國/泰國消費滿NT$20,000","registration":"單季滿額5%加碼需登錄（5千名/季）","start":"2026-07-01","valid":"2027-03-31","status":"有效","source":"https://bank.sinopac.com/sinopacbt/personal/credit-card/introduction/bankcard/cashcardJCB.html","luluNote":"2%無上限 + 3%日本加碼回饋：上限可刷額度為NT$10,000；\n需加上單季滿額加碼的額外5%，上限可刷額度才會提高為NT$20,000\n⚠️[2026第四季]的額外5%加碼活動已額滿！\n⚠️[2027第一季] 2027/3/25上午10:00開放登錄"},{"id":"ubot_jko_2026h2_20","name":"聯邦 吉鶴卡","region":"日本","spendType":"指定通路：\n\n超商\n7-ELEVEN、FamilyMart、LAWSON\n\n樂園\n東京迪士尼、大阪環球影城\n\n百貨、家電、生活\n永旺、三越、高島屋\nBIC CAMERA、Yodobashi、唐吉訶德","pct":7.0,"composition":"日幣消費2.5% + 行動支付加碼1.5% + 指定商家3%","cap":20000.0,"method":"折抵帳單","need":"1. 需使用Apple Pay/Google Pay支付 2. 單筆需滿NT$100","registration":"行動支付加碼的1.5%需登錄（不限名額）","start":"2026-07-01","valid":"2026-12-31","status":"有效","source":"https://card.ubot.com.tw/CardDetail/cardDetail202","luluNote":"日本行動支付的4%（2.5%＋1.5%）上限可刷NT$40,000\n指定日本商家額外+3%的上限則只能刷NT$20,000\n**如果前月帳單滿3萬，可以在7%的基礎下再額外+1%，上限可刷NT$20,000\n⚠️官網這句話需要特別留意：\n「註：「行動支付最高加碼2.5%」活動內容包含：\n1. 登錄加碼1.5%（月上限NT$600）\n2. 前月帳單達3萬元加碼1%（月上限NT$200）」\n💡 白話文解釋：前月帳單如果沒有滿3萬，行動支付就只有加碼1.5%，而不是2.5%"},{"id":"fubon_costco_2026h2_21","name":"富邦 J卡","region":"日本、韓國、泰國","spendType":"海外實體消費","pct":6.0,"composition":"日韓泰3% + 實體店家加碼3%","cap":33333.0,"method":"LINE POINTS／現金","need":"1. 電子帳單 2. 單筆需滿NT$1,000","registration":"需登錄（2萬名/月，6萬名/季）","start":"2026-07-01","valid":"2026-12-31","status":"有效","source":"https://www.fubon.com/banking/Personal/credit_card/all_card/omiyage/omiyage.htm","luluNote":"一季只需登錄一次，登記時間為每月20號的下午4點\n回饋方式依你辦的卡片而定：Jpoint卡或是Jcash卡"},{"id":"scb_minions_2026h2_22","name":"上海商銀 小小兵卡","region":"日本、韓國","spendType":"日韓當地Apple Pay","pct":7.234,"composition":"海外2.234% + 日韓Apple Pay加碼5%","cap":6000.0,"method":"現金回饋","need":"需使用Apple Pay","registration":"需登錄（不限額）","start":"2026-07-01","valid":"2026-12-31","status":"有效","source":"https://www.scsb.com.tw/content/card/hotPage/4604","luluNote":""},{"id":"scb_simple_2026h2_23","name":"上海商銀 簡單卡","region":"日本、韓國","spendType":"日韓實體消費","pct":3.0,"composition":"","cap":0,"method":"現金回饋","need":"","registration":"","start":"2026-07-01","valid":"2026-12-31","status":"有效","source":"https://www.scsb.com.tw/content/card/card03_h1.html","luluNote":""},{"id":"sinopac_sport_2026h2_24","name":"永豐 Sport卡","region":"日本、韓國、泰國、新加坡、美洲、歐洲","spendType":"海外實體Apple Pay","pct":5.0,"composition":"基本1% + 運動獎勵1% + 指定通路3%","cap":5000.0,"method":"折抵帳單","need":"1. 電子帳單+永豐帳戶扣款 2. 每月1萬大卡運動量或10次畫圈 3. 限使用AP/GP/SP","registration":"","start":"2026-07-01","valid":"2026-12-31","status":"有效","source":"https://bank.sinopac.com/sinopacBT/personal/credit-card/introduction/bankcard/sportcard.html","luluNote":""},{"id":"chb_mylove_2026h2_25","name":"彰銀 My樂卡","region":"海外通用","spendType":"海外消費","pct":3.5,"composition":"海外基本1% + 條件加碼2.5%","cap":0,"method":"現金回饋","need":"1. 電子帳單 2. 數位帳戶月平均餘額達2萬元 3. 使用Google Pay或台灣Pay","registration":"","start":"2026-07-01","valid":"2026-12-31","status":"有效","source":"https://mylove.bankchb.com/#a","luluNote":""},{"id":"first_starlight_2026h2_26","name":"第一銀行 星璨卡","region":"海外通用（歐盟排除）","spendType":"海外實體店家","pct":3.5,"composition":"基本0.5% + 海外實體加碼3%","cap":10000.0,"method":"現金回饋","need":"電子帳單+一銀帳戶扣繳","registration":"需登錄（限2萬名）","start":"2026-07-01","valid":"2026-12-31","status":"有效","source":"https://card.firstbank.com.tw/sites/Satellite?c=CreditCard&cid=1565690686302&d=Touch&pagename=FirstBankCard%2FCreditCard%2Fzh%2FCreditCardDetailView","luluNote":""},{"id":"sunny_crystal_2026h2_27","name":"陽信 曜晶卡","region":"歐洲","spendType":"海外消費","pct":3.1,"composition":"國外2.5% + 加碼0.6%","cap":0,"method":"現金回饋","need":"","registration":"","start":"2026-07-01","valid":"2026-12-31","status":"有效","source":"https://www.sunnybank.com.tw/net/Page/Tmenu/503","luluNote":""},{"id":"ubot_lai_happy_2026h2_28","name":"聯邦 賴點卡","region":"海外通用","spendType":"海外消費","pct":3.0,"composition":"","cap":0,"method":"LINE POINTS","need":"1. 電子帳單\n2. 綁定Linepay","registration":"","start":"2026-07-01","valid":"2026-12-31","status":"有效","source":"https://activity.ubot.com.tw/2026LaiDianCard/index.htm","luluNote":""},{"id":"ubot_lai_happy_2026h2_29","name":"聯邦 M卡","region":"海外通用","spendType":"海外實體消費","pct":3.0,"composition":"","cap":0,"method":"LINE POINTS","need":"1. 電子帳單\n2. 綁定Linepay","registration":"","start":"2026-07-01","valid":"2026-12-31","status":"有效","source":"https://activity.ubot.com.tw/2026Mcard/index.htm","luluNote":""},{"id":"sinopac_dawho_plus_2026h2_30","name":"永豐 大戶現金回饋卡 Plus","region":"海外通用","spendType":"海外外幣消費","pct":6.0,"composition":"國外基本2%（無上限） + 大戶Plus指定任務加碼4%","cap":25000.0,"method":"現金回饋（DAWHO帳戶）","need":"1. 具備大戶Plus等級 2. DAWHO數位帳戶自動扣繳信用卡帳款 3. 使用電子或行動帳單","registration":"無需活動登錄，須完成指定任務","start":"2026-07-01","valid":"2026-12-31","status":"有效","source":"https://bank.sinopac.com/sinopacBT/personal/credit-card/introduction/bankcard/DAWHO.html","luluNote":"💡 國外一般消費基本2%無上限，符合大戶Plus等級並完成指定任務，再加碼4%，合計最高6%\n加碼4%每月帳單週期上限NT$1,000，約可刷NT$25,000（只計加碼額度）"}];
+const LULU_REWARD_CATALOG=[{"id":"ctbc_uniopen_2026h2_0","name":"中國信託 uniopen卡","region":"日本、韓國、泰國、新加坡、美洲、（歐盟排除）","spendType":"海外實體消費","pct":11.0,"composition":"海外一般2%／海外實體3% + 實體加碼8%","cap":6250.0,"method":"OPENPOINT","need":"2026年免領券","registration":"","start":"2026-07-01","valid":"2026-12-31","status":"有效","source":"https://mkt.ctbcbank.com/long/creditcard/N2025052600033_01/index.html?cttrace=1&ctid=25538_uniopen_2025&utm_campaign=25538_uniopen_2025&ctsource=google_keyword&utm_source=google_keyword&ctchannel=google_keyword&utm_medium=google_keyword&Unit=13157&Seed=6688CK001&gad_source=1&gad_campaignid=22920545198&gbraid=0AAAAAq0UcNRRAmno8iW94VuzL7-yalTli&gclid=CjwKCAjw56zWBhB0EiwAdPOQOd48xqrpY8qfeqmRPS7YsPqVVDAjXmbXuaZpP9UX5iivuVKWyuWARxoCwjcQAvD_BwE","luluNote":""},{"id":"sinopac_dual_2026h2_1","name":"永豐 幣倍卡","region":"海外通用","spendType":"海外消費","pct":6.0,"composition":"海外基本2% + 指定加碼4%","cap":20000.0,"method":"折抵帳單","need":"1. 電子帳單+永豐帳戶扣繳 2. 大戶等級或10萬平均資產","registration":"","start":"2026-07-01","valid":"2026-12-31","status":"有效","source":"https://bank.sinopac.com/sinopacBT/personal/credit-card/introduction/bankcard/dual-currency-card.html","luluNote":"新戶/新卡/新幣別+使用AP/GP\n→ 可以額外+2%，上限可刷NT$10,000"},{"id":"dbs_eco_2026h2_2","name":"星展 eco永續卡","region":"日本、韓國、泰國、新加坡、美洲、歐洲","spendType":"海外實體消費","pct":7.0,"composition":"基本1% + 指定地區加碼4% + 限時星願集刷活動加碼2%","cap":25000.0,"method":"現金回饋","need":"","registration":"限時星願集刷活動：每月需登錄（不限額）","start":"2026-07-01","valid":"2026-12-31","status":"有效","source":"https://www.dbs.com.tw/personal-zh/cards/dbs_eco/index.html","luluNote":"花旗轉卡的極簡卡，歐洲不提供回饋。\n⚠️星願集刷活動：以5筆交易為一組，且單筆交易需滿NT$888以上，這5筆交易才能享有2%回饋，每人每月上限可刷NT$25,000。\n💡 白話文解釋：不滿5筆的$888以上之消費 = 不成組\n→ 就沒有額外加碼的2%了！\n💡 無腦作法：刷到NT$15,000拿滿加碼的4%回饋上限後，剩下的就隨緣吧...😂😂\n能刷滿成組就算賺到XD"},{"id":"fubon_costco_2026h2_3","name":"富邦 Costco卡","region":"日本、韓國、泰國、歐洲","spendType":"海外實體消費","pct":5.0,"composition":"基本1% + 海外加碼4%","cap":15000.0,"method":"好多金","need":"","registration":"需登錄（每月5萬名）","start":"2026-07-01","valid":"2027-12-31","status":"有效","source":"https://www.fubon.com/banking/Personal/credit_card/all_card/Costco/costco.htm","luluNote":"每月1日00:00開放"},{"id":"dbs_aov_2026h2_4","name":"星展 傳說對決卡","region":"日本、韓國、泰國、新加坡、美洲","spendType":"海外實體消費","pct":5.0,"composition":"基本1% + 指定地區加碼4%","cap":12500.0,"method":"現金點","need":"星展帳戶扣繳","registration":"","start":"2026-07-01","valid":"2026-12-31","status":"有效","source":"https://www.dbs.com.tw/personal-zh/cards/dbs-aov/index.html","luluNote":"含花旗轉卡"},{"id":"dbs_aov_2026h2_5","name":"星展 傳說對決卡","region":"歐盟","spendType":"海外實體消費","pct":5.0,"composition":"歐盟地區加碼5%","cap":10000.0,"method":"現金點","need":"星展帳戶扣繳","registration":"","start":"2026-07-01","valid":"2026-12-31","status":"有效","source":"https://www.dbs.com.tw/personal-zh/cards/dbs-aov/index.html","luluNote":"含花旗轉卡\n歐洲上限不同其他地區！"},{"id":"sinopac_dawho_2026h2_6","name":"永豐 大戶卡","region":"海外通用","spendType":"海外外幣消費","pct":4.5,"composition":"基本2% + 大戶等級指定任務加碼2.5%","cap":16000.0,"method":"折抵帳單","need":"大戶等級：平均資產30萬或5,000元換匯","registration":"","start":"2026-07-01","valid":"2026-12-31","status":"有效","source":"https://bank.sinopac.com/sinopacBT/personal/credit-card/introduction/bankcard/DAWHO.html","luluNote":""},{"id":"esun_unicard_up_2026h2_7","name":"玉山 Unicard UP選","region":"日本、韓國、泰國等海外指定方案","spendType":"海外消費","pct":4.5,"composition":"基本1% + 加碼3.5%","cap":142857.0,"method":"玉山e-point","need":"1. 電子帳單+玉山帳戶扣繳 2. 月底前需升級UP選，升級需扣e-point 149點","registration":"","start":"2026-07-01","valid":"2026-12-31","status":"有效","source":"https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/unicard","luluNote":"如果當月消費有超過NT$14,900，就建議升級UP選"},{"id":"esun_unicard_2026h2_8","name":"玉山 Unicard 任意選","region":"日本、韓國、泰國等海外指定方案","spendType":"海外消費","pct":3.5,"composition":"基本1% + 加碼2.5%","cap":40000.0,"method":"玉山e-point","need":"1. 電子帳單+玉山帳戶扣繳 2. 任意選需在月底前選好指定店家(國家)","registration":"","start":"2026-07-01","valid":"2026-12-31","status":"有效","source":"https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/unicard","luluNote":""},{"id":"rakuten_panda_j_2026h2_9","name":"樂天 Panda J卡","region":"日本、韓國、泰國","spendType":"海外實體消費","pct":4.0,"composition":"基本1.5% + 加碼2.5%","cap":12000.0,"method":"折抵帳單","need":"","registration":"","start":"2026-07-01","valid":"2026-12-31","status":"有效","source":"https://www.card.rakuten.com.tw/corp/ads/04.xhtml","luluNote":""},{"id":"taishin_richart_2026h2_10","name":"台新 Richart卡","region":"海外通用","spendType":"海外消費","pct":3.3,"composition":"","cap":0,"method":"台新Point","need":"切換「玩旅刷」","registration":"","start":"2026-07-01","valid":"2027-03-31","status":"有效","source":"https://mkp.taishinbank.com.tw/TsCms/marketing/expose/WM_20251216135929999/index.html?utm_source=google&utm_medium=pmax&utm_campaign=cc_20251216135929999&utm_content=dailyshopping&gad_source=1&gad_campaignid=22091010688&gbraid=0AAAAABhSXuQC3w1qZNn2MHImiyasN1dFt&gclid=CjwKCAjw56zWBhB0EiwAdPOQOVZ2a8l4E0q0VHSDy3YZPw4bjtA5n8ok_r2Mhe0jRNrSi_jC4ZvFIBoCc44QAvD_BwE","luluNote":""},{"id":"mega_lido_2026h2_11","name":"兆豐 利多卡","region":"海外通用","spendType":"海外消費","pct":3.1,"composition":"基本2% + 加碼1% + 國外加碼0.1%","cap":500000.0,"method":"現金回饋","need":"電子帳單+兆豐帳戶扣繳+國內1筆消費","registration":"需登錄（不限額）","start":"2026-07-01","valid":"2026-12-31","status":"有效","source":"https://www.megabank.com.tw/personal/credit-card/card/overview/cash-rebate-biz","luluNote":""},{"id":"cathay_cube_2026h2_12","name":"國泰 CUBE卡","region":"海外通用","spendType":"海外實體消費","pct":3.0,"composition":"","cap":0,"method":"小樹點","need":"切換「趣旅行」權益","registration":"","start":"2026-07-01","valid":"2026-12-31","status":"有效","source":"https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list","luluNote":""},{"id":"cathay_cube_2026h2_13","name":"國泰 CUBE卡","region":"日本","spendType":"日本指定通路：\n\n日本實體消費\n\n指定商場：愛電王、大丸福岡天神店、MITSUI OUTLET PARK、台場DiverCity、BicCamera、阪急阪神、LUCUA大阪、多慶屋\n\n藥妝：大國、松本清、SUGI、鶴羽、札幌藥妝\n\nApple錢包交通卡：Suica、PASMO、ICOCA\nGO Taxi App\n\n行程預訂：國泰航空、台灣虎航、KKday、易遊網、Agoda、可樂旅遊、東南旅遊、Club Med台灣官網","pct":3.5,"composition":"","cap":0,"method":"小樹點","need":"⚠️ 僅限 CUBE JCB 卡，切換「JCB冬日遊」權益\nVisa／Mastercard 僅享0.3%","registration":"","start":"2026-12-01","valid":"2026-12-31","status":"有效","source":"https://www.cathaybk.com.tw/cathaybk/promo/event/credit-card/product/jcbjprewards/index.html","luluNote":"指定商場領券最高回饋：愛電王10.2%、大丸福岡天神8%、MITSUI OUTLET PARK及台場DiverCity 5.2%\n每月指定消費上限：消費日當日信用額度+NT$50萬"},{"id":"cathay_cube_2026h2_14","name":"國泰 CUBE卡","region":"日本","spendType":"成田機場指定免稅店：\nFa-So-La DUTY FREE、JAPAN DUTY FREE、JAL DUTYFREE\n\n關西機場指定免稅店：\nKIX DUTY FREE、TRK ARRIVAL Duty Free Shop、關西旅日記\n\n新千歲機場指定免稅店：\nNew Chitose Airport Duty Free Shop\n\n福岡機場免稅店","pct":4.0,"composition":"","cap":0,"method":"小樹點","need":"⚠️ 僅限 CUBE JCB 卡，切換「JCB冬日遊」權益\nVisa／Mastercard 僅享0.3%","registration":"","start":"2026-12-01","valid":"2026-12-31","status":"有效","source":"https://www.cathaybk.com.tw/cathaybk/promo/event/credit-card/product/jcbjprewards/index.html","luluNote":"JAPAN DUTY FREE及福岡機場指定免稅店另享5%折扣+免稅優惠"},{"id":"cathay_cube_2026h2_15","name":"國泰 CUBE卡","region":"日本","spendType":"IP專賣店：\n寶可夢中心 5家、SANRIO 14家、KIDDY LAND 6家指定門市\n\n人氣愛店：\nUNIQLO、Alpen GROUP、ABC-MART、Loft實體門市、3COINS指定門市\n\n餐廳預約平台：\nTabelog、TableCheck、OMAKASE\n\n行程預訂：\nKlook指定日本商品（限直輸JCB卡號）\nExpedia、Hotels.com專屬網頁訂房","pct":5.0,"composition":"","cap":0,"method":"小樹點","need":"⚠️ 僅限 CUBE JCB 卡，切換「JCB冬日遊」權益\nVisa／Mastercard 僅享0.3%","registration":"","start":"2026-12-01","valid":"2026-12-31","status":"有效","source":"https://www.cathaybk.com.tw/cathaybk/promo/event/credit-card/product/jcbjprewards/index.html","luluNote":"Expedia、Hotels.com專屬網頁訂房領券最高10%回饋"},{"id":"skbank_global_2026h2_16","name":"新光 寰宇現金回饋卡","region":"海外通用（歐盟排除）","spendType":"海外消費","pct":3.0,"composition":"基本1.5% + 國內外加碼1.5%","cap":66666.0,"method":"現金回饋","need":"電子帳單+新光帳戶扣繳","registration":"","start":"2026-07-01","valid":"2026-12-27","status":"有效","source":"https://www.skbank.com.tw/credit_card/credit_card/103","luluNote":"⚠2026.10.30停止申辦及進件"},{"id":"ctbc_linepay_2026h2_17","name":"中國信託 LINE Pay卡","region":"海外通用（歐盟排除）","spendType":"海外實體消費","pct":5.0,"composition":"國外實體2.8% + 加碼2.2%","cap":20454.0,"method":"LINE POINTS","need":"限信用卡，不含金融卡","registration":"需登錄（每周二3000名）","start":"2026-07-01","valid":"2026-12-31","status":"有效","source":"https://www.ctbcbank.com/content/dam/minisite/long/creditcard/LINEPay/page_travel.html","luluNote":"每周二00:00開放"},{"id":"esun_kumamon_2026h2_18","name":"玉山 熊本熊卡","region":"日本","spendType":"指定通路：\n\n交通IC卡儲值\nSUICA、PASMO、ICOCA\n\n自駕租車\nTOYOTA Rent a Car、Times Car Rental、NIPPON RENT-A-CAR 、OTS租車、ORIX租車、Budget租車\n\n鐵路購票\nJR鐵路公司\n\n航空訂票\n日本航空\n\n住宿\n樂天旅遊、東橫INN、星野集團、Prince Hotel\n\n樂園\n東京迪士尼樂園、東京華納兄弟哈利波特影城\n日本環球影城\n豪斯登堡、九州非洲獅樂園\n名古屋樂高樂園\n吉伊卡哇樂園\n\n餐廳\n勝烈亭、敘敘苑、牛角、力丸燒肉、六歌仙燒肉\nshake shack\nDOUTOR Coffee、Fuglen\n鳥貴族\n一蘭拉麵\n松屋、SUKIYA\n壽司郎、藏壽司\n人形町今半\n\n家電\nBicCamera、Yodobashi\n\n藥妝\n松本清、唐吉軻德、大國藥妝\n\n生活雜貨\n無印良品\n\n購物商城\n日本MITSUI、LaLaport購物園區\n\n服飾品牌\nUNIQLO、GU、Montbell、Alpen","pct":8.5,"composition":"日本一般消費2.5% + 指定日本商店加碼6%","cap":8333.0,"method":"折抵帳單","need":"","registration":"需登錄1次（不限量）","start":"2026-07-01","valid":"2026-12-31","status":"有效","source":"https://event.esunbank.com.tw/credit/kumamon-card/japan-discount.html","luluNote":""},{"id":"sinopac_cash_jcb_2026h2_19","name":"永豐 現金回饋JCB卡","region":"日本","spendType":"日本日幣消費","pct":10.0,"composition":"2%無上限 + 3%日本加碼回饋 + 單季滿額加碼5%","cap":20000.0,"method":"折抵帳單","need":"1. 電子帳單+永豐帳戶扣繳；2. 單季滿額加碼活動需單季在日本/韓國/泰國消費滿NT$20,000","registration":"單季滿額5%加碼需登錄（5千名/季）","start":"2026-07-01","valid":"2027-03-31","status":"有效","source":"https://bank.sinopac.com/sinopacbt/personal/credit-card/introduction/bankcard/cashcardJCB.html","luluNote":"2%無上限 + 3%日本加碼回饋：上限可刷額度為NT$10,000；\n需加上單季滿額加碼的額外5%，上限可刷額度才會提高為NT$20,000\n⚠️[2026第四季]的額外5%加碼活動已額滿！\n⚠️[2027第一季] 2027/3/25上午10:00開放登錄"},{"id":"ubot_jko_2026h2_20","name":"聯邦 吉鶴卡","region":"日本","spendType":"指定通路：\n\n超商\n7-ELEVEN、FamilyMart、LAWSON\n\n樂園\n東京迪士尼、大阪環球影城\n\n百貨、家電、生活\n永旺、三越、高島屋\nBIC CAMERA、Yodobashi、唐吉訶德","pct":7.0,"composition":"日幣消費2.5% + 行動支付加碼1.5% + 指定商家3%","cap":20000.0,"method":"折抵帳單","need":"1. 需使用Apple Pay/Google Pay支付 2. 單筆需滿NT$100","registration":"行動支付加碼的1.5%需登錄（不限名額）","start":"2026-07-01","valid":"2026-12-31","status":"有效","source":"https://card.ubot.com.tw/CardDetail/cardDetail202","luluNote":"日本行動支付的4%（2.5%+1.5%）上限可刷NT$40,000\n指定日本商家額外+3%的上限則只能刷NT$20,000\n**如果前月帳單滿3萬，可以在7%的基礎下再額外+1%，上限可刷NT$20,000\n⚠️官網這句話需要特別留意：\n「註：「行動支付最高加碼2.5%」活動內容包含：\n1. 登錄加碼1.5%（月上限NT$600）\n2. 前月帳單達3萬元加碼1%（月上限NT$200）」\n💡 白話文解釋：前月帳單如果沒有滿3萬，行動支付就只有加碼1.5%，而不是2.5%"},{"id":"fubon_costco_2026h2_21","name":"富邦 J卡","region":"日本、韓國、泰國","spendType":"海外實體消費","pct":6.0,"composition":"日韓泰3% + 實體店家加碼3%","cap":33333.0,"method":"LINE POINTS／現金","need":"1. 電子帳單 2. 單筆需滿NT$1,000","registration":"需登錄（2萬名/月，6萬名/季）","start":"2026-07-01","valid":"2026-12-31","status":"有效","source":"https://www.fubon.com/banking/Personal/credit_card/all_card/omiyage/omiyage.htm","luluNote":"一季只需登錄一次，登記時間為每月20號的下午4點\n回饋方式依你辦的卡片而定：Jpoint卡或是Jcash卡"},{"id":"scb_minions_2026h2_22","name":"上海商銀 小小兵卡","region":"日本、韓國","spendType":"日韓當地Apple Pay","pct":7.234,"composition":"海外2.234% + 日韓Apple Pay加碼5%","cap":6000.0,"method":"現金回饋","need":"需使用Apple Pay","registration":"需登錄（不限額）","start":"2026-07-01","valid":"2026-12-31","status":"有效","source":"https://www.scsb.com.tw/content/card/hotPage/4604","luluNote":""},{"id":"scb_simple_2026h2_23","name":"上海商銀 簡單卡","region":"日本、韓國","spendType":"日韓實體消費","pct":3.0,"composition":"","cap":0,"method":"現金回饋","need":"","registration":"","start":"2026-07-01","valid":"2026-12-31","status":"有效","source":"https://www.scsb.com.tw/content/card/card03_h1.html","luluNote":""},{"id":"sinopac_sport_2026h2_24","name":"永豐 Sport卡","region":"日本、韓國、泰國、新加坡、美洲、歐洲","spendType":"海外實體Apple Pay","pct":5.0,"composition":"基本1% + 運動獎勵1% + 指定通路3%","cap":5000.0,"method":"折抵帳單","need":"1. 電子帳單+永豐帳戶扣款 2. 每月1萬大卡運動量或10次畫圈 3. 限使用AP/GP/SP","registration":"","start":"2026-07-01","valid":"2026-12-31","status":"有效","source":"https://bank.sinopac.com/sinopacBT/personal/credit-card/introduction/bankcard/sportcard.html","luluNote":""},{"id":"chb_mylove_2026h2_25","name":"彰銀 My樂卡","region":"海外通用","spendType":"海外消費","pct":3.5,"composition":"海外基本1% + 條件加碼2.5%","cap":0,"method":"現金回饋","need":"1. 電子帳單 2. 數位帳戶月平均餘額達2萬元 3. 使用Google Pay或台灣Pay","registration":"","start":"2026-07-01","valid":"2026-12-31","status":"有效","source":"https://mylove.bankchb.com/#a","luluNote":""},{"id":"first_starlight_2026h2_26","name":"第一銀行 星璨卡","region":"海外通用（歐盟排除）","spendType":"海外實體店家","pct":3.5,"composition":"基本0.5% + 海外實體加碼3%","cap":10000.0,"method":"現金回饋","need":"電子帳單+一銀帳戶扣繳","registration":"需登錄（限2萬名）","start":"2026-07-01","valid":"2026-12-31","status":"有效","source":"https://card.firstbank.com.tw/sites/Satellite?c=CreditCard&cid=1565690686302&d=Touch&pagename=FirstBankCard%2FCreditCard%2Fzh%2FCreditCardDetailView","luluNote":""},{"id":"sunny_crystal_2026h2_27","name":"陽信 曜晶卡","region":"歐洲","spendType":"海外消費","pct":3.1,"composition":"國外2.5% + 加碼0.6%","cap":0,"method":"現金回饋","need":"","registration":"","start":"2026-07-01","valid":"2026-12-31","status":"有效","source":"https://www.sunnybank.com.tw/net/Page/Tmenu/503","luluNote":""},{"id":"ubot_lai_happy_2026h2_28","name":"聯邦 賴點卡","region":"海外通用","spendType":"海外消費","pct":3.0,"composition":"","cap":0,"method":"LINE POINTS","need":"1. 電子帳單\n2. 綁定Linepay","registration":"","start":"2026-07-01","valid":"2026-12-31","status":"有效","source":"https://activity.ubot.com.tw/2026LaiDianCard/index.htm","luluNote":""},{"id":"ubot_lai_happy_2026h2_29","name":"聯邦 M卡","region":"海外通用","spendType":"海外實體消費","pct":3.0,"composition":"","cap":0,"method":"LINE POINTS","need":"1. 電子帳單\n2. 綁定Linepay","registration":"","start":"2026-07-01","valid":"2026-12-31","status":"有效","source":"https://activity.ubot.com.tw/2026Mcard/index.htm","luluNote":""},{"id":"sinopac_dawho_plus_2026h2_30","name":"永豐 大戶現金回饋卡 Plus","region":"海外通用","spendType":"海外外幣消費","pct":6.0,"composition":"國外基本2%（無上限） + 大戶Plus指定任務加碼4%","cap":25000.0,"method":"現金回饋（DAWHO帳戶）","need":"1. 具備大戶Plus等級 2. DAWHO數位帳戶自動扣繳信用卡帳款 3. 使用電子或行動帳單","registration":"無需活動登錄，須完成指定任務","start":"2026-07-01","valid":"2026-12-31","status":"有效","source":"https://bank.sinopac.com/sinopacBT/personal/credit-card/introduction/bankcard/DAWHO.html","luluNote":"💡 國外一般消費基本2%無上限，符合大戶Plus等級並完成指定任務，再加碼4%，合計最高6%\n加碼4%每月帳單週期上限NT$1,000，約可刷NT$25,000（只計加碼額度）"}].map(card=>({ ...card, applyUrl: '', applyNote: '' }));
+/* V20 cloud personal card library: Supabase Auth user_metadata, account scoped.
+   The account record is authoritative. No browser-only save is reported as success. */
+const REWARD_CLOUD_META_KEY='luluplore_personal_cards_v20';
+let rewardCloudCards=[];
+let rewardCloudLoaded=false;
+let rewardCloudUserId=null;
+let rewardCloudSaving=false;
+function rewardLibraryKey(){return 'lulu_rewards_personal_v20_'+(currentUser?.id||'guest')}
+function rewardPersonalLibrary(){return currentUser&&rewardCloudLoaded&&rewardCloudUserId===currentUser.id?rewardCloudCards:[]}
+function rewardAllCards(){return [...LULU_REWARD_CATALOG,...rewardPersonalLibrary()]}
+async function rewardLoadCloudLibrary(){
+ if(!currentUser)return;
+ const uid=currentUser.id;
+ rewardCloudLoaded=false;
+ rewardCloudUserId=uid;
+ try{
+  const {data,error}=await supabaseClient.auth.getUser();
+  if(error)throw error;
+  if(!data?.user||data.user.id!==uid)return;
+  const stored=data.user.user_metadata?.[REWARD_CLOUD_META_KEY];
+  if(Array.isArray(stored)){
+   rewardCloudCards=stored.filter(c=>c&&c.id&&c.name);
+  }else{
+   // One-time migration of the old V20 browser library, never from trip snapshots.
+   let legacy=[];
+   try{const raw=JSON.parse(localStorage.getItem(rewardLibraryKey())||'[]');if(Array.isArray(raw))legacy=raw.filter(c=>c&&c.id&&c.name)}catch(e){}
+   if(legacy.length){
+    const {error:saveError}=await supabaseClient.auth.updateUser({data:{[REWARD_CLOUD_META_KEY]:legacy}});
+    if(saveError)throw saveError;
+    rewardCloudCards=legacy;
+   }else rewardCloudCards=[];
+  }
+  rewardCloudLoaded=true;
+  if(!isUserBusy())render();
+ }catch(e){
+  rewardCloudLoaded=false;
+  showToast('個人信用卡庫雲端讀取失敗：'+(e.message||e),true);
+ }
+}
+async function rewardSavePersonalLibrary(cards){
+ if(!currentUser){showToast('請先登入 Google 帳號才能儲存個人信用卡庫',true);return false}
+ if(!rewardCloudLoaded||rewardCloudUserId!==currentUser.id){showToast('信用卡庫尚未完成雲端載入，請稍後再試',true);return false}
+ if(rewardCloudSaving){showToast('上一筆信用卡資料仍在儲存中，請稍後再試',true);return false}
+ rewardCloudSaving=true;
+ try{
+  const {data,error}=await supabaseClient.auth.updateUser({data:{[REWARD_CLOUD_META_KEY]:cards}});
+  if(error)throw error;
+  if(!data?.user||data.user.id!==currentUser.id)throw new Error('登入帳號已變更，請重新登入');
+  rewardCloudCards=cards;
+  showToast('個人信用卡庫已儲存至雲端');
+  return true;
+ }catch(e){
+  showToast('個人信用卡庫雲端儲存失敗：'+(e.message||e),true);
+  return false;
+ }finally{rewardCloudSaving=false}
+}
+function rewardOpenCustomEditor(id=''){
+ if(!currentUser){showToast('請先登入 Google 帳號才能管理個人信用卡庫',true);return}
+ if(!rewardCloudLoaded){showToast('正在讀取雲端信用卡庫，請稍後再試',true);return}
+ const c=rewardPersonalLibrary().find(x=>x.id===id);
+ ui.rewardCustomEditId=id;ui.rewardCustomOpen=true;
+ ui.rewardCustomDraft=c?{...c}:{name:'',region:'海外通用',pct:'',cap:'',valid:'',spendType:'海外消費',composition:'',need:'',registration:'',method:'',luluNote:'',source:''};
+ render();
+}
+function rewardCloseCustomEditor(){ui.rewardCustomOpen=false;render()}
+function rewardCustomInput(k,v){if(ui.rewardCustomDraft)ui.rewardCustomDraft[k]=v}
+async function rewardSaveCustomCard(){
+ const d=ui.rewardCustomDraft||{};
+ const name=String(d.name||'').trim();const pct=Number(d.pct);
+ if(!name){alert('請填寫信用卡名稱');return}
+ if(d.pct===''||!Number.isFinite(pct)||pct<0||pct>100){alert('請輸入 0～100 的回饋百分比');return}
+ const cards=[...rewardPersonalLibrary()];const id=ui.rewardCustomEditId||'personal_'+Date.now()+'_'+Math.random().toString(36).slice(2,8);
+ const next={...d,id,name,pct,cap:Math.max(0,Number(d.cap)||0),region:String(d.region||'海外通用').trim(),valid:String(d.valid||'').trim(),personal:true};
+ const index=cards.findIndex(c=>c.id===id);if(index>=0)cards[index]=next;else cards.push(next);
+ if(!await rewardSavePersonalLibrary(cards))return;
+ ui.rewardCustomOpen=false;render();
+}
+async function rewardDeleteCustomCard(id){
+ if(!confirm('確定從雲端個人信用卡庫刪除這張卡？其他行程也將無法再選用，已記錄的花費不會刪除'))return;
+ const cards=rewardPersonalLibrary().filter(c=>c.id!==id);
+ if(!await rewardSavePersonalLibrary(cards))return;
+ for(const t of state.trips||[]){
+  const st=t.categories?.creditRewards;
+  if(st){st.selected=(st.selected||[]).filter(x=>x!==id);st.personalCards=cards}
+ }
+ saveLocalCache(state.trips);scheduleSave();render();
+}
+function rewardDestinationMatches(c,destination){
+ const d=String(destination||'').toLowerCase();if(!d)return false;
+ const groups=[
+ [/日本|東京|大阪|京都|北海道|沖繩|福岡|名古屋|札幌|九州|japan|tokyo|osaka/i,/日本|日幣|日圓|日韓|亞洲|海外通用|全球|不限|全世界/i],
+ [/韓國|首爾|釜山|濟州|korea|seoul/i,/韓國|日韓|亞洲|海外通用|全球|不限|全世界/i],
+ [/泰國|曼谷|清邁|普吉|thailand|bangkok/i,/泰國|東南亞|亞洲|海外通用|全球|不限|全世界/i],
+ [/新加坡|singapore/i,/新加坡|東南亞|亞洲|海外通用|全球|不限|全世界/i],
+ [/美國|紐約|洛杉磯|夏威夷|加拿大|usa|america/i,/美國|美洲|加拿大|北美|海外通用|全球|不限|全世界/i],
+ [/歐洲|英國|法國|德國|義大利|西班牙|巴黎|倫敦|荷蘭|瑞士|europe|paris|london/i,/歐洲|歐盟|英國|法國|海外通用|全球|不限|全世界/i],
+ [/香港|hong kong/i,/香港|亞洲|海外通用|全球|不限|全世界/i]
+ ];
+ const region=String(c.region||'');
+ return groups.some(([dest,match])=>dest.test(d)&&match.test(region)) && !(/歐盟排除|排除歐盟|歐洲不適用/.test(region)&&groups[5][0].test(d));
+}
+function rewardRecommendationCards(t){return rewardAllCards().filter(c=>rewardDestinationMatches(c,t.destination)).sort((a,b)=>Number(b.pct||0)-Number(a.pct||0))}
+function rewardCustomEditorModal(){
+ if(!ui.rewardCustomOpen)return '';
+ const d=ui.rewardCustomDraft||{};
+ const field=(key,label,type='text',hint='')=>`<label class="lulu-v20-field"><span>${label}</span><input type="${type}" ${type==='number'?'min="0" step="0.01"':''} value="${rewardEscape(d[key]??'')}" placeholder="${rewardEscape(hint)}" oninput="rewardCustomInput('${key}',this.value)"></label>`;
+ const area=(key,label)=>`<label class="lulu-v20-field"><span>${label}</span><textarea rows="2" oninput="rewardCustomInput('${key}',this.value)">${rewardEscape(d[key]||'')}</textarea></label>`;
+ return `<div class="lulu-rewards-modal-overlay" onclick="rewardCloseCustomEditor()"><section class="lulu-rewards-modal lulu-v20-editor" role="dialog" aria-modal="true" onclick="event.stopPropagation()"><div class="lulu-rewards-modal-head"><h2>${ui.rewardCustomEditId?'編輯':'新增'}個人信用卡</h2><button onclick="rewardCloseCustomEditor()">關閉 ✕</button></div><div class="lulu-v20-form">${field('name','信用卡名稱 *','text','例如：我的海外回饋卡')}${field('pct','海外回饋 % *','number','例如：3.5')}${field('region','適用國家／地區','text','例如：日本、韓國，或海外通用')}${field('cap','回饋上限可刷金額 NT$','number','填 0 表示無上限')}${field('valid','活動到期日','date')}${field('spendType','適用消費類型')}${field('composition','回饋組成')}${field('method','回饋方式')}${area('need','必備條件')}${area('registration','活動登錄要求')}${area('luluNote','自己的備註')}${field('source','銀行官方活動連結','url')}<button type="button" class="lulu-v20-primary" onclick="rewardSaveCustomCard()">儲存到個人信用卡庫</button></div></section></div>`;
+}
 function rewardTrip(){return state.trips.find(t=>t.id===state.currentTripId)}
 function rewardStore(t){if(!t.categories.creditRewards)t.categories.creditRewards={selected:[],registered:{},before:{},rates:{}};return t.categories.creditRewards}
 function rewardEscape(s){return escapeHtml(String(s??'')).replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
-function rewardOptions(t){let st=rewardStore(t);return st.selected.map(id=>LULU_REWARD_CATALOG.find(c=>c.id===id)).filter(Boolean).sort((a,b)=>Number(b.pct||0)-Number(a.pct||0))}
+function rewardOptions(t){let st=rewardStore(t);return st.selected.map(id=>rewardAllCards().find(c=>c.id===id)).filter(Boolean).sort((a,b)=>Number(b.pct||0)-Number(a.pct||0))}
 function rewardChoose(id,checked){let t=rewardTrip();if(!t)return;let st=rewardStore(t);st.selected=checked?[...new Set([...st.selected,id])]:st.selected.filter(x=>x!==id);scheduleSave();render()}
 function rewardRegistered(id,val){let t=rewardTrip();if(!t)return;rewardStore(t).registered[id]=val;scheduleSave();render()}
 function rewardBefore(id,val){let t=rewardTrip();if(!t)return;rewardStore(t).before[id]=Math.max(0,Number(val)||0);scheduleSave();render()}
@@ -3957,8 +4182,13 @@ function rewardExpenseCurrency(item){
   if(/日幣|日圓|日元|JPY|円|¥|￥/i.test(raw))return 'JPY';
   return explicit;
 }
-function rewardSpend(t,id){let st=rewardStore(t);return (t.categories.expenses?.items||[]).filter(i=>rewardCardPaymentMatches(i.payment,LULU_REWARD_CATALOG.find(c=>c.id===id)?.name)).reduce((sum,i)=>{let amount=rewardExpenseAmount(i.amount);let cur=rewardExpenseCurrency(i);return sum+(cur==='NTD'||cur==='TWD'?amount:amount*rewardFxRate(st,cur))},0)}
-function rewardDetails(c){return `<details class="lulu-rewards-conditions"><summary>查看回饋條件與 Lulu 備註</summary><div class="lulu-rewards-details"><b>消費類型</b><p>${rewardText(c.spendType)}</p><b>回饋組成</b><p>${rewardText(c.composition)}</p><b>必備條件</b><p class="lulu-rewards-need-text">${rewardNeedText(c.need)}</p><b>登錄要求</b><p>${rewardText(c.registration||'不需登錄')}</p><b>Lulu 備註</b><p>${rewardText(c.luluNote)}</p><a href="${rewardEscape(c.source)}" target="_blank" rel="noopener noreferrer">↗ 銀行官方資訊</a></div></details>`}
+function rewardSpend(t,id){let st=rewardStore(t);return (t.categories.expenses?.items||[]).filter(i=>rewardCardPaymentMatches(i.payment,rewardAllCards().find(c=>c.id===id)?.name)).reduce((sum,i)=>{let amount=rewardExpenseAmount(i.amount);let cur=rewardExpenseCurrency(i);return sum+(cur==='NTD'||cur==='TWD'?amount:amount*rewardFxRate(st,cur))},0)}
+function rewardDetails(c){return `<details class="lulu-rewards-conditions"><summary>查看回饋條件與 Lulu 備註</summary><div class="lulu-rewards-details"><b>消費類型</b><p>${rewardText(c.spendType)}</p><b>回饋組成</b><p>${rewardText(c.composition)}</p><b>必備條件</b><p class="lulu-rewards-need-text">${rewardNeedText(c.need)}</p><b>登錄要求</b><p>${rewardText(c.registration||'不需登錄')}</p><b>Lulu 備註</b><p>${rewardText(c.luluNote)}</p><a href="${rewardEscape(c.source)}" target="_blank" rel="noopener noreferrer">↗ 銀行官方資訊</a></div></details>${rewardApplication(c)}`}
+function rewardApplication(card){
+  const settings=travelLinks.cardApplications[card.id]||card;
+  const link=travelLink(settings.applyUrl,'前往官網了解／辦卡 ↗');
+  return link?'<div class="travel-recommendations">'+link+(settings.applyNote?'<small>'+escapeHtml(settings.applyNote)+'</small>':'')+'</div>':'';
+}
 const LULU_FX_ENDPOINT='https://api.frankfurter.dev/v2/rate';
 const LULU_BOT_MIRROR='https://raw.githubusercontent.com/haotool/app/data/public/rates/latest.json';
 const luluFxPending=new Set();
@@ -4032,12 +4262,12 @@ function rewardNeedText(v){
 function rewardText(v){return rewardEscape(v).replace(/⚠(?!️)/g,'⚠️').replace(/([。！!；;])\s*/g,'$1<br>').replace(/\n/g,'<br>')}
 function renderRewardHub(t){let st=rewardStore(t);let selected=rewardOptions(t);let allExpenses=t.categories.expenses?.items||[];let currencies=selected.length?rewardTripCurrencies(t):[];rewardFxFetch(t,currencies);return `<div class="lulu-rewards">
 <div class="lulu-rewards-title">💳 我的旅行信用卡 <span>${selected.length} 張</span></div>
-<button type="button" class="lulu-rewards-open" onclick="rewardOpenPicker()"><span class="lulu-rewards-open-label">+ 從 Lulu 精選 31 個信用卡方案加入</span><span class="lulu-rewards-open-link">查看方案 ↗</span></button>
+<button type="button" class="lulu-rewards-open" onclick="rewardOpenPicker()"><span class="lulu-rewards-open-label">+ 選擇旅行信用卡（精選／個人卡庫）</span><span class="lulu-rewards-open-link">查看卡片 ↗</span></button>
 <details class="lulu-rewards-tutorial"><summary>💡 信用卡回饋怎麼自動統計？</summary><div class="lulu-rewards-tutorial-content"><div class="lulu-rewards-tutorial-steps"><div><span>①</span><b>加入信用卡</b><small>挑選這趟旅行會使用的卡片</small></div><div><span>②</span><b>新增花費</b><small>付款方式選擇對應信用卡</small></div><div><span>③</span><b>自動統計</b><small>查看已計入金額、剩餘額度與進度</small></div></div><small>此處統計刷卡額度，實際回饋仍以銀行公告與帳單為準</small></div></details>
 ${currencies.length?`<div class="lulu-rewards-rates"><b>外幣換算</b><div class="lulu-rewards-rates-note">優先採用臺銀即期賣出參考匯率<br>（僅用於信用卡額度統計使用）</div>${currencies.map(cur=>`<label>1 ${rewardEscape(cur)} = <input type="number" min="0" step="0.0001" placeholder="查詢中" value="${rewardFxInputValue(st,cur)}" onchange="rewardRate('${rewardEscape(cur)}',this.value)"> TWD <small>${rewardFxStatus(st,cur,t)}</small></label>`).join('')}</div>`:''}
 ${selected.length?selected.map(c=>{let used=rewardSpend(t,c.id),before=Number(st.before[c.id])||0,total=used+before,cap=Number(c.cap)||0,pct=cap?Math.min(100,total/cap*100):0,expired=c.valid&&new Date(c.valid+'T23:59:59')<new Date();return `<div class="lulu-rewards-card"><div class="lulu-rewards-card-head"><strong>${rewardEscape(c.name)}｜${c.pct}%</strong><button onclick="rewardChoose('${c.id}',false)">移除</button></div><small>${rewardEscape(c.region)}<br>活動到期日 ${rewardEscape(c.valid)} ${expired?'｜⚠️ 已過期':''}</small>${cap?`<div class="lulu-rewards-stats"><div class="lulu-rewards-before">出發前已刷 <input type="number" min="0" placeholder="0" value="${before||''}" onchange="rewardBefore('${c.id}',this.value)"></div></div>`:''}${cap?`<div class="lulu-rewards-bar"><i style="width:${pct}%"></i></div><small>已計入 NT$${Math.round(total).toLocaleString()}／額度 NT$${cap.toLocaleString()}</small><small class="lulu-rewards-remaining">剩餘 NT$${Math.max(0,Math.round(cap-total)).toLocaleString()}</small>`:`<small class="lulu-rewards-unlimited">回饋無上限</small><div class="lulu-rewards-unlimited-spend">本趟累計已刷 <strong>NT$${Math.round(used).toLocaleString()}</strong></div>`}${c.registration?`<label class="lulu-rewards-register"><input class="lulu-rewards-register-input" type="checkbox" ${st.registered[c.id]?'checked':''} onchange="rewardRegistered('${c.id}',this.checked)"><span class="lulu-rewards-register-circle" aria-hidden="true">✓</span><span>已完成銀行活動登錄</span></label>`:''}${rewardDetails(c)}</div>`}).join(''):'<div class="lulu-rewards-empty">先加入這趟會使用的信用卡<br>記帳時就能直接選擇付款卡片</div>'}
 <small class="lulu-rewards-foot">💡 刷卡統計資料依「花費與記帳」連動<br>⚠️ 實際入帳金額、海外交易手續費及回饋計算，仍以發卡銀行出帳與公告為準</small></div>`}
-function rewardOpenPicker(){ui.rewardPickerOpen=true;render()}
+function rewardOpenPicker(){ui.rewardPickerOpen=true;ui.rewardPickerTab=ui.rewardPickerTab||'recommended';render()}
 function rewardClosePicker(){ui.rewardPickerOpen=false;render()}
 function rewardPickerSpendSummary(c){
   // Long merchant lists remain available in the expanded conditions section.
@@ -4056,10 +4286,105 @@ function rewardPickerRegistration(c,st){
 }
 function rewardPickerModal(){
  const t=rewardTrip();if(!t)return '';
- const st=rewardStore(t);
- return `<div class="lulu-rewards-modal-overlay" onclick="rewardClosePicker()" role="presentation"><section class="lulu-rewards-modal" role="dialog" aria-modal="true" aria-label="精選信用卡方案" onclick="event.stopPropagation()"><div class="lulu-rewards-modal-head"><div><h2>精選信用卡方案</h2><div class="lulu-rewards-modal-disclaimer"><div>＊僅挑選海外回饋 3% 以上的信用卡</div><div>＊不包含 Apple Pay (AP)／Google Pay (GP)／Samsung Pay (SP) 之外的行動支付回饋</div></div></div><button type="button" onclick="rewardClosePicker()">關閉 ✕</button></div><div class="lulu-rewards-modal-list">${[...LULU_REWARD_CATALOG].sort((a,b)=>Number(b.pct||0)-Number(a.pct||0)).map(c=>`<article class="lulu-rewards-modal-card"><div class="lulu-rewards-modal-tag">${rewardEscape(c.region)}</div><h3>${rewardEscape(c.name)} <span>｜ ${rewardEscape(c.pct)}%</span></h3><div class="lulu-rewards-modal-meta">${c.cap?'回饋上限消費 NT$'+Number(c.cap).toLocaleString():''}${c.cap?'<br>':''}${rewardEscape(rewardPickerSpendSummary(c))}<br>活動到期日：${rewardEscape(c.valid||'依銀行公告')}</div>${rewardRegistrationBadge(c)}<button type="button" class="lulu-rewards-modal-add ${st.selected.includes(c.id)?'is-added':''}" onclick="rewardChoose('${c.id}',${!st.selected.includes(c.id)})">${st.selected.includes(c.id)?'✓ 已加入這趟旅行（點此移除）':'＋ 加入這趟旅行'}</button>${rewardDetails(c)}</article>`).join('')}</div></section></div>`;
+ const st=rewardStore(t),tab=ui.rewardPickerTab||'recommended',recommended=rewardRecommendationCards(t),personal=rewardPersonalLibrary();
+ const cards=tab==='personal'?personal:tab==='destination'?recommended:LULU_REWARD_CATALOG;
+ const tabs=[['recommended','Lulu 精選'],['destination','目的地推薦'],['personal','我的信用卡庫']];
+ return `<div class="lulu-rewards-modal-overlay" onclick="rewardClosePicker()" role="presentation"><section class="lulu-rewards-modal" role="dialog" aria-modal="true" aria-label="信用卡方案" onclick="event.stopPropagation()"><div class="lulu-rewards-modal-head"><div><h2>選擇旅行信用卡</h2><div class="lulu-rewards-modal-disclaimer">目的地推薦依行程名稱與適用地區初步篩選，請以銀行公告確認實際回饋條件</div></div><button type="button" onclick="rewardClosePicker()">關閉 ✕</button></div><div class="lulu-v20-tabs">${tabs.map(([key,label])=>`<button type="button" class="${tab===key?'active':''}" onclick="ui.rewardPickerTab='${key}';render()">${label}${key==='destination'?' ('+recommended.length+')':''}</button>`).join('')}</div>${tab==='personal'?`<div class="lulu-v20-personal-intro">新增一次，之後可在不同行程選用<br>個人信用卡庫儲存在登入帳號的 Supabase 雲端，可跨裝置使用</div><button type="button" class="lulu-v20-primary" onclick="rewardOpenCustomEditor()">+ 新增自訂信用卡</button>`:''}${tab==='destination'?`<div class="lulu-v20-personal-intro">目前行程：<b>${rewardEscape(t.destination||'未命名行程')}</b><br>以下僅為地區初步推薦，不代表保證符合所有回饋條件</div>`:''}<div class="lulu-rewards-modal-list">${cards.length?[...cards].sort((a,b)=>Number(b.pct||0)-Number(a.pct||0)).map(c=>`<article class="lulu-rewards-modal-card"><div class="lulu-rewards-modal-tag">${rewardEscape(c.region)}</div><h3>${rewardEscape(c.name)} <span>｜ ${rewardEscape(c.pct)}%</span></h3><div class="lulu-rewards-modal-meta">${c.cap?'回饋上限消費 NT$'+Number(c.cap).toLocaleString()+'<br>':'回饋無上限<br>'}${rewardEscape(rewardPickerSpendSummary(c))}<br>活動到期日：${rewardEscape(c.valid||'依銀行公告')}</div>${rewardRegistrationBadge(c)}<button type="button" class="lulu-rewards-modal-add ${st.selected.includes(c.id)?'is-added':''}" onclick="rewardChoose('${c.id}',${!st.selected.includes(c.id)})">${st.selected.includes(c.id)?'✓ 已加入這趟旅行（點此移除）':'+ 加入這趟旅行'}</button>${c.personal?`<div class="lulu-v20-card-actions"><button onclick="rewardOpenCustomEditor('${c.id}')">編輯卡片</button><button onclick="rewardDeleteCustomCard('${c.id}')">刪除卡片</button></div>`:''}${rewardDetails(c)}</article>`).join(''):'<div class="lulu-rewards-empty">'+(tab==='destination'?'目前無法依行程名稱辨識適用的信用卡，請查看 Lulu 精選或我的信用卡庫':'尚未新增個人信用卡，點選上方按鈕建立第一張')+'</div>'}</div></section></div>`;
 }
 function rewardPaymentChoices(t,current){let cards=rewardOptions(t);return cards.map(c=>`<option value="${rewardEscape(c.name)}" ${rewardCardPaymentMatches(current,c.name)?'selected':''}>💳 ${rewardEscape(c.name)}</option>`).join('')}
+
+const travelLinks = {
+  airportTransfer: 'https://www.klook.com/zh-TW/search/result/',
+  tours: 'https://www.klook.com/zh-TW/search/result/',
+  klookHome: 'https://www.klook.com/zh-TW/',
+  klookAid: '146792',
+  klookAdId: '1623421',
+  waysim: 'https://waysim.net?ref=rrrH2FdzBmGs',
+  waysimCode: 'rrrH2FdzBmGs',
+  hotel: '',
+  feedback: 'https://forms.gle/aoWj6gomCJ32Egme7',
+  cardApplications: {},
+};
+
+function travelLink(url, label){
+  if(!url || !/^https?:\/\//i.test(url))return '';
+  return '<a class="travel-link" href="'+escapeAttr(url)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(label)+'</a>';
+}
+
+function travelKlook(category, destination){
+  const airport=category==='overseasTransport';
+  const endpoint=airport?travelLinks.airportTransfer:travelLinks.tours;
+  const base=destination?endpoint:travelLinks.klookHome;
+  if(!endpoint||!base)return '';
+  const url=new URL(base);
+  if(destination)url.searchParams.set('query',destination+(airport?' 機場接送':' 一日遊 門票'));
+  url.searchParams.set('aid',travelLinks.klookAid);
+  if(airport&&destination&&travelLinks.klookAdId)url.searchParams.set('aff_adid',travelLinks.klookAdId);
+  return url.href;
+}
+
+function renderTravelRecommendations(trip, category){
+  const destination=String(trip.destination||'').trim();
+  let content='';
+  if(category==='overseasTransport'){
+    content=travelLink(travelKlook(category,destination),destination?'查看 '+destination+' 機場接送（Klook）↗':'逛逛 Klook 機場接送 ↗');
+  }else if(category==='bookedItinerary'){
+    content=travelLink(travelKlook(category,destination),destination?'逛逛 '+destination+' 一日遊＆門票（Klook）↗':'逛逛 Klook 行程與門票 ↗');
+  }else if(category==='sim'&&travelLinks.waysim){
+    content=travelLink(travelLinks.waysim,'前往 WaySim 威訊 ↗');
+    if(content&&travelLinks.waysimCode)content+='<div class="travel-copy">推薦碼 <code>'+escapeHtml(travelLinks.waysimCode)+'</code> <button class="travel-link" type="button" onclick="copyTravelReferral(this)">一鍵複製</button><span class="travel-copy-status" role="status"></span></div><small>新會員註冊輸入推薦碼可領 30 威訊點數</small>';
+  }else if(category==='flight'){
+    content='<small>💡 Lulu 建議：機票優先在航空公司官網預訂，遇到航班異動、改期或退票時最有保障。</small>';
+  }else if(category==='stay'||category==='hotel'){
+    content=travelLink(travelLinks.hotel,'查看住宿推薦 ↗');
+  }
+  return content?'<div class="travel-recommendations">'+content+'</div>':'';
+}
+
+function copyReferralFallback(code){
+  const field=document.createElement('textarea');
+  const previous=document.activeElement;
+  field.value=code;
+  field.readOnly=true;
+  field.style.cssText='position:fixed;top:0;left:0;opacity:0;pointer-events:none;font-size:16px';
+  document.body.append(field);
+  try{
+    field.focus();
+    field.select();
+    field.setSelectionRange(0,code.length);
+    return document.execCommand('copy');
+  }catch{
+    return false;
+  }finally{
+    field.remove();
+    previous?.focus({preventScroll:true});
+  }
+}
+
+async function copyTravelReferral(button){
+  let copied=false;
+  try{
+    if(navigator.clipboard?.writeText){
+      await navigator.clipboard.writeText(travelLinks.waysimCode);
+      copied=true;
+    }
+  }catch{}
+  if(!copied)copied=copyReferralFallback(travelLinks.waysimCode);
+  button.textContent=copied?'已複製 ✓':'一鍵複製';
+  button.nextElementSibling.textContent=copied?'':'無法自動複製，請長按推薦碼複製。';
+}
+
+function renderOkinawaFeedback(){
+  const button=travelLink(travelLinks.feedback,'填寫心得＆許願下一站（抽 $499 健檢）↗');
+  if(!button)return '';
+  return '<aside class="ov-feedback" aria-label="沖繩行程試營運回饋">'+
+    '<small class="ov-feedback-tag">🎁 試營運回饋抽獎｜12/18 抽出 2 名</small>'+
+    '<h3>沖繩行程功能好用嗎？花 1 分鐘填心得+許願下一站！</h3>'+
+    '<ol><li><strong>分享真實心得</strong>：哪個功能最實用、哪裡卡關或希望增加什麼功能</li>'+
+    '<li><strong>投票許願下一個區域</strong>：九州（福岡+熊本）、關西（大阪+京都）、東京近郊或北海道？下一版「實走路線+精選景點」由大家決定</li>'+
+    '<li><strong>留 E-mail 抽免費健檢</strong>：12/18 抽出 <strong>2 名</strong>，免費獲得<strong>價值 NT$499 的「Lulu 真人行程文字健檢」</strong><br>幫抓路線回頭路、車程／體力雷區與調整建議，非同步文字交付</li></ol>'+
+    button+'<small class="ov-feedback-note">※ 僅需約 1 分鐘，中獎名單將於 12/18 透過你留下的 E-mail 通知</small></aside>';
+}
 
 function renderCategoryCard(trip, cat){
   const catData = trip.categories[cat.id] || { items: [] };
@@ -4194,7 +4519,7 @@ function renderCategoryCard(trip, cat){
       }
     } else if (cat.id === 'expenses') {
       itemsHtml = renderExpenseToolbar(trip) + items.map((item, idx) => renderExpenseCompactItem(trip, cat, item, idx)).join('');
-      if(items.length===0) itemsHtml += `<div class="empty-cat">尚無手動記帳，按右下方「＋ 記一筆」開始</div>`;
+      if(items.length===0) itemsHtml += `<div class="empty-cat">尚無手動記帳，按右下方「+ 記一筆」開始</div>`;
     } else {
       itemsHtml = items.map((item, idx) => renderItemBlock(trip, cat, item, idx)).join('');
     }
@@ -4208,7 +4533,7 @@ function renderCategoryCard(trip, cat){
   const draft = ui.newItem[cat.id] || {};
   if(cat.type === 'expense'){
     addRowHtml = `
-      <button class="expense-add-fab" onclick="openExpenseAdd()">＋ 記一筆</button>
+      <button class="expense-add-fab" onclick="openExpenseAdd()">+ 記一筆</button>
       ${renderExpenseAddSheet(trip)}
     `;
   } else if(cat.type === 'itinerary') {
@@ -4258,7 +4583,7 @@ function renderCategoryCard(trip, cat){
       ${ui.receivableOpen && ui.receivableFilter==='pending' ? renderReceivablePanel(trip) : ''}
       ${renderExpenseSummaryPanel(trip)}
       <div class="expense-total">
-        <div class="expense-total-label">總花費統計 <span class="grand-total-note">（旅途中個人花費＋旅行固定支出，已扣除待收款金額）</span></div>
+        <div class="expense-total-label">總花費統計 <span class="grand-total-note">（旅途中個人花費+旅行固定支出，已扣除待收款金額）</span></div>
         ${totals.length===0 ? '<div class="lulu-expense-empty-total" style="font-size:12px;color:var(--ink-soft);">尚無花費紀錄</div>' : 
           totals.map(([cur, amt])=>`<div class="summary-row"><span>${escapeHtml(cur)}</span><span>${amt.toLocaleString()}</span></div>`).join('')}
       </div>
@@ -4324,8 +4649,10 @@ function renderCategoryCard(trip, cat){
 
       <div class="cat-body" data-cat-id="${cat.id}">
         ${itemsHtml}
+        ${renderTravelRecommendations(trip, cat.id)}
       </div>
       ${addRowHtml}
+      ${cat.id==='overseasTransport'?'<div class="ov-rental-add"><button type="button" data-ov="rental" data-cat="overseasTransport">+ 新增租車取還時間</button></div>':''}
       ${extraFooter}
     </div>
   `;
@@ -4427,6 +4754,7 @@ function renderItemBlock(trip, cat, item, idx){
           ` : `
             <input type="text" class="item-link" value="" onchange="updateItem('${cat.id}', '${item.id}', 'link', this.value)" placeholder="相關連結 URL (如地圖、訂單)">
           `)}
+          ${overviewSourceIds.includes(cat.id)?'<button type="button" class="ov-source-button" data-ov="schedule" data-cat="'+cat.id+'" data-id="'+escapeAttr(item.id)+'">設定時間與固定支出</button>':''}
           <textarea class="item-note" onchange="updateItem('${cat.id}', '${item.id}', 'note', this.value)" placeholder="備註說明...">${escapeHtml(item.note||'')}</textarea>
         </div>
       ` : ''}
@@ -4737,12 +5065,17 @@ function updateTripTitle(tripId, title){
 function updateTripDate(tripId, key, val){
   const trip = state.trips.find(t=>t.id===tripId);
   if(trip){
+    if(key==='endDate'&&val&&trip.startDate&&val<trip.startDate)return;
     trip[key] = val;
+    if(key==='startDate'&&val&&trip.endDate&&trip.endDate<val)trip.endDate='';
+    overviewTabs.delete(tripId);
     scheduleSave();
+    render();
   }
 }
 
 function openTrip(id){
+  overviewTabs.delete(id);
   state.currentTripId = id;
   state.view = 'trip';
   // 切換到不同行程時，把「新增項目」用的暫存草稿清空。
@@ -4756,6 +5089,7 @@ function openTrip(id){
 function renderModals(){
   let html = '';
   if(ui.rewardPickerOpen)html += rewardPickerModal();
+  if(ui.rewardCustomOpen)html += rewardCustomEditorModal();
 
   // 固定在畫面上的同步狀態提示：不管捲動到哪裡都看得到，
   // 只有在真的「同步中」才會出現，同步完成後會自動消失，
@@ -5091,6 +5425,308 @@ window.addEventListener('focus', () => {
   }
 });
 
+const overviewCatalog=[{"title":"牧志市場","region":"那霸","size":"半日","links":["搭輕軌至牧志站後步行","建議在市區步行"],"pair":"國際通","morning":true},{"title":"iias 沖繩豐崎","region":"豐崎","size":"半日","links":["查豐崎方向巴士","導航至 iias 沖繩豐崎"],"url":"https://toyosaki.iias.jp/access/","pair":"ASHIBINAA Outlet"},{"title":"PARCO CITY","region":"浦添","size":"半日","links":["查從那霸市區出發的巴士","導航至 PARCO CITY 停車場"],"url":"https://www.parcocity.jp/access/"},{"title":"美國村","region":"北谷","size":"半日","links":["查北谷方向巴士，預留回程","自駕到北谷，抵達後步行"]},{"title":"AEON MALL Okinawa Rycom","region":"北中城","size":"半日","links":["查 Rycom 方向巴士及回程","自駕到 Rycom，依現場指示停車"]},{"title":"古宇利島","region":"北部","size":"半日","links":["查古宇利島接駁與回程","自駕前往古宇利島"],"url":"","pair":"美麗海水族館"},{"title":"瀨長島","region":"豐崎","size":"半日","links":["查瀨長島方向巴士","導航至瀨長島"],"url":"https://www.naha-airport.co.jp/zh-hant/access/bus/"},{"title":"DMM Kariyushi 水族館","region":"豐崎","size":"半日","links":["查 iias 豐崎方向巴士","導航至 iias 豐崎"],"url":"https://kariyushi-aquarium.com/access/"},{"title":"首里城周邊","region":"那霸","size":"半日","links":["搭輕軌後步行","自駕並確認停車"]},{"title":"美麗海水族館","region":"北部","size":"半日","links":["查美麗海方向高速巴士","導航至海洋博公園"],"url":"https://www.oki-churaumi.jp/tc/guide/access/","pair":"古宇利島"},{"title":"JUNGLIA OKINAWA","region":"北部","size":"一日","links":["查官方接駁及回程","查園方停車與接駁"],"url":"https://junglia.jp/en/access"},{"title":"沖繩世界／玉泉洞","region":"南城","size":"半日","links":["查玉泉洞方向巴士及回程","導航至沖繩世界"],"url":"https://www.naha-airport.co.jp/zh-hant/access/bus/"},{"title":"國際通","region":"那霸","size":"半日","pair":"牧志市場","links":["搭輕軌後步行","建議在市區步行"]},{"title":"ASHIBINAA Outlet","region":"豐崎","size":"半日","pair":"iias 沖繩豐崎","links":["查豐崎方向巴士","導航至 ASHIBINAA Outlet"]},{"title":"波之上海灘","region":"那霸","size":"半日","links":["出發前查巴士班次與回程","導航至波之上海灘"],"url":"https://visitokinawajapan.com/discover/beach-information/naminoue-beach/"},{"title":"識名園","region":"那霸","size":"半日","links":["出發前查巴士班次與回程","導航至識名園"],"url":"https://visitokinawajapan.com/travel-inspiration/get-to-know-naha/"},{"title":"美麗 SUN 海灘","region":"豐崎","size":"半日","links":["出發前查巴士班次與回程","導航至美麗 SUN 海灘"],"url":"https://visitokinawajapan.com/destinations/okinawa-main-island/southern-okinawa-main-island/toyosaki/"},{"title":"今歸仁城跡","region":"北部","size":"半日","links":["出發前查巴士班次與回程","導航至今歸仁城跡"],"url":"https://visitokinawajapan.com/discover/world-heritage-top/nakijin-castle-ruins/"},{"title":"海洋博公園","region":"北部","size":"半日","links":["出發前查巴士班次與回程","導航至海洋博公園"],"url":"https://visitokinawajapan.com/destinations/okinawa-main-island/northern-okinawa-main-island/motobu-peninsula/"},{"title":"道之驛糸滿","region":"糸滿","size":"半日","links":["出發前查巴士班次與回程","導航至道之驛糸滿"],"url":"https://visitokinawajapan.com/plan-your-trip/getting-around-okinawa/okinawa-by-bus/shuttle-buses/"}];
+const overviewReferences=[{"title":"Lulu 首訪｜北谷+那霸自駕","meta":"2016.07 · 6 天 5 夜 · 7 人","url":"https://luluplore.com/travel-okinawa-1/","days":["晚抵那霸 → 取車 → 入住北谷","美麗海水族館 → 古宇利島","AEON MALL → 暖暮拉麵 → 入住那霸 → 波之上海灘","ASHIBINAA Outlet → 瀨長島 → 國際通","國際通 → 加油還車 → 回住宿","早班機回程，搭計程車到機場"]},{"title":"Lulu 二訪｜那霸住宿+部分租車","meta":"2023.12 · 4 天 3 夜 · 2 人","url":"https://luluplore.com/travel-okinawa-2/","days":["輕軌進那霸 → 牧志市場 → 國際通","租車 → 中部景點 → 美國村","中部景點 → AEON MALL → 回那霸","瀨長島 → 前往機場"]},{"title":"姊姊的沖繩購物路線｜住那霸不自駕","meta":"2026.08 · 5 天 4 夜 · 輕軌+計程車","days":["輕軌進那霸 → 國際通、唐吉軻德","計程車逛豐崎 → iias、豐崎海邊、ASHIBINAA Outlet","計程車前往浦添 → PARCO CITY","計程車前往 AEON MALL Okinawa Rycom → 回那霸逛波上宮","計程車前往機場，搭早班機回台"]}];
+
+const overviewSourceIds=['flight','stay','taiwanTransport','overseasTransport','bookedItinerary'];
+const overviewMethods=['尚未決定','輕軌+巴士','輕軌+巴士+計程車','自駕','部分日期租車'];
+const overviewTabs=new Map();
+const overviewMapPins=[['北部',76,18],['北中城',69,37],['北谷',49,43],['浦添',38,55],['那霸',34,67],['豐崎',33,85],['糸滿',41,94],['南城',68,82]];
+const overviewAirport=['','機場接送','輕軌','巴士','計程車','租車自駕'];
+let overviewDialogContext=null;
+function overviewTrip(){return state.trips.find(t=>t.id===state.currentTripId);}
+function overviewItems(trip,cat){return trip.categories[cat]?.items||[];}
+function overviewDate(s){return String(s||'').replaceAll('-','/');}
+function overviewDayOffset(iso,offset){return new Date(Date.parse(iso)+86400000*offset).toISOString().slice(0,10);}
+function overviewDays(trip){
+  const start=Date.parse(trip.startDate),end=Date.parse(trip.endDate);
+  if(!Number.isFinite(start)||!Number.isFinite(end)||end<start)return [];
+  const count=Math.min(366,Math.round((end-start)/86400000)+1);
+  return Array.from({length:count},(_,i)=>overviewDayOffset(trip.startDate,i));
+}
+function overviewClock(t){return /^\d\d:\d\d$/.test(t||'')?t:'';}
+function overviewEventList(trip){
+  const days=overviewDays(trip), rows=[];
+  for(const cat of overviewSourceIds){
+    for(const item of overviewItems(trip,cat)){
+      const p=item.overviewSchedule||{};
+      const start=p.startDate||item.date||'';
+      const end=p.endDate||'';
+      const push=(date,time,label,edge)=>rows.push({cat,id:item.id,date,time:overviewClock(time),title:(label?label+' · ':'')+item.text,method:p.method||'',edge});
+      const labels=cat==='flight'?['起飛','抵達']:cat==='stay'?['入住','退房']:p.rental?['取車','還車']:['','結束'];
+      push(start,p.startTime,end||p.rental?labels[0]:'','start');
+      if(end)push(end,p.endTime,labels[1],'end');
+    }
+  }
+  for(const item of overviewItems(trip,'routePlanning')){
+    const day=(item.day||'').trim(), n=day.match(/^(?:day\s*|d\s*|第\s*)(\d+)\s*天?$/i);
+    const date=item.date||(n?days[Number(n[1])-1]:toISODate(day,trip))||'';
+    rows.push({cat:'routePlanning',id:item.id,date,time:overviewClock(item.overviewTime),title:item.text,link:item.link,slot:item.overviewSlot,warning:item.overviewWarning,spot:item.overviewSpot,transport:item.overviewTransport,address:item.overviewAddress});
+  }
+  return rows.sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999')||(a.time||'99:99').localeCompare(b.time||'99:99'));
+}
+function overviewToday(){
+ return new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+}
+function overviewCountdown(trip){
+ if(!trip.startDate)return '';
+ const today=overviewToday(), remaining=(Date.parse(trip.startDate)-Date.parse(today))/86400000;
+ if(!Number.isFinite(remaining))return '';
+ return remaining>0?'距離出發倒數 '+remaining+' 天':remaining===0?'今天出發！':today<=trip.endDate?'旅途中':'旅程已結束';
+}
+function overviewIsOkinawa(trip){return /沖繩|冲绳|okinawa|那霸|naha/i.test(trip.destination);}
+function overviewActions(date,okinawa){
+ return '<div class="ov-actions">'+(okinawa?'<button type="button" data-ov="spots" data-date="'+date+'">+ 選景點</button>':'')+
+ '<button type="button" data-ov="custom" data-date="'+date+'">+ 自訂行程</button></div>';
+}
+function overviewMethodText(method,trip){
+ if(!overviewIsOkinawa(trip))return method;
+ const labels={'輕軌':'輕軌 · 那霸機場 ↔ 牧志站參考車程約 16–17 分','計程車':'計程車 · 原型示意約 15–25 分','機場接送':'機場接送 · 原型示意約 15–25 分','巴士':'巴士 · 原型示意約 25–40 分','租車自駕':'租車自駕 · 請確認取還車及車程'};
+ return labels[method]||method;
+}
+function overviewRow(row,trip,from){
+ const key=escapeAttr(row.cat),id=escapeAttr(row.id), title=escapeHtml(row.title||'未命名');
+ const route=row.cat==='routePlanning';
+ const spot=Number.isInteger(row.spot)?overviewCatalog[row.spot]:null;
+ const link=row.address||spot? 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(row.title+' '+(row.address||trip.destination)):row.link;
+ const safeLink=/^https?:\/\//i.test(link||'')?link:'';
+ const origin=from||trip.destination;
+ const driving=row.transport==='自駕'||row.transport==='部分日期租車'&&overviewItems(trip,'overseasTransport').some(i=>i.overviewSchedule?.rental&&i.overviewSchedule.startDate<=row.date&&row.date<=i.overviewSchedule.endDate);
+ const directions='https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(origin)+'&destination='+encodeURIComponent(row.address||row.title+' '+trip.destination)+'&travelmode='+(driving?'driving':'transit');
+ const rentalAvailable=overviewItems(trip,'overseasTransport').some(i=>{
+   const p=i.overviewSchedule;
+   if(!p?.rental||!p.startDate||!p.endDate||!row.time)return false;
+   const instant=row.date+'T'+row.time;
+   return p.startDate+'T'+(p.startTime||'23:59')<=instant&&instant<p.endDate+'T'+(p.endTime||'00:00');
+ });
+ const recommendation=row.transport==='尚未決定'||!row.transport?'交通方式待確認':row.transport==='部分日期租車'?(rentalAvailable?'租車時段內，可考慮自駕':'這段沒有確認的租車時段，請查大眾運輸'):row.transport;
+ const transport=route&&(spot||row.address)?'<details class="ov-transport"><summary>交通路線與時間</summary><div>'+escapeHtml(origin)+' → '+title+'</div><div>'+escapeHtml(recommendation)+'</div><a target="_blank" rel="noopener noreferrer" href="'+escapeAttr(directions)+'">用 Google Maps 查車程</a></details>':'';
+ return '<div class="ov-row"><span>'+escapeHtml(row.time||row.slot||'待定')+'</span><div><button class="ov-title" type="button" data-ov="'+(route?'edit-route':'schedule')+'" data-cat="'+key+'" data-id="'+id+'" data-date="'+escapeAttr(row.date||'')+'">'+title+'</button>'+
+ (row.method?'<small>'+escapeHtml(overviewMethodText(row.method,trip))+'</small>':'')+
+ (row.warning?'<small class="ov-warn">'+escapeHtml(row.warning)+'</small>':'')+
+ transport+(safeLink?'<a class="ov-maplink" target="_blank" rel="noopener noreferrer" href="'+escapeAttr(safeLink)+'">地圖／相關連結</a>':'')+
+ '</div></div>';
+}
+function renderDailyOverview(trip){
+ const days=overviewDays(trip),rows=overviewEventList(trip),okinawa=overviewIsOkinawa(trip),picked=overviewTabs.get(trip.id)||'';
+ const tabs='<nav class="ov-days" aria-label="行程日期"><button type="button" data-ov="day" data-date="" aria-pressed="'+(!picked)+'">行程總覽</button>'+days.map((d,i)=>'<button type="button" data-ov="day" data-date="'+d+'" aria-pressed="'+(d===picked)+'">Day '+(i+1)+' · '+d.slice(5).replace('-','/')+'</button>').join('')+'</nav>';
+ const visible=picked&&days.includes(picked)?[picked]:days;
+ const cards=visible.map(date=>{
+   let from=trip.destination;
+   const content=rows.filter(r=>r.date===date).map(row=>{
+     const out=overviewRow(row,trip,from);
+     if(row.cat==='routePlanning'&&row.time)from=row.address||row.title+' '+trip.destination;
+     return out;
+   }).join('');
+   return '<article class="ov-day"><h3><span>Day '+(days.indexOf(date)+1)+'</span><time datetime="'+date+'">'+overviewDate(date)+'</time></h3>'+
+   '<div class="ov-day-items">'+(content||'<p>這天還有空檔。</p>')+'</div>'+overviewActions(date,okinawa)+'</article>';
+ });
+ const pending=rows.filter(r=>!days.includes(r.date));
+ return '<section id="daily-overview" class="ov" aria-label="每日行程">'+
+ '<nav class="ov-nav" aria-label="旅行功能"><button type="button" data-ov="overview">每日行程</button>'+CATS.map(c=>'<button type="button" data-ov="category" data-cat="'+c.id+'">'+escapeHtml(c.label)+'</button>').join('')+'</nav>'+
+ (okinawa?'<div class="ov-feature"><div><strong>用 Lulu 的路線快速排</strong><small>三趟實旅行程可以逐日參考。</small></div><button type="button" class="ov-primary" data-ov="references">看三趟實旅行程</button></div>':'')+
+ (days.length?tabs+'<div class="ov-board">'+cards.join('')+'</div>':'<p class="ov-empty">先在旅程封面設定出發和回程日期。</p>')+
+ (pending.length?'<details class="ov-pending"><summary>待安排或日期在旅程外（'+pending.length+'）</summary>'+pending.map(r=>overviewRow(r,trip)).join('')+'</details>':'')+
+ (okinawa?renderOkinawaFeedback():'')+
+ '</section>';
+}
+function overviewDialog(html){
+ const dialog=document.getElementById('overview-dialog');
+ document.getElementById('overview-dialog-body').innerHTML=html;
+ if(!dialog.open){dialog.showModal();dialog.focus({preventScroll:true});}
+}
+function overviewReturnCalendar(trip, month, edge){
+ const outbound=edge==='start';
+ const min=outbound?'':trip.startDate||'';
+ const startMonth=(trip.startDate||trip.endDate||overviewToday()).slice(0,7);
+ const chosen=outbound?trip.startDate:trip.endDate;
+ const visibleMonth=month||startMonth;
+ const first=visibleMonth+'-01';
+ const [year,number]=visibleMonth.split('-').map(Number);
+ const previous=overviewDayOffset(first,-1).slice(0,7);
+ const count=new Date(Date.UTC(year,number,0)).getUTCDate();
+ const following=overviewDayOffset(first,count).slice(0,7);
+ const offset=new Date(first).getUTCDay();
+ const dates=Array.from({length:count},(_,index)=>{
+   const date=overviewDayOffset(first,index);
+   return '<button type="button" data-ov="return-date" data-edge="'+(outbound?'start':'end')+'" data-date="'+date+'" aria-label="'+overviewDate(date)+'" aria-pressed="'+(date===chosen)+'" '+(min&&date<min?'disabled':'')+'>'+(index+1)+'</button>';
+ }).join('');
+ overviewDialog('<h2>選擇'+(outbound?'去程':'回程')+'日期</h2><div class="ov-calendar-heading"><button type="button" data-ov="return-calendar" data-edge="'+(outbound?'start':'end')+'" data-date="'+previous+'" aria-label="上個月" '+(min&&previous<startMonth?'disabled':'')+'>‹</button><strong aria-live="polite">'+year+' 年 '+number+' 月</strong><button type="button" data-ov="return-calendar" data-edge="'+(outbound?'start':'end')+'" data-date="'+following+'" aria-label="下個月">›</button></div><div class="ov-calendar">'+['日','一','二','三','四','五','六'].map(day=>'<span>'+day+'</span>').join('')+'<span style="grid-column:span '+offset+'" '+(offset?'':'hidden')+'></span>'+dates+'</div><div class="ov-actions">'+overviewClose+'</div>');
+}
+const overviewClose='<button type="button" data-ov="close">取消</button>';
+function overviewInput(label,name,type,value,required=false){
+ return '<label>'+label+'<input type="'+type+'" name="'+name+'" value="'+escapeAttr(value||'')+'" '+(required?'required':'')+'></label>';
+}
+function overviewSourceForm(trip,cat,id){
+ const item=overviewItems(trip,cat).find(i=>String(i.id)===id);
+ const p=item?.overviewSchedule||{}, rental=!id||p.rental;
+ if(id&&!item)return;
+ overviewDialogContext={type:'source',tripId:trip.id,cat,id};
+ const name=cat==='flight'?'起飛':cat==='stay'?'入住':rental?'取車':'開始';
+ const end=cat==='flight'?'抵達':cat==='stay'?'退房':rental?'還車':'結束';
+ overviewDialog('<form id="overview-form"><h2>'+(id?'編輯行程時間':'新增租車紀錄')+'</h2>'+
+ overviewInput('事項','title','text',item?.text,true)+
+ '<div class="ov-formgrid">'+overviewInput(name+'日期','startDate','date',p.startDate||item?.date)+overviewInput(name+'時間','startTime','time',p.startTime)+
+ overviewInput(end+'日期','endDate','date',p.endDate)+overviewInput(end+'時間','endTime','time',p.endTime)+'</div>'+
+ (cat==='flight'?'<p class="ov-muted">起飛與抵達請各填機場當地日期時間，跨時區依兩個當地時間顯示。</p>':'')+
+ (cat==='overseasTransport'||cat==='taiwanTransport'?'<label>機場交通方式（選填）<select name="method">'+overviewAirport.map(m=>'<option value="'+m+'" '+(p.method===m?'selected':'')+'>'+(m||'請選擇')+'</option>').join('')+'</select></label>':'')+
+ '<div class="ov-formgrid">'+overviewInput('金額','amount','number',item?.amount)+overviewInput('幣別','currency','text',item?.currency)+'</div>'+
+ '<p class="ov-muted">金額會依原有規則列入旅行固定支出。</p><div role="alert" class="ov-warn"></div><div class="ov-actions"><button class="ov-primary" type="submit">儲存並同步</button>'+overviewClose+'</div></form>');
+}
+function overviewCustomForm(trip,date,id){
+ const item=overviewItems(trip,'routePlanning').find(i=>String(i.id)===id);
+ overviewDialogContext={type:'custom',tripId:trip.id,id};
+ overviewDialog('<form id="overview-form"><h2>'+(id?'編輯行程':'新增自訂行程')+'</h2>'+
+ overviewInput('地點或事項','title','text',item?.text,true)+
+ '<div class="ov-formgrid">'+overviewInput('日期','date','date',date||item?.date,true)+overviewInput('時間（選填）','time','time',item?.overviewTime)+'</div>'+
+ overviewInput('Google Maps 搜尋地址（選填）','address','text',item?.overviewAddress)+
+ '<div role="alert" class="ov-warn"></div><div class="ov-actions"><button class="ov-primary" type="submit">儲存行程</button>'+overviewClose+(id?'<button type="button" data-ov="remove-route" data-id="'+escapeAttr(id)+'">移除</button>':'')+'</div></form>');
+}
+function overviewFindSlots(trip,date){
+ const all=overviewEventList(trip).filter(r=>r.date&&r.time);
+ const rows=all.filter(r=>r.date===date);
+ const minute=t=>Number(t.slice(0,2))*60+Number(t.slice(3));
+ const inbound=all.find(r=>r.cat==='flight'&&r.edge==='end');
+ const outbound=all.filter(r=>r.cat==='flight'&&r.edge==='start').at(-1);
+ const arrivals=inbound?.date===date?[inbound]:[], departures=outbound?.date===date?[outbound]:[];
+ const min=arrivals.length?Math.max(...arrivals.map(r=>minute(r.time)+90)):0;
+ const max=departures.length?Math.min(...departures.map(r=>minute(r.time)-120)):1440;
+ return [[540,720,'09:00','上午'],[810,1050,'13:30','下午']].filter(([a,b])=>a>=min&&b<=max&&!rows.some(r=>minute(r.time)>=a&&minute(r.time)<b||(r.slot==='整天'&&a>=540)));
+}
+function overviewUsedSpots(trip){
+ const used=new Set();
+ for(const item of overviewItems(trip,'routePlanning')){
+   used.add(item.overviewSpot);
+   const oldBundles={'國際通+牧志市場':[0,12],'iias 沖繩豐崎+ASHIBINAA Outlet':[1,13],'美麗海水族館+古宇利島':[5,9]};
+   for(const index of oldBundles[item.text?.replaceAll(String.fromCharCode(0xff0b),"+")]||[])used.add(index);
+ }
+ return used;
+}
+function overviewSpotsForm(trip,date){
+ overviewDialogContext={type:'spots',tripId:trip.id,date};
+ const used=overviewUsedSpots(trip);
+ const free=overviewFindSlots(trip,date);
+ const locate=(region)=>overviewCatalog.map((s,i)=>({s,i})).filter(({s,i})=>!used.has(i)&&s.region===region);
+ const bins=overviewMapPins.map(([region])=>({region,items:locate(region)})).filter(bin=>bin.items.length);
+ overviewDialog('<form id="overview-form"><h2>挑選沖繩景點 · '+overviewDate(date)+'</h2><label>主要交通<select name="method">'+overviewMethods.map(m=>'<option>'+m+'</option>').join('')+'</select></label>'+
+ '<div class="ov-map" aria-label="沖繩分區示意">'+overviewMapPins.map(([r,x,y])=>'<button type="button" class="ov-pin" style="--x:'+x+'%;--y:'+y+'%" data-ov="region" data-region="'+r+'">'+r+'</button>').join('')+'<span class="ov-airport">✈</span></div><div class="ov-actions"><span>✈ 那霸機場</span><button type="button" data-ov="region" data-region="">查看沖繩全圖</button></div>'+
+ bins.map(({region,items})=>'<section class="ov-region" data-region-group="'+region+'"><h3>'+region+'</h3>'+items.map(({s,i})=>'<label class="ov-option"><input type="checkbox" name="spot" value="'+i+'"><span>'+escapeHtml(s.title)+' <small>（建議旅遊時間：'+s.size+'）</small>'+(s.pair?'<small>可順遊 '+escapeHtml(s.pair)+'</small>':'')+((s.morning&&!free.some(f=>f[3]==='上午'))||(s.size==='一日'?free.length<2:!free.length)?'<small class="ov-warn">可用時間可能不夠，仍可先加入。</small>':'')+'</span></label>').join('')+'</section>').join('')+
+ (bins.length?'':'<p>這些建議路線都已加入旅程。</p>')+
+ '<div role="alert" class="ov-warn"></div><div class="ov-actions ov-sticky"><button type="submit" class="ov-primary">加入行程</button>'+overviewClose+'</div></form>');
+}
+function overviewRefs(index){
+ const ref=overviewReferences[index];
+ overviewDialog(ref?'<h2>'+escapeHtml(ref.title)+'</h2><p>'+escapeHtml(ref.meta)+'</p><ol>'+ref.days.map(day=>'<li>'+escapeHtml(day)+'</li>').join('')+'</ol>'+
+ (ref.url?'<a href="'+ref.url+'" target="_blank" rel="noopener noreferrer">看完整攻略</a>':'<small>姊姊規劃・Lulu 協助查票</small>')+'<div class="ov-actions"><button type="button" data-ov="references">回三趟行程</button>'+overviewClose+'</div>':
+ '<h2>三趟沖繩實旅行程</h2><div class="ov-refgrid">'+overviewReferences.map((t,i)=>'<button type="button" data-ov="reference" data-index="'+i+'"><strong>'+escapeHtml(t.title)+'</strong><small>'+escapeHtml(t.meta)+'</small></button>').join('')+'</div><div class="ov-actions">'+overviewClose+'</div>');
+}
+function overviewAddRoute(trip,attrs){
+ const item={id:uid(),checked:false,note:'',link:'',day:'',amount:'',currency:'',...attrs};
+ if(item.date){
+   const i=overviewDays(trip).indexOf(item.date);
+   item.day=i>=0?'Day '+(i+1):item.date;
+ }
+ trip.categories.routePlanning.items.push(item);
+}
+function overviewSave(){
+ scheduleSave();
+ render();
+}
+function overviewDemo(){
+ let t=state.trips.find(x=>x.categories.routePlanning?.okinawaSample&&(!currentUser||x.user_id===currentUser.id));
+ if(!t){
+   t={id:uid(),user_id:currentUser?.id||null,_localPending:true,updated_at:new Date().toISOString(),destination:'沖繩自由行｜示範旅程',startDate:'2027-05-14',endDate:'2027-05-17',categories:emptyCategories()};
+   const seed=(cat,text,amount,currency,date,schedule)=>t.categories[cat].items.push({id:uid(),text,amount,currency,date,checked:true,note:'',link:'',overviewSchedule:schedule});
+   seed('flight','台北桃園 → 那霸',4800,'TWD','2027-05-14',{startDate:'2027-05-14',startTime:'10:05',endDate:'2027-05-14',endTime:'12:45'});
+   seed('flight','那霸 → 台北桃園',4400,'TWD','2027-05-17',{startDate:'2027-05-17',startTime:'08:30',endDate:'2027-05-17',endTime:'09:05'});
+   seed('stay','國際通附近飯店',28500,'JPY','2027-05-14',{startDate:'2027-05-14',startTime:'16:00',endDate:'2027-05-17',endTime:'06:00'});
+   seed('overseasTransport','那霸機場 → 那霸市區',2200,'JPY','2027-05-14',{startDate:'2027-05-14',startTime:'14:15',method:'機場接送'});
+   seed('overseasTransport','那霸市區 → 那霸機場',2300,'JPY','2027-05-17',{startDate:'2027-05-17',startTime:'06:15',method:'計程車'});
+   seed('overseasTransport','租車',9800,'JPY','2027-05-15',{startDate:'2027-05-15',startTime:'08:00',endDate:'2027-05-16',endTime:'17:00',rental:true});
+   seed('bookedItinerary','那霸晚餐預約','','JPY','2027-05-16',{startDate:'2027-05-16',startTime:'18:30'});
+   t.categories.routePlanning.okinawaSample=true;
+   state.trips.push(t);
+   openTrip(t.id);
+   scheduleSave();
+   return;
+ }
+ openTrip(t.id);
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-ov]');
+ if(!b)return;
+ const {ov,date,id,cat,index,region}=b.dataset,trip=overviewTrip();
+ if(ov==='demo'){overviewDemo();return;}
+ const dialog=document.getElementById('overview-dialog');
+ if(ov==='close'){dialog.close();return;}
+ if(!trip)return;
+ if(ov==='return-calendar'){overviewReturnCalendar(trip,date,b.dataset.edge);return;}
+ if(ov==='return-date'){dialog.close();updateTripDate(trip.id,b.dataset.edge==='start'?'startDate':'endDate',date);return;}
+ if(ov==='overview'){overviewTabs.delete(trip.id);render();document.getElementById('daily-overview').scrollIntoView({block:'start'});return;}
+ if(ov==='category'){document.querySelector('.cat-card[data-cat="'+cat+'"]')?.scrollIntoView({block:'start'});return;}
+ if(ov==='day'){overviewTabs.set(trip.id,date);render();return;}
+ if(ov==='references'||ov==='reference'){overviewRefs(index);return;}
+ if(ov==='region'){
+   dialog.querySelectorAll('[data-region-group]').forEach(group=>group.hidden=Boolean(region&&region!==group.dataset.regionGroup));
+   dialog.querySelectorAll('[data-region]').forEach(pin=>pin.setAttribute('aria-pressed',String(pin.dataset.region===region)));
+   return;
+ }
+ if(ov==='schedule'||ov==='rental'){overviewSourceForm(trip,cat,id);return;}
+ if(ov==='custom'||ov==='edit-route'){overviewCustomForm(trip,date,id);return;}
+ if(ov==='spots'){overviewSpotsForm(trip,date);return;}
+ if(ov==='remove-route'){dialog.close();deleteItem('routePlanning',id);return;}
+});
+document.addEventListener('submit',e=>{
+ if(e.target.id!=='overview-form')return;
+ e.preventDefault();
+ const ctx=overviewDialogContext, trip=overviewTrip();
+ if(!ctx||!trip||trip.id!==ctx.tripId)return;
+ const form=new FormData(e.target), get=name=>String(form.get(name)||'').trim();
+ const alert=e.target.querySelector('[role=alert]');
+ if(ctx.type==='source'){
+   const old=overviewItems(trip,ctx.cat).find(i=>String(i.id)===ctx.id);
+   if(ctx.id&&!old)return;
+   const startDate=get('startDate'),endDate=get('endDate'),startTime=get('startTime'),endTime=get('endTime');
+   const rental=!ctx.id||Boolean(old?.overviewSchedule?.rental);
+   if(!get('title')){alert.textContent='請填寫事項名稱。';return;}
+   if((startTime&&!startDate)||(endTime&&!endDate)||(rental&&!(startDate&&endDate&&startTime&&endTime))){
+     alert.textContent='請補齊日期；租車需同時填取車和還車時間。';return;
+   }
+   if((rental&&endDate+'T'+endTime<=startDate+'T'+startTime)||(ctx.cat==='stay'&&startDate&&endDate&&endDate<startDate)){
+     alert.textContent='結束時間需在開始之後。';return;
+   }
+   const fields={text:get('title'),date:startDate,amount:get('amount'),currency:get('currency'),
+    overviewSchedule:{startDate,startTime,endDate,endTime,method:get('method'),rental}};
+   if(old)Object.assign(old,fields);
+   else trip.categories[ctx.cat].items.push({id:uid(),checked:false,note:'',link:'',...fields});
+ }else if(ctx.type==='custom'){
+   const title=get('title'), date=get('date');
+   if(!title||!date){alert.textContent='請填寫名稱和日期。';return;}
+   const old=overviewItems(trip,'routePlanning').find(i=>String(i.id)===ctx.id);
+   if(ctx.id&&!old)return;
+   const i=overviewDays(trip).indexOf(date);
+   const attributes={text:title,date,day:i>=0?'Day '+(i+1):date,overviewTime:get('time'),overviewAddress:get('address'),overviewSlot:'',overviewWarning:''};
+   if(old)Object.assign(old,attributes);else overviewAddRoute(trip,attributes);
+ }else{
+   const selected=form.getAll('spot').map(Number).filter(i=>Number.isInteger(i)&&overviewCatalog[i]);
+   if(!selected.length){alert.textContent='請先選一個景點。';return;}
+   const used=overviewUsedSpots(trip);
+   const date=ctx.date;
+   let free=overviewFindSlots(trip,date);
+   for(const i of selected){
+     if(used.has(i))continue;
+     const spot=overviewCatalog[i],full=spot.size==='一日';
+     const candidate=full?(free.length===2?free[0]:null):spot.morning?free.find(f=>f[3]==='上午'):free[0];
+     const time=candidate?.[2]||'',slot=candidate?(full?'整天':candidate[3]):'';
+     if(candidate)free=full?[]:free.filter(f=>f!==candidate);
+     overviewAddRoute(trip,{text:spot.title,date,overviewSpot:i,overviewTime:time,overviewSlot:slot,overviewTransport:get('method'),overviewWarning:time?'':'時間待確認，這天的空檔可能不足。'});
+     used.add(i);
+   }
+ }
+ document.getElementById('overview-dialog').close();
+ overviewSave();
+});
+
 /* 程式進入點 */
 document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('import-input').addEventListener('change', importJSON);
@@ -5099,3 +5735,4 @@ document.addEventListener('DOMContentLoaded', () => {
 </script>
 </body>
 </html>
+
