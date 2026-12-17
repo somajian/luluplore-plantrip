@@ -1356,15 +1356,18 @@ input,textarea,select{font-family:inherit;}
 .travel-copy{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .travel-copy code{-webkit-user-select:text;user-select:text}
 .travel-copy-status:empty{display:none}
-.ov-feedback{margin-top:18px;padding:14px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card)}
-.ov-feedback h3{margin:8px 0}
-.ov-feedback ol{padding-inline-start:22px;font-size:14px}
-.ov-feedback{line-height:1.75}
-.ov-feedback li+li{margin-top:14px}
-.ov-feedback h3{line-height:1.45}
-.ov-feedback .travel-link{margin-top:4px}
-.ov-feedback-tag,.ov-feedback-note,.travel-disclosure{color:var(--ink-soft)}
-.ov-feedback-note{display:block;margin-top:8px}
+.ov-feedback{margin-top:18px;padding:18px;border:1px solid #e2d4c1;border-radius:var(--radius);background:#faf6ee;color:#493b2d;line-height:1.65}
+.ov-feedback h3{margin:7px 0;font-size:clamp(19px,4.5vw,24px);line-height:1.4;color:#795a39}
+.ov-feedback p{margin:0;font-size:14px}
+.ov-feedback-tag,.ov-feedback-note{color:#75634e;font-size:12px}
+.travel-disclosure{color:var(--ink-soft)}
+.ov-feedback-benefits{margin:14px 0;padding:12px 14px;background:#f0e7d9;border-radius:10px;font-size:14px}
+.ov-feedback-benefits ul{list-style:none;padding:0;margin:7px 0 0}
+.ov-feedback-benefits li{padding-left:20px;position:relative}
+.ov-feedback-benefits li::before{content:'✓';position:absolute;left:0;color:#795a39;font-weight:700}
+.ov-feedback-benefits li+li{margin-top:5px}
+.ov-feedback .travel-link{display:block;width:100%;margin-top:14px;padding:12px 10px;text-align:center;background:#795a39;color:#fff;border:1px solid #795a39;font-size:15px;font-weight:700;border-radius:10px}
+.ov-feedback-note{display:block;margin-top:9px;text-align:center}
 @media(max-width:360px){.ov .ov-nav,.ov .ov-days{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #overview-dialog .ov-option{display:grid;grid-template-columns:auto 60px minmax(0,1fr);gap:10px;align-items:center;padding:10px 0;cursor:pointer}
 .ov-thumb{width:60px;height:60px;position:relative;overflow:hidden;border-radius:8px;background:var(--paper-deep);display:grid;place-items:center;color:var(--ink-soft)}
@@ -1553,6 +1556,29 @@ input,textarea,select{font-family:inherit;}
   gtag('js', new Date());
   gtag('config', 'G-WQ3EJKZK5N');
 </script>
+
+<style id="okinawa-home-hero-style">
+.okinawa-home-hero{box-sizing:border-box;margin:18px 0 20px;padding:24px;border:1px solid #d2b887;border-radius:18px;background:linear-gradient(135deg,#fffaf0,#f1e5cf);color:#263247;box-shadow:0 5px 16px rgba(100,75,40,.08)}
+.okinawa-home-kicker{display:inline-block;padding:5px 12px;border-radius:20px;background:#e9d8b8;color:#73522e;font-size:13px;font-weight:700;letter-spacing:.04em}
+.okinawa-home-hero h2{font-size:clamp(22px,4vw,32px);line-height:1.35;margin:12px 0 8px;color:#263247;font-weight:800}
+.okinawa-home-hero p{margin:0 0 14px;font-size:15px;line-height:1.65}
+.okinawa-home-features{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 18px;font-size:14px;color:#73522e;font-weight:600}
+.okinawa-home-hero .okinawa-home-cta{display:block;width:100%;max-width:460px;min-height:48px;padding:12px 16px;border:1px solid #875034;border-radius:12px;background:#99583b;color:#fff;font-size:17px;font-weight:800;cursor:pointer;text-align:center;white-space:normal}
+.okinawa-home-hero .okinawa-home-cta:hover{background:#81472f}.okinawa-home-hero .okinawa-home-cta:focus-visible{outline:3px solid #b58b50;outline-offset:3px}
+.okinawa-home-reward{margin-top:12px;font-size:13px;line-height:1.7;color:#73522e}
+@media(max-width:500px){.okinawa-home-hero{padding:18px 15px;margin:12px 0 16px}.okinawa-home-features{gap:6px 12px;font-size:13px}.okinawa-home-hero .okinawa-home-cta{font-size:16px}}
+</style>
+<style id="overview-day-action-style">
+/* Daily itinerary add actions only; existing itinerary entries stay unchanged. */
+.ov .ov-day > .ov-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);align-items:stretch}
+.ov .ov-day > .ov-actions > button[data-ov="spots"],
+.ov .ov-day > .ov-actions > button[data-ov="custom"]{width:100%;box-sizing:border-box;min-height:44px;padding:10px 8px;text-align:center;font-weight:700;border-radius:9px;white-space:normal}
+.ov .ov-day > .ov-actions > button[data-ov="spots"]{background:#8b704b;color:#fff;border-color:#8b704b}
+.ov .ov-day > .ov-actions > button[data-ov="spots"]:hover{background:#755c3c;border-color:#755c3c}
+.ov .ov-day > .ov-actions > button[data-ov="custom"]{background:#e9dfcd;color:#624b30;border-color:#d2c2a6}
+.ov .ov-day > .ov-actions > button[data-ov="custom"]:hover{background:#ded0b7;border-color:#b9a580}
+@media(max-width:600px){.ov .ov-day > .ov-actions{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <div id="app"></div>
@@ -3891,12 +3917,20 @@ function renderTripList(){
   `;
 
   return `
-    ${renderAuthBar()}
     <div class="brand">
       <h1>旅行規劃 All in One</h1>
       <span class="made-by">MADE BY LULUPLORE</span>
     </div>
     <p class="brand-sub">自助旅行SOP，輕鬆整合所有資訊，隨時掌握旅程訊息！</p>
+    <section class="okinawa-home-hero" aria-labelledby="okinawa-home-title">
+      <div class="okinawa-home-kicker">沖繩新功能｜限時搶先體驗</div>
+      <h2 id="okinawa-home-title">沖繩 4 天行程，直接拿去用！</h2>
+      <p>不用從零開始規劃，打開就是排好的示範旅程</p>
+      <div class="okinawa-home-features"><span>✓ 內建精選景點</span><span>✓ 勾選景點估算車程</span><span>✓ 自由調整行程順序</span></div>
+      <button class="ov-demo-button okinawa-home-cta" type="button" data-ov="demo">立即體驗沖繩行程規劃 →</button>
+      <div class="okinawa-home-reward">體驗後分享心得，就有機會抽價值 NT$499 真人行程文字健檢<br>12/18 抽出 2 名</div>
+    </section>
+    ${renderAuthBar()}
     <details class="plantrip-install">
     <summary>
       <span class="ri-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>把旅行規劃放進手機桌面！<svg class="ri-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
@@ -3924,7 +3958,6 @@ function renderTripList(){
         <div>未登入時，旅行資料僅儲存在目前的瀏覽器中<br>無法跨裝置同步<br>若清除瀏覽器資料或儲存空間不足<br>可能造成資料遺失<br>建議先匯出 JSON 備份<br>再登入 Google 帳號，將訪客行程匯入雲端 ☁️</div>
       </div>
     ` : ''}
-    <div class="ov-demo"><div><strong>試玩沖繩示範旅程</strong><br><small>含一份四天行程、已填預訂及固定支出。</small></div><button class="ov-demo-button" type="button" data-ov="demo">開啟示範旅程</button></div>
     <div class="tagline-dash"></div>
     ${state.trips.length===0 ? '<p class="empty-hint">目前沒有任何行程，立即在下方新增第一個旅程吧！</p>' : ''}
     <div class="grid">
@@ -4399,15 +4432,15 @@ async function copyTravelReferral(button){
 }
 
 function renderOkinawaFeedback(){
-  const button=travelLink(travelLinks.feedback,'填寫心得＆許願下一站（抽 $499 健檢）↗');
+  const button=travelLink(travelLinks.feedback,'立即登記抽 $499 行程健檢 ↗');
   if(!button)return '';
   return '<aside class="ov-feedback" aria-label="沖繩行程試營運回饋">'+
-    '<small class="ov-feedback-tag">🎁 試營運回饋抽獎｜12/18 抽出 2 名</small>'+
-    '<h3>沖繩行程功能好用嗎？花 1 分鐘填心得+許願下一站！</h3>'+
-    '<ol><li><strong>分享真實心得</strong>：哪個功能最實用、哪裡卡關或希望增加什麼功能</li>'+
-    '<li><strong>投票許願下一個區域</strong>：九州（福岡+熊本）、關西（大阪+京都）、東京近郊或北海道？下一版「實走路線+精選景點」由大家決定</li>'+
-    '<li><strong>留 E-mail 抽免費健檢</strong>：12/18 抽出 <strong>2 名</strong>，免費獲得<strong>價值 NT$499 的「Lulu 真人行程文字健檢」</strong><br>提供整體順暢度紅綠燈總評<br>挑出最關鍵的紅燈避雷點<br>提供加分建議<br>以及旅伴實戰提醒</li></ol>'+
-    button+'<small class="ov-feedback-note">※ 僅需約 1 分鐘，中獎名單將於 12/18 透過你留下的 E-mail 通知</small></aside>';
+    '<small class="ov-feedback-tag">沖繩新功能｜限時試營運活動</small>'+
+    '<h3>免費抽 $499 真人行程健檢！</h3>'+
+    '<p>讓 Lulu 親自幫你看看旅行行程，出發前更安心</p>'+
+    '<div class="ov-feedback-benefits"><strong>真人行程文字健檢包含</strong><ul><li>行程順暢度與紅綠燈總評</li><li>找出關鍵避雷點</li><li>行程加分建議與旅伴實戰提醒</li></ul></div>'+
+    '<strong>只要花 1 分鐘</strong><p>分享沖繩功能使用心得、許願下一個旅遊區域，並留下 E-mail 即可參加抽獎</p>'+
+    button+'<small class="ov-feedback-note">12/18 抽出 2 名，透過 E-mail 通知中獎者</small></aside>';
 }
 
 function renderCategoryCard(trip, cat){
