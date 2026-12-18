@@ -1554,6 +1554,9 @@ input,textarea,select{font-family:inherit;}
 .ov-source-grid input,.ov-source-grid select{box-sizing:border-box;width:100%;min-width:0;max-width:100%;font:inherit;font-size:13px;color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:7px 5px;margin:4px 0 0;background:var(--white)}
 .ov-source-grid input[type=date],.ov-source-grid input[type=time]{-webkit-appearance:none;appearance:none}
 .ov-source-grid input::-webkit-date-and-time-value{text-align:left}
+.ov-optional-end{grid-column:1/-1;min-width:0;margin-top:3px}
+.ov-optional-end>summary{cursor:pointer;font-size:12px;color:var(--ink-soft);font-weight:650;padding:6px 0}
+.ov-optional-end>p{margin:2px 0 6px;color:var(--ink-soft);font-size:12px;line-height:1.45}
 .ov-date-label [hidden]{display:none!important}
 .ov-source-summary{margin:4px 0 2px 24px;display:flex;align-items:flex-start;gap:6px}
 .ov-source-summary .ov-source-button{display:flex;flex-wrap:wrap;align-items:center;text-align:left;gap:4px 8px;max-width:100%;min-width:0;overflow-wrap:anywhere;font-size:12px;padding:5px 8px}
@@ -3248,7 +3251,8 @@ function addItem(catId, itemData = {}){
   };
 
   if(overviewSourceIds.includes(catId)){
-    const p=itemData.overviewSchedule||(itemData.text===undefined?draft.overviewSchedule:null);
+    const rawSchedule=itemData.overviewSchedule||(itemData.text===undefined?draft.overviewSchedule:null);
+    const p=rawSchedule?overviewNormalizeSchedule(catId,rawSchedule):null;
     if(p&&['startDate','startTime','endDate','endTime'].some(key=>p[key])){
       const error=overviewScheduleError(catId,p);
       if(error){
@@ -5557,14 +5561,18 @@ function overviewScheduleOf(item){
  const p=item?.overviewSchedule||{};
  return {...p,startDate:p.startDate||item?.date||'',startTime:p.startTime||'',endDate:p.endDate||'',endTime:p.endTime||''};
 }
+function overviewNormalizeSchedule(cat,p){
+ if(overviewSourceIds.includes(cat)&&p.startDate&&p.endTime&&!p.endDate)return {...p,endDate:p.startDate};
+ return p;
+}
 function overviewScheduleError(cat,p){
+ p=overviewNormalizeSchedule(cat,p);
  const {startDate='',startTime='',endDate='',endTime=''}=p;
  if((startDate&&!overviewValidDate(startDate))||(endDate&&!overviewValidDate(endDate)))return '請選擇有效日期';
  if((startTime&&!startDate)||(endTime&&!endDate))return '有填時間的欄位，也請選擇日期';
- if(p.rental&&!(startDate&&endDate&&startTime&&endTime))return '租車需同時填寫取車及還車的日期與時間';
  if(cat!=='flight'&&startDate&&endDate){
    if(endDate<startDate||(endDate===startDate&&startTime&&endTime&&endTime<startTime)||
-      (p.rental&&endDate+'T'+endTime===startDate+'T'+startTime))return '結束時間需在開始之後';
+      (p.rental&&startTime&&endTime&&endDate+'T'+endTime===startDate+'T'+startTime))return '結束時間需在開始之後';
  }
  return '';
 }
@@ -5600,10 +5608,8 @@ function overviewTextSuggestion(trip,cat,item){
         result.startTime=times[0].time;result.endTime=times[1].time;
       }else if(found.length===1&&/^\s*(?:[-~～–—至到]|→)\s*$/.test(between)){
         result.startTime=times[0].time;
-        // Same-day arrival is only a proposal; don't assume the date for overnight flights.
-        if(cat==='flight'&&times[1].time>=times[0].time){
-          result.endDate=result.startDate;result.endTime=times[1].time;
-        }
+        // One written flight date is enough. Keep the original arrival time in
+        // the description; do not invent a separate arrival event.
       }
    }
    if(overviewScheduleError(cat,result))return {};
@@ -5634,8 +5640,12 @@ function overviewTimeField(label,name,value){
 }
 function overviewSourceInputs(trip,cat,p){
  const [start,end]=overviewSourceLabels(cat,p.rental);
- return '<div class="ov-source-grid">'+overviewDateField(trip,start+'日期','startDate',p.startDate)+overviewTimeField(start+'時間','startTime',p.startTime)+
- overviewDateField(trip,end+'日期','endDate',p.endDate)+overviewTimeField(end+'時間','endTime',p.endTime)+'</div>';
+ const firstDate=cat==='flight'?'航班日期':cat==='stay'?'入住日期':p.rental?'取車日期':cat==='bookedItinerary'?'行程日期':'搭乘日期';
+ const firstTime=cat==='flight'?'起飛時間':cat==='stay'?'入住時間':p.rental?'取車時間':cat==='bookedItinerary'?'開始時間':'搭乘時間';
+ const hint=p.rental?'單獨記錄取車可略過；同日還車可只填時間，跨日請另選還車日期。填完整取還車時間，才能準確判斷自駕時段':cat==='stay'?'只安排入住當天可略過；同日退房可只填時間，多日住宿請另選退房日期':cat==='flight'?'只安排航班當天可略過；同日抵達只需填時間，跨日航班請另選抵達日期':'單日或單程安排可略過；跨日行程可另選結束日期，同日結束只需填時間';
+ return '<div class="ov-source-grid">'+overviewDateField(trip,firstDate,'startDate',p.startDate)+overviewTimeField(firstTime+'（選填）','startTime',p.startTime)+
+ '<details class="ov-optional-end" '+(p.endDate||p.endTime?'open':'')+'><summary>'+end+'日期與時間（選填）</summary><p>'+hint+'</p><div class="ov-source-grid">'+
+ overviewDateField(trip,end+'日期','endDate',p.endDate)+overviewTimeField(end+'時間','endTime',p.endTime)+'</div></details></div>';
 }
 function overviewDraftFields(trip,cat,draft){
  return '<div class="ov-source-draft" data-ov-draft="'+cat+'"><div>新增項目的日期與時間（選填）</div>'+
@@ -5650,6 +5660,18 @@ function overviewSourceSummary(cat,item){
 function overviewFieldsFrom(el){
  const get=name=>el.querySelector('[name="'+name+'"]')?.value||'';
  return {startDate:get('startDate'),startTime:get('startTime'),endDate:get('endDate'),endTime:get('endTime')};
+}
+// A manually chosen date is already an explicit confirmation. Automatically
+// tick the review row only after user interaction; inferred dates stay unchecked.
+function overviewMarkReview(el){
+ const row=el.closest('[data-ov-review-index]');
+ if(!row)return;
+ const check=row.querySelector('[data-ov-review-confirm]');
+ if(!check)return;
+ const fields=overviewFieldsFrom(row);
+ check.checked=Boolean(overviewValidDate(fields.startDate)||overviewValidDate(fields.endDate));
+ row.querySelector('.ov-source-error').textContent='';
+ row.closest('[data-ov-review]')?.querySelector('[data-ov-review-alert]')?.replaceChildren();
 }
 function overviewUpdateDraft(el){
  const box=el.closest('[data-ov-draft]');
@@ -5682,7 +5704,7 @@ function overviewReviewForm(trip){
     (suggested?'<p class="ov-review-hint">已從原本的文字辨識出可能的日期／時間，請確認或修改</p>':!p.startDate&&!p.endDate?'<p class="ov-review-hint">請選擇要安排的日期</p>':'<p class="ov-review-hint">保留原本的日期，可自行調整</p>')+
     controls+'<label class="ov-review-check"><input type="checkbox" data-ov-review-confirm> 確認這筆日期與時間</label><p class="ov-source-error" role="alert"></p></div>';
  }).join('');
- overviewDialog('<form id="overview-form" data-ov-review><h2>分配待安排項目</h2><p class="ov-muted">選擇或確認日期，勾選後一次儲存。未勾選的紀錄會維持原樣；不會新增重複項目或改動金額、備註。</p>'+body+
+ overviewDialog('<form id="overview-form" data-ov-review><h2>分配待安排項目</h2><p class="ov-muted">手動選好日期會自動勾選該筆；系統辨識的日期仍需自行勾選確認。未勾選的紀錄不會被更動。</p>'+body+
  '<div class="ov-review-sticky"><div role="alert" class="ov-warn" data-ov-review-alert></div><div class="ov-actions"><button type="submit" class="ov-primary">儲存已確認項目</button>'+overviewClose+'</div></div></form>');
 }
 function overviewApplyReview(form,trip,ctx){
@@ -5699,7 +5721,7 @@ function overviewApplyReview(form,trip,ctx){
       warning.textContent='這筆資料已更新，請重新開啟確認視窗';invalid=true;continue;
    }
    const fields=overviewFieldsFrom(row);
-   const p={...item.overviewSchedule,...fields};
+   const p=overviewNormalizeSchedule(snap.cat,{...item.overviewSchedule,...fields});
    const error=(!p.startDate&&!p.endDate)?'請至少選擇一個日期':overviewScheduleError(snap.cat,p);
    if(error){warning.textContent=error;invalid=true;continue;}
    edits.push({item,cat:snap.cat,p});
@@ -5937,7 +5959,7 @@ function overviewSourceForm(trip,cat,id){
  '<label>事項<textarea name="title" rows="'+Math.max(1,String(item?.text||'').split('\n').length)+'" required>'+escapeHtml(item?.text||'')+'</textarea></label>'+
  (suggested?'<p class="ov-muted">已從原本的文字辨識出可能的日期／時間，請確認或修改後再儲存</p>':'')+
  overviewSourceInputs(trip,cat,{...p,rental})+
- (cat==='flight'?'<p class="ov-muted">起飛與抵達請各填機場當地日期時間，跨時區依兩個當地時間顯示。</p>':'')+
+  '<p class="ov-muted">只需選擇一個日期，即可加入每日行程</p>'+
  (cat==='overseasTransport'||cat==='taiwanTransport'?'<label>機場交通方式（選填）<select name="method">'+overviewAirport.map(m=>'<option value="'+m+'" '+(p.method===m?'selected':'')+'>'+(m||'請選擇')+'</option>').join('')+'</select></label>':'')+
  '<div class="ov-formgrid">'+overviewInput('金額','amount','number',String(item?.amount??''))+overviewInput('幣別','currency','text',item?.currency)+'</div>'+
  '<p class="ov-muted">金額會依原有規則列入旅行固定支出。</p><div role="alert" class="ov-warn"></div><div class="ov-actions"><button class="ov-primary" type="submit">儲存並同步</button>'+overviewClose+'</div></form>');
@@ -6085,6 +6107,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('input',e=>{
  if(e.target.matches('[data-ov-draft] input'))overviewUpdateDraft(e.target);
+ if(e.target.matches('[data-ov-review] input[type="date"],[data-ov-review] input[type="time"]'))overviewMarkReview(e.target);
 });
 document.addEventListener('change',e=>{
  if(e.target.matches('[data-ov-date-pick]')){
@@ -6100,9 +6123,11 @@ document.addEventListener('change',e=>{
      }
    }
    overviewUpdateDraft(picker);
+   overviewMarkReview(picker);
    return;
  }
  if(e.target.matches('[data-ov-draft] input'))overviewUpdateDraft(e.target);
+ if(e.target.matches('[data-ov-review] input[type="date"],[data-ov-review] input[type="time"]'))overviewMarkReview(e.target);
  const date=e.target.dataset?.ovDayMode;
  if(date){
    const trip=overviewTrip();
@@ -6135,7 +6160,7 @@ document.addEventListener('submit',e=>{
    const startDate=get('startDate'),endDate=get('endDate'),startTime=get('startTime'),endTime=get('endTime');
    const rental=!ctx.id||Boolean(old?.overviewSchedule?.rental);
    if(!get('title')){alert.textContent='請填寫事項名稱。';return;}
-   const p={...old?.overviewSchedule,startDate,startTime,endDate,endTime,method:form.has('method')?get('method'):(old?.overviewSchedule?.method||''),rental};
+   const p=overviewNormalizeSchedule(ctx.cat,{...old?.overviewSchedule,startDate,startTime,endDate,endTime,method:form.has('method')?get('method'):(old?.overviewSchedule?.method||''),rental});
    const error=overviewScheduleError(ctx.cat,p);
    if(error){alert.textContent=error;return;}
    const fields={text:old&&String(form.get('title'))===String(old.text||'')?old.text:get('title'),date:startDate,
