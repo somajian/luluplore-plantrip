@@ -1353,6 +1353,13 @@ input,textarea,select{font-family:inherit;}
 .travel-recommendations,.ov-feedback{min-width:0;overflow-wrap:anywhere}
 .travel-recommendations{display:grid;justify-items:start;gap:7px;margin:10px 0 0}
 .travel-link,.travel-copy .travel-link{display:inline-block;max-width:100%;box-sizing:border-box;background:var(--white);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:7px 10px;font:inherit;font-size:13px;line-height:1.4;white-space:normal;text-decoration:none;cursor:pointer}
+/* 機票區塊：機票價格雷達入口（獨立樣式，不影響其他分類） */
+.flight-radar-callout{min-width:0;margin:12px 12px 4px;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:var(--white);color:var(--ink);line-height:1.6}
+.flight-radar-callout strong{display:block;font-size:14px;font-weight:700;margin:0 0 4px}
+.flight-radar-callout p{font-size:12.5px;color:var(--ink-soft);margin:0 0 9px;overflow-wrap:anywhere}
+.flight-radar-callout .travel-link{background:#6f724b;color:#fff;border-color:#6f724b;font-size:13px;font-weight:700;padding:8px 12px;min-height:40px;display:inline-flex;align-items:center}
+.flight-radar-callout .travel-link:hover{background:#5e623e;border-color:#5e623e}
+.flight-radar-callout .travel-link:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .travel-copy{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .travel-copy code{-webkit-user-select:text;user-select:text}
 .travel-copy-status:empty{display:none}
@@ -1545,7 +1552,7 @@ input,textarea,select{font-family:inherit;}
 </style>
 
 <style id="all-in-one-daily-overview">
-.ov{margin:0 0 24px;scroll-margin-top:14px;color:var(--ink)}.ov-nav,.ov-days{display:flex;align-items:center;gap:8px;overflow:auto;padding:5px 0 10px;scrollbar-width:thin}.ov-nav{position:sticky;top:0;z-index:3;background:var(--paper)}.ov button,#overview-dialog button,.ov-demo-button{border:1px solid var(--line);background:var(--white);color:var(--ink);border-radius:9px;padding:8px 12px;font:inherit;font-size:13px;font-weight:650;text-align:left;line-height:1.4}.ov button:hover,#overview-dialog button:hover,.ov-demo-button:hover{border-color:var(--brass);background:var(--paper-deep)}.ov-nav button,.ov-days button{border-radius:999px;white-space:nowrap}.ov-nav button:first-child,.ov-days [aria-pressed=true],.ov .ov-primary,#overview-dialog .ov-primary{background:var(--ink);border-color:var(--ink);color:var(--white)}.ov button:focus-visible,#overview-dialog button:focus-visible,#overview-dialog input:focus-visible,#overview-dialog select:focus-visible{outline:2px solid var(--stamp);outline-offset:2px}.ov-board{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:12px}.ov-day{min-width:0;display:flex;flex-direction:column;border:1px solid var(--line);background:var(--card);border-radius:var(--radius);padding:13px}.ov-day h3{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 8px;font-size:14px}.ov-day h3 span,.ov-hero-kicker{padding:4px 9px;border-radius:999px;background:var(--ink);color:var(--white)}.ov-day h3 time{color:var(--ink-soft);font-variant-numeric:tabular-nums}.ov-day-items{flex:1}.ov-day-items>p,.ov-muted,.ov-empty{font-size:13px;color:var(--ink-soft)}.ov-row{display:grid;grid-template-columns:49px minmax(0,1fr);gap:8px;padding:9px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.5}.ov-row>span{font-variant-numeric:tabular-nums;padding-top:4px}.ov-row .ov-title{font-size:14px;font-weight:600;padding:4px 7px;overflow-wrap:anywhere;max-width:100%;white-space:pre-line}.ov-row small,.ov-feature small{display:block;margin:4px 0;color:var(--ink-soft)}.ov-row .ov-warn,#overview-dialog .ov-warn{color:var(--stamp-ink)}.ov-maplink,.ov-transport{font-size:12px}.ov a,#overview-dialog a{color:var(--stamp-ink)}.ov-transport{margin-top:6px;color:var(--ink-soft)}.ov-transport summary{cursor:pointer}.ov-actions{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin-top:10px}.ov-pending{margin:10px 0;padding:10px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card)}.ov-feature,.ov-demo{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:8px 0 12px;padding:12px;border:1px solid var(--line);background:var(--card);border-radius:var(--radius)}.ov-hero{background:radial-gradient(circle at 85% 25%,#ecd39c 0 7%,transparent 7.4%),linear-gradient(160deg,var(--card) 0 68%,var(--paper-deep) 68%);border:1px solid var(--line);border-radius:20px;padding:clamp(15px,4vw,36px);margin-top:12px}.ov-hero .trip-title-input{max-width:100%;width:min(100%,680px);background:transparent;font-size:clamp(25px,5vw,44px);line-height:1.4}.ov-hero .th-row{align-items:flex-end}.ov-countdown{display:inline-block;border-radius:999px;background:var(--stamp);color:#fff;padding:5px 10px;margin:8px 0 0;font-size:13px}.ov-hero small{display:block;margin-top:7px;color:var(--ink-soft)}.cat-card[data-cat]{scroll-margin-top:54px}.ov-rental-add{margin:10px}.ov-rental-add button,.ov-source-button{border:1px solid var(--line);background:var(--white);border-radius:8px;padding:6px 10px;color:var(--ink);font:inherit;font-size:13px}#overview-dialog{width:min(650px,calc(100% - 24px));max-height:88dvh;overflow:auto;padding:20px;border:1px solid var(--line);border-radius:16px;color:var(--ink);background:var(--card)}#overview-dialog::backdrop{background:#1b2a4a9e}#overview-dialog h2{margin:0 0 12px}#overview-dialog label{display:block;margin:7px 0}#overview-dialog input:not([type=checkbox]),#overview-dialog select{font:inherit;display:block;width:100%;min-width:0;margin-top:4px;padding:9px;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:var(--white)}.ov-formgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ov-sticky{position:sticky;bottom:-20px;padding:10px 0;background:var(--card);border-top:1px solid var(--line)}.ov-map{height:190px;position:relative;overflow:hidden;border-radius:12px;background:#e3e9ef}.ov-map:before{content:"";position:absolute;inset:6% 26%;background:#dbc99b;clip-path:polygon(87% 0,100% 6%,91% 24%,77% 28%,76% 45%,60% 49%,46% 72%,37% 72%,31% 93%,2% 100%,0 82%,26% 70%,39% 47%,56% 36%,64% 16%)}#overview-dialog .ov-pin,.ov-airport{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);border-radius:999px;padding:3px 7px;font-size:12px}.ov-airport{left:14%;top:77%;background:var(--paper-deep)}.ov-refgrid{display:grid;gap:8px}.ov-refgrid small,.ov-option small{display:block;color:var(--ink-soft)}.ov-region h3{font-size:14px;background:var(--ink);color:white;width:fit-content;border-radius:999px;padding:4px 10px}.ov-option{padding:6px 0;border-bottom:1px solid var(--line)}#overview-dialog [hidden]{display:none!important}
+.ov{margin:0 0 24px;scroll-margin-top:14px;color:var(--ink)}.ov-nav,.ov-days{display:flex;align-items:center;gap:8px;overflow:auto;padding:5px 0 10px;scrollbar-width:thin}.ov-nav{position:sticky;top:0;z-index:3;background:var(--paper)}.ov button,#overview-dialog button,.ov-demo-button{border:1px solid var(--line);background:var(--white);color:var(--ink);border-radius:9px;padding:8px 12px;font:inherit;font-size:13px;font-weight:650;text-align:left;line-height:1.4}.ov button:hover,#overview-dialog button:hover,.ov-demo-button:hover{border-color:var(--brass);background:var(--paper-deep)}.ov-nav button,.ov-days button{border-radius:999px;white-space:nowrap}.ov-nav button:first-child,.ov-days [aria-pressed=true],.ov .ov-primary,#overview-dialog .ov-primary{background:var(--ink);border-color:var(--ink);color:var(--white)}.ov button:focus-visible,#overview-dialog button:focus-visible,#overview-dialog input:focus-visible,#overview-dialog select:focus-visible{outline:2px solid var(--stamp);outline-offset:2px}.ov-board{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:12px}.ov-day{min-width:0;display:flex;flex-direction:column;border:1px solid var(--line);background:var(--card);border-radius:var(--radius);padding:13px}.ov-day h3{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 8px;font-size:14px}.ov-day h3 span,.ov-hero-kicker{padding:4px 9px;border-radius:999px;background:var(--ink);color:var(--white)}.ov-day h3 time{color:var(--ink-soft);font-variant-numeric:tabular-nums}.ov-day-items{flex:1}.ov-day-items>p,.ov-muted,.ov-empty{font-size:13px;color:var(--ink-soft)}.ov-row{display:grid;grid-template-columns:49px minmax(0,1fr);gap:8px;padding:9px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.5}.ov-row>span{font-variant-numeric:tabular-nums;padding-top:4px}.ov-row .ov-title{font-size:14px;font-weight:600;padding:4px 7px;overflow-wrap:anywhere;max-width:100%;white-space:pre-line}.ov-row small,.ov-feature small{display:block;margin:4px 0;color:var(--ink-soft)}.ov-row .ov-warn,#overview-dialog .ov-warn{color:var(--stamp-ink)}.ov-maplink,.ov-transport{font-size:12px}.ov a,#overview-dialog a{color:var(--stamp-ink)}.ov-transport{margin-top:6px;color:var(--ink-soft)}.ov-transport summary{cursor:pointer}.ov-actions{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin-top:10px}.ov-pending{margin:10px 0;padding:10px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card)}.ov-feature,.ov-demo{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:8px 0 12px;padding:12px;border:1px solid var(--line);background:var(--card);border-radius:var(--radius)}.ov-hero{background:radial-gradient(circle at 85% 25%,#ecd39c 0 7%,transparent 7.4%),linear-gradient(160deg,var(--card) 0 68%,var(--paper-deep) 68%);border:1px solid var(--line);border-radius:20px;padding:clamp(15px,4vw,36px);margin-top:12px}.ov-hero .trip-title-input{max-width:100%;width:min(100%,680px);background:transparent;font-size:clamp(20px,3vw,28px);line-height:1.4}.ov-hero .th-row{align-items:flex-end}.ov-countdown{display:inline-block;border-radius:999px;background:var(--stamp);color:#fff;padding:5px 10px;margin:8px 0 0;font-size:13px}.ov-hero small{display:block;margin-top:7px;color:var(--ink-soft)}.cat-card[data-cat]{scroll-margin-top:54px}.ov-rental-add{margin:10px}.ov-rental-add button,.ov-source-button{border:1px solid var(--line);background:var(--white);border-radius:8px;padding:6px 10px;color:var(--ink);font:inherit;font-size:13px}#overview-dialog{width:min(650px,calc(100% - 24px));max-height:88dvh;overflow:auto;padding:20px;border:1px solid var(--line);border-radius:16px;color:var(--ink);background:var(--card)}#overview-dialog::backdrop{background:#1b2a4a9e}#overview-dialog h2{margin:0 0 12px}#overview-dialog label{display:block;margin:7px 0}#overview-dialog input:not([type=checkbox]),#overview-dialog select{font:inherit;display:block;width:100%;min-width:0;margin-top:4px;padding:9px;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:var(--white)}.ov-formgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ov-sticky{position:sticky;bottom:-20px;padding:10px 0;background:var(--card);border-top:1px solid var(--line)}.ov-map{height:190px;position:relative;overflow:hidden;border-radius:12px;background:#e3e9ef}.ov-map:before{content:"";position:absolute;inset:6% 26%;background:#dbc99b;clip-path:polygon(87% 0,100% 6%,91% 24%,77% 28%,76% 45%,60% 49%,46% 72%,37% 72%,31% 93%,2% 100%,0 82%,26% 70%,39% 47%,56% 36%,64% 16%)}#overview-dialog .ov-pin,.ov-airport{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);border-radius:999px;padding:3px 7px;font-size:12px}.ov-airport{left:14%;top:77%;background:var(--paper-deep)}.ov-refgrid{display:grid;gap:8px}.ov-refgrid small,.ov-option small{display:block;color:var(--ink-soft)}.ov-region h3{font-size:14px;background:var(--ink);color:white;width:fit-content;border-radius:999px;padding:4px 10px}.ov-option{padding:6px 0;border-bottom:1px solid var(--line)}#overview-dialog [hidden]{display:none!important}
 /* Dates for source records and the pending-review dialog only. */
 .ov-source-draft{margin:8px 10px 2px;padding:10px;border:1px solid var(--line);background:var(--paper);border-radius:9px}
 .ov-source-draft>div:first-child{font-size:12px;font-weight:700;color:var(--ink-soft);margin-bottom:6px}
@@ -1576,6 +1583,37 @@ input,textarea,select{font-family:inherit;}
 #overview-dialog .ov-source-grid input,#overview-dialog .ov-source-grid select{font-size:14px;padding:8px 5px}
 #overview-dialog [data-ov-source-form] textarea{font:inherit;display:block;box-sizing:border-box;width:100%;min-width:0;margin-top:4px;padding:9px;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:var(--white);resize:vertical}
 @media(max-width:500px){.ov-feature,.ov-demo{align-items:flex-start;flex-direction:column}.ov-day{padding:11px}.ov-formgrid{gap:5px}.ov-hero .th-row{display:block}}
+</style>
+
+<style id="lulu-trip-visibility">
+.ov .trip-visibility-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 4px}
+.trip-visibility-bar>span{font-size:13px;font-weight:700;color:var(--ink)}
+.trip-visibility-controls{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.trip-visibility-count{font-size:11px;color:var(--ink-soft)}
+.ov .trip-visibility-button{min-height:34px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--white);color:var(--ink);font-size:12px;white-space:nowrap;font-weight:700}
+#trip-visibility-dialog{width:min(500px,calc(100% - 24px));max-height:calc(100% - 32px);max-height:calc(100dvh - 32px);padding:0;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);overflow:auto;box-shadow:0 12px 36px rgba(27,42,74,.18)}
+#trip-visibility-dialog::backdrop{background:rgba(27,42,74,.55)}
+#trip-visibility-form{margin:0;padding:18px}
+#trip-visibility-form h2{font-size:19px;margin:0 0 8px}
+#trip-visibility-form p{font-size:13px;line-height:1.6;margin:0 0 12px;color:var(--ink-soft)}
+#trip-visibility-form fieldset{padding:0;margin:0;border:0;min-width:0}
+.trip-visibility-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 10px;margin-top:6px}
+.trip-visibility-option{display:flex;min-height:40px;align-items:center;gap:8px;font-size:13px;font-weight:600;line-height:1.4;cursor:pointer;overflow-wrap:anywhere}
+.trip-visibility-option input{appearance:none;-webkit-appearance:none;width:21px;height:21px;margin:0;flex:0 0 21px;border:1.5px solid var(--line);border-radius:50%;background:var(--white);display:grid;place-content:center;cursor:pointer}
+.trip-visibility-option input:checked{background:var(--teal);border-color:var(--teal)}
+.trip-visibility-option input:checked::after{content:"";width:6px;height:10px;border:solid var(--white);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.trip-visibility-option input:focus-visible,#trip-visibility-form button:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+.trip-visibility-option input:disabled{opacity:.6;cursor:default}
+.trip-visibility-fixed{padding-bottom:6px;border-bottom:1px solid var(--line);color:var(--ink-soft)}
+.trip-visibility-fixed small{font-weight:400;font-size:11px}
+.trip-visibility-summary{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--ink-soft);font-size:12px;flex-wrap:wrap}
+#trip-visibility-form button{font:inherit;font-size:13px;font-weight:650;padding:9px 13px;border:1px solid var(--line);border-radius:999px;color:var(--ink);background:var(--white);min-height:40px}
+#trip-visibility-form button:disabled{opacity:.55;cursor:default}
+#trip-visibility-form .trip-visibility-save{background:var(--ink);border-color:var(--ink);color:var(--white);flex:1}
+.trip-visibility-actions{display:flex;gap:8px;margin-top:12px}
+#trip-visibility-error{font-size:13px;color:var(--stamp-ink);line-height:1.5;margin-top:8px}
+#trip-visibility-error:empty{display:none}
+@media(max-width:360px){#trip-visibility-form{padding:14px}.trip-visibility-grid{gap:4px 6px}.trip-visibility-option{font-size:12px;gap:5px}}
 </style>
 <!-- Google Analytics 4：不使用 GTM，追蹤工具造訪與建立行程事件 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-WQ3EJKZK5N"></script>
@@ -1612,6 +1650,7 @@ input,textarea,select{font-family:inherit;}
 <body>
 <div id="app"></div>
 <dialog id="overview-dialog" tabindex="-1" autofocus aria-label="旅行行程設定"><div id="overview-dialog-body"></div></dialog>
+<dialog id="trip-visibility-dialog" aria-labelledby="trip-visibility-heading"></dialog>
 
 
 <!-- Luluplore Mini Creator Card -->
@@ -1632,7 +1671,7 @@ input,textarea,select{font-family:inherit;}
 
 <!-- 攻略文章／官方 LINE 連結區塊 -->
 <div class="footer-links-block">
-  <p>📖 點這裡看詳細的自助旅行規劃完整攻略文：<a href="https://luluplore.com/independent-travel-allinone/" target="_blank" rel="noopener noreferrer">如何規劃自助旅行？機票、住宿、行程、交通、預算、行李完整攻略｜Luluplore</a></p>
+  <p>📖 點這裡看詳細的自助旅行規劃完整攻略文：<a href="https://luluplore.com/independent-travel-allinone/" target="_blank" rel="noopener noreferrer">如何規劃自助旅行？新手 12 步驟完整 SOP：機票、住宿、行程到行李</a></p>
   <p>💬 想聯繫我，歡迎直接加我的<a href="https://lin.ee/iwqbGb8" target="_blank" rel="noopener noreferrer">官方LINE</a></p>
 </div>
 
@@ -1996,7 +2035,7 @@ function isUserBusy(){
   // 剛好被別的自動同步動作插隊，就可能把還沒真正存上雲端的照片蓋掉。
   if(uploadingImageIds.size > 0) return true;
   const activeTag = document.activeElement && document.activeElement.tagName;
-  if(document.querySelector('#overview-dialog[open] [data-ov-review], #overview-dialog[open] [data-ov-source-form]') ||
+  if(document.querySelector('#trip-visibility-dialog[open], #overview-dialog[open] [data-ov-review], #overview-dialog[open] [data-ov-source-form]') ||
      document.activeElement?.closest('[data-ov-draft]')) return true;
   if(activeTag === 'INPUT' || activeTag === 'TEXTAREA') return true;
   try{
@@ -2570,12 +2609,147 @@ async function syncFromSupabase(isRealtimeTrigger = false) {
   }
 }
 
+
+/* 個人顯示偏好：只控制畫面，不寫入共享 trips/categories。
+   每趟旅程使用獨立的 Supabase Auth user_metadata 欄位，避免覆蓋其他旅程、
+   帳號的信用卡庫或行程順序。訪客只存本機。 */
+const TRIP_VISIBILITY_META_PREFIX = 'luluplore_trip_hidden_v1_';
+const TRIP_VISIBILITY_GUEST_PREFIX = 'luluplore_guest_hidden_v1_';
+let tripVisibilityCloudUserId = null;
+let tripVisibilityCloudMetadata = {};
+let tripVisibilityRevision = 0;
+let tripVisibilitySaving = false;
+let tripVisibilityContext = null;
+function tripVisibilityKey(tripId){
+  return TRIP_VISIBILITY_META_PREFIX+encodeURIComponent(String(tripId));
+}
+function normalizeHiddenCategories(value){
+  return Array.isArray(value) ? CATS.map(c=>c.id).filter(id=>value.includes(id)) : [];
+}
+function captureTripVisibilityMetadata(user){
+  tripVisibilityCloudUserId = user?.id || null;
+  tripVisibilityCloudMetadata = user?.user_metadata || {};
+  tripVisibilityRevision++;
+}
+function hiddenTripCategories(trip){
+  if(!trip) return [];
+  if(currentUser){
+    const metadata = tripVisibilityCloudUserId===currentUser.id
+      ? tripVisibilityCloudMetadata : (currentUser.user_metadata||{});
+    return normalizeHiddenCategories(metadata[tripVisibilityKey(trip.id)]);
+  }
+  try{
+    return normalizeHiddenCategories(JSON.parse(localStorage.getItem(TRIP_VISIBILITY_GUEST_PREFIX+trip.id)||'[]'));
+  }catch(e){ return []; }
+}
+function visibleTripCategories(trip){
+  const hidden = new Set(hiddenTripCategories(trip));
+  return CATS.filter(c=>!hidden.has(c.id));
+}
+function renderTripVisibilityBar(trip){
+  const count = hiddenTripCategories(trip).length;
+  return '<div class="trip-visibility-bar"><span>旅行規劃功能</span><div class="trip-visibility-controls">'+
+    (count?'<span class="trip-visibility-count">已隱藏 '+count+' 項</span>':'')+
+    '<button type="button" class="trip-visibility-button" onclick="openTripVisibility()" aria-haspopup="dialog">自訂顯示</button></div></div>';
+}
+function openTripVisibility(){
+  if(tripVisibilitySaving || state.view!=='trip')return;
+  const trip = state.trips.find(t=>t.id===state.currentTripId);
+  if(!trip)return;
+  const hidden = new Set(hiddenTripCategories(trip));
+  const dialog=document.getElementById('trip-visibility-dialog');
+  tripVisibilityContext={tripId:trip.id,userId:currentUser?.id||null};
+  dialog.innerHTML='<form id="trip-visibility-form"><h2 id="trip-visibility-heading">自訂顯示功能</h2>'+
+    '<p>依照這趟旅行的需求，選擇想顯示的功能<br>隱藏不會刪除原有資料</p>'+
+    '<fieldset><label class="trip-visibility-option trip-visibility-fixed"><input type="checkbox" checked disabled>每日行程 <small>（固定顯示）</small></label>'+
+    '<div class="trip-visibility-grid">'+CATS.map(c=>'<label class="trip-visibility-option"><input type="checkbox" name="visibleCategory" value="'+c.id+'" '+(!hidden.has(c.id)?'checked':'')+'><span>'+escapeHtml(c.label)+'</span></label>').join('')+'</div></fieldset>'+
+    '<div class="trip-visibility-summary"><span id="trip-visibility-draft-count" aria-live="polite">已隱藏 '+hidden.size+' 項功能</span><button type="button" data-visibility-reset>恢復全部顯示</button></div>'+
+    '<div id="trip-visibility-error" role="alert"></div>'+
+    '<div class="trip-visibility-actions"><button type="submit" class="trip-visibility-save">儲存設定</button><button type="button" data-visibility-cancel>取消</button></div></form>';
+  if(!dialog.open)dialog.showModal();
+}
+function updateTripVisibilityDraftCount(form){
+  const count=CATS.length-form.querySelectorAll('input[name="visibleCategory"]:checked').length;
+  form.querySelector('#trip-visibility-draft-count').textContent='已隱藏 '+count+' 項功能';
+}
+async function saveTripVisibility(form){
+  if(tripVisibilitySaving)return;
+  const context=tripVisibilityContext;
+  const errorBox=form.querySelector('#trip-visibility-error');
+  const trip=state.trips.find(t=>t.id===context?.tripId);
+  if(!context || !trip || state.view!=='trip' || state.currentTripId!==context.tripId || (currentUser?.id||null)!==context.userId){
+    errorBox.textContent='行程或登入帳號已變更，請關閉後重新設定';return;
+  }
+  const visible=new Set(new FormData(form).getAll('visibleCategory'));
+  const hidden=CATS.map(c=>c.id).filter(id=>!visible.has(id));
+  const existing=hiddenTripCategories(trip);
+  if(JSON.stringify(hidden)===JSON.stringify(existing)){
+    document.getElementById('trip-visibility-dialog').close();return;
+  }
+  tripVisibilitySaving=true;
+  const controls=Array.from(form.querySelectorAll('fieldset,button'));
+  controls.forEach(el=>el.disabled=true);
+  const saveButton=form.querySelector('.trip-visibility-save');
+  saveButton.textContent='儲存中…';
+  errorBox.textContent='';
+  try{
+    if(context.userId){
+      const {data,error}=await supabaseClient.auth.updateUser({data:{[tripVisibilityKey(trip.id)]:hidden.length?hidden:null}});
+      if(error)throw error;
+      if(data?.user?.id!==context.userId || currentUser?.id!==context.userId)throw new Error('登入帳號已變更');
+      captureTripVisibilityMetadata(data.user);
+    }else{
+      const key=TRIP_VISIBILITY_GUEST_PREFIX+trip.id;
+      if(hidden.length)localStorage.setItem(key,JSON.stringify(hidden));
+      else localStorage.removeItem(key);
+    }
+    document.getElementById('trip-visibility-dialog').close();
+    render();
+    document.querySelector('.trip-visibility-button')?.focus({preventScroll:true});
+    showToast(context.userId?'顯示設定已同步至帳號':'顯示設定已儲存於此裝置');
+  }catch(e){
+    errorBox.textContent=(context.userId?'雲端儲存失敗，請稍後再試':'本機儲存失敗，請確認瀏覽器儲存空間');
+    console.warn('Trip visibility save failed',e);
+  }finally{
+    tripVisibilitySaving=false;
+    controls.forEach(el=>el.disabled=false);
+    saveButton.textContent='儲存設定';
+  }
+}
+document.addEventListener('change',e=>{
+  const form=e.target.closest?.('#trip-visibility-form');
+  if(form&&e.target.name==='visibleCategory')updateTripVisibilityDraftCount(form);
+});
+document.addEventListener('click',e=>{
+  const button=e.target.closest?.('#trip-visibility-form button');
+  if(!button || tripVisibilitySaving)return;
+  if(button.hasAttribute('data-visibility-reset')){
+    const form=button.form;
+    form.querySelectorAll('input[name="visibleCategory"]').forEach(input=>input.checked=true);
+    updateTripVisibilityDraftCount(form);
+  }
+  if(button.hasAttribute('data-visibility-cancel'))document.getElementById('trip-visibility-dialog').close();
+});
+document.addEventListener('submit',e=>{
+  if(e.target.id!=='trip-visibility-form')return;
+  e.preventDefault();
+  saveTripVisibility(e.target);
+});
+document.getElementById('trip-visibility-dialog').addEventListener('cancel',e=>{
+  if(tripVisibilitySaving)e.preventDefault();
+});
+document.getElementById('trip-visibility-dialog').addEventListener('close',()=>{
+  tripVisibilityContext=null;
+  document.querySelector('.trip-visibility-button')?.focus({preventScroll:true});
+});
+
 /* 監聽 Auth 狀態 */
 let hasLoadedTripsForSession = false;
 
 supabaseClient.auth.onAuthStateChange((event, session) => {
   if (session && session.user) {
     currentUser = session.user;
+    captureTripVisibilityMetadata(session.user);
 
     // Supabase 的登入狀態監聽器，在頁面載入時常常會觸發不只一次
     // （例如「偵測到已有登入」、「背景權杖更新」都算不同事件，
@@ -2642,6 +2816,9 @@ supabaseClient.auth.onAuthStateChange((event, session) => {
     if(!isUserBusy()) render();
   } else {
     currentUser = null;
+    captureTripVisibilityMetadata(null);
+    const visibilityDialog=document.getElementById('trip-visibility-dialog');
+    if(visibilityDialog?.open)visibilityDialog.close();
     rewardCloudCards=[];rewardCloudLoaded=false;rewardCloudUserId=null;
 
     if (realtimeChannel) {
@@ -3686,9 +3863,12 @@ let tripOrderSaveQueued = false;
 async function fetchAccountTripOrder(){
   if(!currentUser || !supabaseClient) return;
   try {
+    const visibilityRevision = tripVisibilityRevision;
     const {data,error} = await supabaseClient.auth.getUser();
     if(error) throw error;
-    if(data?.user?.id !== currentUser.id) return;
+    if(data?.user?.id !== currentUser?.id) return;
+    // 沿用行程排序已存在的讀取請求，不另外增加背景 API 次數。
+    if(!tripVisibilitySaving && visibilityRevision===tripVisibilityRevision)captureTripVisibilityMetadata(data.user);
     const order = data.user.user_metadata?.[TRIP_ORDER_META_KEY];
     accountTripOrder = Array.isArray(order) ? order.filter(id=>typeof id==='string') : [];
   } catch(e) { console.warn('讀取帳號行程排序失敗',e); }
@@ -4035,8 +4215,9 @@ function renderTripDetail(){
   CATS.forEach(cat => {
     if(!usedCatIds.has(cat.id)) orderedCats.push(cat);
   });
+  const visibleIds = new Set(visibleTripCategories(trip).map(c=>c.id));
   orderedCats.forEach(cat => {
-    catsHtml += renderCategoryCard(trip, cat);
+    if(visibleIds.has(cat.id))catsHtml += renderCategoryCard(trip, cat);
   });
 
   return `
@@ -4098,8 +4279,12 @@ function moveCategory(catId, direction){
   validIds.forEach(id => { if(!seen.has(id)) order.push(id); });
 
   const index = order.indexOf(catId);
-  const target = index + direction;
-  if(index < 0 || target < 0 || target >= order.length) return;
+  // 隱藏分類不參與可見分類的上移／下移，但保留原有排序位置。
+  const visibleIds = new Set(visibleTripCategories(trip).map(c=>c.id));
+  if(index < 0 || !visibleIds.has(catId) || ![-1,1].includes(direction)) return;
+  let target = index + direction;
+  while(target>=0 && target<order.length && !visibleIds.has(order[target]))target+=direction;
+  if(target < 0 || target >= order.length) return;
 
   [order[index], order[target]] = [order[target], order[index]];
   trip.categories.categoryOrder = order;
@@ -4396,6 +4581,7 @@ function rewardPickerModal(){
 function rewardPaymentChoices(t,current){let cards=rewardOptions(t);return cards.map(c=>`<option value="${rewardEscape(c.name)}" ${rewardCardPaymentMatches(current,c.name)?'selected':''}>💳 ${rewardEscape(c.name)}</option>`).join('')}
 
 const travelLinks = {
+  flightRadar: 'https://luluplore-flight-radar.vercel.app/?utm_source=travel_planner&utm_medium=referral&utm_campaign=tool_crosslink',
   airportTransfer: 'https://www.klook.com/zh-TW/search/result/',
   tours: 'https://www.klook.com/zh-TW/search/result/',
   klookHome: 'https://www.klook.com/zh-TW/',
@@ -4411,6 +4597,15 @@ const travelLinks = {
 function travelLink(url, label){
   if(!url || !/^https?:\/\//i.test(url))return '';
   return '<a class="travel-link" href="'+escapeAttr(url)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(label)+'</a>';
+}
+
+function renderFlightRadarCallout(){
+  const link=travelLink(travelLinks.flightRadar,'查看機票雷達 →');
+  if(!link)return '';
+  return '<aside class="flight-radar-callout" aria-label="機票價格雷達">'+
+    '<strong>還沒買機票嗎？</strong>'+
+    '<p>參考 Lulu 累積的歷史查票紀錄，看看目前的機票價格是否值得入手</p>'+
+    link+'</aside>';
 }
 
 function travelKlook(category, destination){
@@ -4736,6 +4931,7 @@ function renderCategoryCard(trip, cat){
       </div>
       <div class="cat-hint-line">${cat.id==='expenses'?'<div>💡 8/25 吃 超商：1500 日幣（現金）</div><div>→ 每一行會自動拆成：日期 類別 項目 金額 幣別 付款方式</div><div>（冒號、括號都可以加，也可以不加）</div>':`💡 ${cat.hint}`}</div>
       
+      ${cat.id==='flight'?renderFlightRadarCallout():''}
       ${isBulk ? `
         <div class="bulk-panel">
           ${(catData.subgroups && catData.subgroups.length > 0) ? `
@@ -5920,7 +6116,8 @@ function renderDailyOverview(trip){
  const pending=rows.filter(r=>!days.includes(r.date));
  const pendingCount=overviewReviewItems(trip,rows).length;
  return '<section id="daily-overview" class="ov" aria-label="每日行程">'+
- '<nav class="ov-nav" aria-label="旅行功能"><button type="button" data-ov="overview">每日行程</button>'+CATS.map(c=>'<button type="button" data-ov="category" data-cat="'+c.id+'">'+escapeHtml(c.label)+'</button>').join('')+'</nav>'+
+ renderTripVisibilityBar(trip)+
+ '<nav class="ov-nav" aria-label="旅行功能"><button type="button" data-ov="overview">每日行程</button>'+visibleTripCategories(trip).map(c=>'<button type="button" data-ov="category" data-cat="'+c.id+'">'+escapeHtml(c.label)+'</button>').join('')+'</nav>'+
  (okinawa?'<div class="ov-feature"><div><strong>用 Lulu 的路線快速排</strong><small>三趟實旅行程可以逐日參考。</small></div><button type="button" class="ov-primary" data-ov="references">看三趟實旅行程</button></div>':'')+
  (pendingCount?'<div class="ov-review-callout"><small>有 '+pendingCount+' 筆紀錄尚未安排或日期在旅程外</small><button type="button" class="ov-primary" data-ov="review">確認並分配日期</button></div>':'')+
  (days.length?tabs+'<div class="ov-board">'+cards.join('')+'</div>'+(okinawa?'<p class="ov-leg-note">車程為規劃粗估，實際依路況、候車與班次為準</p>':''):'<p class="ov-empty">先在旅程封面設定出發和回程日期。</p>')+
