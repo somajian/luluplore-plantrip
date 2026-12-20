@@ -1667,7 +1667,6 @@ input,textarea,select{font-family:inherit;}
 .lulu-tool-copy{min-width:0;flex:1}
 .lulu-tool-copy strong{display:block;font-size:15px;line-height:1.45;margin-bottom:3px}
 .lulu-tool-copy small{display:block;font-size:12.5px;color:var(--ink-soft);line-height:1.5;overflow-wrap:anywhere}
-.lulu-tool-card>.lulu-ui-icon{color:#8B704B;width:18px;height:18px}
 .lulu-general-feedback{margin:18px 0 0;padding:17px 18px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card)}
 .lulu-general-feedback h2{margin:0 0 7px;font-size:16px;color:var(--ink);line-height:1.5}
 .lulu-general-feedback p{margin:0 0 12px;color:var(--ink-soft);font-size:13px;line-height:1.7}
@@ -4530,10 +4529,10 @@ function rewardExpenseCurrency(item){
   return explicit;
 }
 function rewardSpend(t,id){let st=rewardStore(t);return (t.categories.expenses?.items||[]).filter(i=>rewardCardPaymentMatches(i.payment,rewardAllCards().find(c=>c.id===id)?.name)).reduce((sum,i)=>{let amount=rewardExpenseAmount(i.amount);let cur=rewardExpenseCurrency(i);return sum+(cur==='NTD'||cur==='TWD'?amount:amount*rewardFxRate(st,cur))},0)}
-function rewardDetails(c){return `<details class="lulu-rewards-conditions"><summary>查看回饋條件與 Lulu 備註</summary><div class="lulu-rewards-details"><b>消費類型</b><p>${rewardText(c.spendType)}</p><b>回饋組成</b><p>${rewardText(c.composition)}</p><b>必備條件</b><p class="lulu-rewards-need-text">${rewardNeedText(c.need)}</p><b>登錄要求</b><p>${rewardText(c.registration||'不需登錄')}</p><b>Lulu 備註</b><p>${rewardText(c.luluNote)}</p><a href="${rewardEscape(c.source)}" target="_blank" rel="noopener noreferrer">↗ 銀行官方資訊</a></div></details>${rewardApplication(c)}`}
+function rewardDetails(c){return `<details class="lulu-rewards-conditions"><summary>查看回饋條件與 Lulu 備註</summary><div class="lulu-rewards-details"><b>消費類型</b><p>${rewardText(c.spendType)}</p><b>回饋組成</b><p>${rewardText(c.composition)}</p><b>必備條件</b><p class="lulu-rewards-need-text">${rewardNeedText(c.need)}</p><b>登錄要求</b><p>${rewardText(c.registration||'不需登錄')}</p><b>Lulu 備註</b><p>${rewardText(c.luluNote)}</p><a href="${rewardEscape(c.source)}" target="_blank" rel="noopener noreferrer">銀行官方資訊</a></div></details>${rewardApplication(c)}`}
 function rewardApplication(card){
   const settings=travelLinks.cardApplications[card.id]||card;
-  const link=travelLink(settings.applyUrl,'前往官網了解／辦卡 ↗');
+  const link=travelLink(settings.applyUrl,'前往官網了解／辦卡');
   return link?'<div class="travel-recommendations">'+link+(settings.applyNote?'<small>'+escapeHtml(settings.applyNote)+'</small>':'')+'</div>':'';
 }
 const LULU_FX_ENDPOINT='https://api.frankfurter.dev/v2/rate';
@@ -4609,7 +4608,7 @@ function rewardNeedText(v){
 function rewardText(v){return rewardEscape(v).replace(/⚠(?!️)/g,'⚠️').replace(/([。！!；;])\s*/g,'$1<br>').replace(/\n/g,'<br>')}
 function renderRewardHub(t){let st=rewardStore(t);let selected=rewardOptions(t);let allExpenses=t.categories.expenses?.items||[];let currencies=selected.length?rewardTripCurrencies(t):[];rewardFxFetch(t,currencies);return `<div class="lulu-rewards">
 <div class="lulu-rewards-title">💳 我的旅行信用卡 <span>${selected.length} 張</span></div>
-<button type="button" class="lulu-rewards-open" onclick="rewardOpenPicker()"><span class="lulu-rewards-open-label">+ 選擇旅行信用卡（精選／個人卡庫）</span><span class="lulu-rewards-open-link">查看卡片 ↗</span></button>
+<button type="button" class="lulu-rewards-open" onclick="rewardOpenPicker()"><span class="lulu-rewards-open-label">+ 選擇旅行信用卡（精選／個人卡庫）</span><span class="lulu-rewards-open-link">查看卡片</span></button>
 <details class="lulu-rewards-tutorial"><summary>💡 信用卡回饋怎麼自動統計？</summary><div class="lulu-rewards-tutorial-content"><div class="lulu-rewards-tutorial-steps"><div><span>①</span><b>加入信用卡</b><small>挑選這趟旅行會使用的卡片</small></div><div><span>②</span><b>新增花費</b><small>付款方式選擇對應信用卡</small></div><div><span>③</span><b>自動統計</b><small>查看已計入金額、剩餘額度與進度</small></div></div><small>此處統計刷卡額度，實際回饋仍以銀行公告與帳單為準</small></div></details>
 ${currencies.length?`<div class="lulu-rewards-rates"><b>外幣換算</b><div class="lulu-rewards-rates-note">優先採用臺銀即期賣出參考匯率<br>（僅用於信用卡額度統計使用）</div>${currencies.map(cur=>`<label>1 ${rewardEscape(cur)} = <input type="number" min="0" step="0.0001" placeholder="查詢中" value="${rewardFxInputValue(st,cur)}" onchange="rewardRate('${rewardEscape(cur)}',this.value)"> TWD <small>${rewardFxStatus(st,cur,t)}</small></label>`).join('')}</div>`:''}
 ${selected.length?selected.map(c=>{let used=rewardSpend(t,c.id),before=Number(st.before[c.id])||0,total=used+before,cap=Number(c.cap)||0,pct=cap?Math.min(100,total/cap*100):0,expired=c.valid&&new Date(c.valid+'T23:59:59')<new Date();return `<div class="lulu-rewards-card"><div class="lulu-rewards-card-head"><strong>${rewardEscape(c.name)}｜${c.pct}%</strong><button onclick="rewardChoose('${c.id}',false)">移除</button></div><small>${rewardEscape(c.region)}<br>活動到期日 ${rewardEscape(c.valid)} ${expired?'｜⚠️ 已過期':''}</small>${cap?`<div class="lulu-rewards-stats"><div class="lulu-rewards-before">出發前已刷 <input type="number" min="0" placeholder="0" value="${before||''}" onchange="rewardBefore('${c.id}',this.value)"></div></div>`:''}${cap?`<div class="lulu-rewards-bar"><i style="width:${pct}%"></i></div><small>已計入 NT$${Math.round(total).toLocaleString()}／額度 NT$${cap.toLocaleString()}</small><small class="lulu-rewards-remaining">剩餘 NT$${Math.max(0,Math.round(cap-total)).toLocaleString()}</small>`:`<small class="lulu-rewards-unlimited">回饋無上限</small><div class="lulu-rewards-unlimited-spend">本趟累計已刷 <strong>NT$${Math.round(used).toLocaleString()}</strong></div>`}${c.registration?`<label class="lulu-rewards-register"><input class="lulu-rewards-register-input" type="checkbox" ${st.registered[c.id]?'checked':''} onchange="rewardRegistered('${c.id}',this.checked)"><span class="lulu-rewards-register-circle" aria-hidden="true">✓</span><span>已完成銀行活動登錄</span></label>`:''}${rewardDetails(c)}</div>`}).join(''):'<div class="lulu-rewards-empty">先加入這趟會使用的信用卡<br>記帳時就能直接選擇付款卡片</div>'}
@@ -4668,6 +4667,16 @@ function travelLink(url, label){
 */
 const announcements = [
   {
+    id: "custom-display-20261219",
+    date: "2026-12-19",
+    category: "功能更新",
+    title: "自己的旅行畫面，自己決定！",
+    description: "每個人的旅行需求都不一樣\n\n進入旅程後，點選「自訂顯示」，就能隱藏這趟旅行用不到的功能，讓規劃畫面更簡潔\n\n隱藏的功能與原有資料都會保留，隨時可以重新顯示",
+    enabled: true,
+    startAt: null,
+    endAt: null
+  },
+  {
     id: "daily-itinerary-20261219",
     date: "2026-12-19",
     category: "功能更新",
@@ -4693,7 +4702,6 @@ const LULU_ICONS = Object.freeze({
   plane:'<path d="M17 2 7 12l-5-1-1 2 6 4 4 6 2-1-1-5L22 7c2-2 2-4 0-5-1-1-3-1-5 0Z"/>',
   english:'<path d="M3 5V3h11M8 3v2M3 8c2 4 5 7 9 9M12 5c-1 5-4 9-9 12M14 21l4-10 4 10M15.5 18h5"/>',
   chat:'<path d="M20 11.5a8 8 0 0 1-8 8H5l1.5-3A8 8 0 1 1 20 11.5Z"/>',
-  arrow:'<path d="M7 17 17 7M7 7h10v10"/>',
   close:'<path d="m6 6 12 12M18 6 6 18"/>'
 });
 function luluIcon(name){
@@ -4711,15 +4719,15 @@ function renderMoreTravelTools(){
     {destination:'travel_english',icon:'english',title:'旅行英文',text:'出國常用英文，隨時查詢、練習發音'}
   ];
   return '<section class="lulu-home-tools" aria-labelledby="lulu-home-tools-title"><h2 id="lulu-home-tools-title">更多旅行工具</h2><div class="lulu-home-tools-grid">'+cards.map(card=>
-    trackedLuluToolLink(card.destination,'home_tools','<span class="lulu-tool-icon">'+luluIcon(card.icon)+'</span><span class="lulu-tool-copy"><strong>'+escapeHtml(card.title)+'</strong><small>'+escapeHtml(card.text)+'</small></span>'+luluIcon('arrow'),'lulu-tool-card')
+    trackedLuluToolLink(card.destination,'home_tools','<span class="lulu-tool-icon">'+luluIcon(card.icon)+'</span><span class="lulu-tool-copy"><strong>'+escapeHtml(card.title)+'</strong><small>'+escapeHtml(card.text)+'</small></span>','lulu-tool-card')
   ).join('')+'</div></section>';
 }
 function renderGeneralFeedback(){
   return '<section class="lulu-general-feedback" aria-labelledby="lulu-feedback-title"><h2 id="lulu-feedback-title">有什麼功能是你希望 Lulu 增加的嗎？</h2><p>使用上遇到問題，或是有更方便的做法<br>都歡迎跟我分享～</p>'+
-    trackedLuluToolLink('feedback_form','footer',luluIcon('chat')+'功能許願與回饋 ↗','lulu-general-feedback-cta')+'</section>';
+    trackedLuluToolLink('feedback_form','footer',luluIcon('chat')+'功能許願與回饋','lulu-general-feedback-cta')+'</section>';
 }
 function renderTripFeedbackLink(){
-  return trackedLuluToolLink('feedback_form','trip_header',luluIcon('chat')+'功能許願與回饋 ↗','lulu-trip-feedback');
+  return trackedLuluToolLink('feedback_form','trip_header',luluIcon('chat')+'功能許願與回饋','lulu-trip-feedback');
 }
 function trackLuluAction(name,position,destination,announcement){
   // Explicit allowlist: no trip data, URL, account information, or user input.
@@ -4797,7 +4805,7 @@ function renderLuluAnnouncementPanel(items){
   const cards=items.map(a=>{
     const action=luluAnnouncementAction(a),id=escapeAttr(a.id);
     const button=action?(action.url?
-      '<a class="lulu-announcement-action" href="'+escapeAttr(action.url)+'" target="_blank" rel="noopener noreferrer" data-lulu-announcement-action="'+id+'">'+escapeHtml(a.buttonText)+' '+luluIcon('arrow')+'</a>':
+      '<a class="lulu-announcement-action" href="'+escapeAttr(action.url)+'" target="_blank" rel="noopener noreferrer" data-lulu-announcement-action="'+id+'">'+escapeHtml(a.buttonText)+'</a>':
       '<button type="button" class="lulu-announcement-action" data-lulu-announcement-action="'+id+'">'+escapeHtml(a.buttonText)+' →</button>'):'';
     return '<article class="lulu-announcement-item"><div class="lulu-announcement-meta"><span class="lulu-announcement-category">'+escapeHtml(a.category)+'</span><time datetime="'+escapeAttr(a.date)+'">'+escapeHtml(a.date.replaceAll('-','/'))+'</time></div><h3>'+escapeHtml(a.title)+'</h3><p class="lulu-announcement-description">'+escapeHtml(a.description)+'</p>'+button+'</article>';
   }).join('');
@@ -4908,16 +4916,16 @@ function renderTravelRecommendations(trip, category){
   const destination=String(trip.destination||'').trim();
   let content='';
   if(category==='overseasTransport'){
-    content=travelLink(travelKlook(category,destination),destination?'查看 '+destination+' 機場接送（Klook）↗':'逛逛 Klook 機場接送 ↗');
+    content=travelLink(travelKlook(category,destination),destination?'查看 '+destination+' 機場接送（Klook）':'逛逛 Klook 機場接送');
   }else if(category==='bookedItinerary'){
-    content=travelLink(travelKlook(category,destination),destination?'逛逛 '+destination+' 一日遊＆門票（Klook）↗':'逛逛 Klook 行程與門票 ↗');
+    content=travelLink(travelKlook(category,destination),destination?'逛逛 '+destination+' 一日遊＆門票（Klook）':'逛逛 Klook 行程與門票');
   }else if(category==='sim'&&travelLinks.waysim){
-    content=travelLink(travelLinks.waysim,'前往 WaySim 威訊 ↗');
+    content=travelLink(travelLinks.waysim,'前往 WaySim 威訊');
     if(content&&travelLinks.waysimCode)content+='<div class="travel-copy">推薦碼 <code>'+escapeHtml(travelLinks.waysimCode)+'</code> <button class="travel-link" type="button" onclick="copyTravelReferral(this)">一鍵複製</button><span class="travel-copy-status" role="status"></span></div><small>新會員註冊輸入推薦碼可領 30 威訊點數</small>';
   }else if(category==='flight'){
     content='<small>💡 Lulu 建議：機票優先在航空公司官網預訂，遇到航班異動、改期或退票時最有保障。</small>';
   }else if(category==='stay'||category==='hotel'){
-    content=travelLink(travelLinks.hotel,'查看住宿推薦 ↗');
+    content=travelLink(travelLinks.hotel,'查看住宿推薦');
   }
   return content?'<div class="travel-recommendations">'+content+'</div>':'';
 }
@@ -4962,7 +4970,7 @@ document.addEventListener('click',e=>{
   if(e.target.closest?.('.ov-feedback a.travel-link'))trackOkinawa('okinawa_feedback_click');
 },true);
 function renderOkinawaFeedback(){
-  const button=travelLink(travelLinks.feedback,'分享試用心得＆許願下一站 ↗');
+  const button=travelLink(travelLinks.feedback,'分享試用心得＆許願下一站');
   if(!button)return '';
   return '<aside class="ov-feedback" aria-label="沖繩行程試營運回饋">'+
     '<h3>這份沖繩行程，有幫你省下時間嗎？</h3>'+
@@ -5151,7 +5159,6 @@ function renderCategoryCard(trip, cat){
     `;
   } else {
     addRowHtml = `
-      ${overviewSourceIds.includes(cat.id)?overviewDraftFields(trip,cat.id,draft):''}
       <div class="add-item-row">
         <textarea placeholder="${cat.hint}" rows="${Math.max(1,(draft.text||'').split('\n').length)}" oninput="setDraftProp('${cat.id}', 'text', this.value); autoGrowTextarea(this);">${escapeHtml(draft.text||'')}</textarea>
         <input type="number" class="amt" placeholder="金額" value="${escapeAttr(draft.amount||'')}" oninput="setDraftProp('${cat.id}', 'amount', this.value)">
@@ -6515,7 +6522,7 @@ function overviewSpotsForm(trip,date){
  const locate=(region)=>overviewCatalog.map((s,i)=>({s,i})).filter(({s,i})=>!used.has(i)&&s.region===region);
  const bins=overviewMapPins.map(([region])=>({region,items:locate(region)})).filter(bin=>bin.items.length);
  overviewDialog('<form id="overview-form"><h2>挑選沖繩景點 · '+overviewDate(date)+'</h2><label>主要交通<select name="method">'+overviewMethods.map(m=>'<option '+(m===(overviewDayTransport(trip,date)||'尚未決定')?'selected':'')+'>'+m+'</option>').join('')+'</select></label><p class="ov-muted">縮圖為生成示意，北谷砂邊優先顯示 Lulu 實拍</p><p class="ov-transport-status" data-transport-summary aria-live="polite">交通方式待確認</p>'+
- '<div class="ov-map" aria-label="沖繩分區示意">'+overviewMapPins.map(([r,x,y])=>'<button type="button" class="ov-pin" style="--x:'+x+'%;--y:'+y+'%" data-ov="region" data-region="'+r+'">'+r+'</button>').join('')+'<span class="ov-airport">✈</span></div><div class="ov-actions"><span>✈ 那霸機場</span><button type="button" data-ov="region" data-region="" aria-pressed="true">顯示所有景點</button><a class="travel-link" href="https://www.google.com/maps/search/?api=1&amp;query=Okinawa+Main+Island" target="_blank" rel="noopener noreferrer">查看沖繩全圖 ↗</a></div>'+
+ '<div class="ov-map" aria-label="沖繩分區示意">'+overviewMapPins.map(([r,x,y])=>'<button type="button" class="ov-pin" style="--x:'+x+'%;--y:'+y+'%" data-ov="region" data-region="'+r+'">'+r+'</button>').join('')+'<span class="ov-airport">✈</span></div><div class="ov-actions"><span>✈ 那霸機場</span><button type="button" data-ov="region" data-region="" aria-pressed="true">顯示所有景點</button><a class="travel-link" href="https://www.google.com/maps/search/?api=1&amp;query=Okinawa+Main+Island" target="_blank" rel="noopener noreferrer">查看沖繩全圖</a></div>'+
  bins.map(({region,items})=>'<section class="ov-region" data-region-group="'+region+'"><h3>'+region+'</h3>'+items.map(({s,i})=>'<label class="ov-option"><input type="checkbox" name="spot" value="'+i+'">'+overviewSpotThumbnail(s)+'<span>'+escapeHtml(s.title)+' <small>（建議旅遊時間：'+s.size+'）</small><small class="ov-spot-transport" data-transport-spot="'+i+'"></small>'+(s.pair?'<small>可順遊 '+escapeHtml(s.pair)+'</small>':'')+((s.morning&&!free.some(f=>f[3]==='上午'))||(s.size==='一日'?free.length<2:!free.length)?'<small class="ov-warn">可用時間可能不夠，仍可先加入。</small>':'')+'</span></label>').join('')+'</section>').join('')+
  (bins.length?'':'<p>這些建議路線都已加入旅程，可在每日行程卡修改主要交通</p>')+
  '<div role="alert" class="ov-warn"></div><div class="ov-actions ov-sticky"><button type="submit" class="ov-primary">加入行程</button>'+overviewClose+'</div></form>');
