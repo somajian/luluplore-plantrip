@@ -1646,11 +1646,65 @@ input,textarea,select{font-family:inherit;}
 .ov .ov-day > .ov-actions > button[data-ov="custom"]:hover{background:#ded0b7;border-color:#b9a580}
 @media(max-width:600px){.ov .ov-day > .ov-actions{grid-template-columns:1fr}}
 </style>
+
+<style id="lulu-tools-announcements-20261220">
+/* Only newly added tool entrances and announcements, no global style overrides. */
+.brand.lulu-home-brand{align-items:center;gap:10px 12px}
+.lulu-home-brand-copy{flex:1;min-width:0}
+.lulu-home-brand-copy .made-by{display:block;margin-top:3px}
+.lulu-announcement-trigger{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 12px;background:var(--white);border:1px solid var(--line);border-radius:999px;color:#73522E;font:inherit;font-size:13px;font-weight:700;white-space:nowrap;cursor:pointer}
+.lulu-announcement-trigger:hover{background:var(--paper-deep)}
+.lulu-ui-icon{width:19px;height:19px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.lulu-announcement-dot{background:var(--stamp);width:8px;height:8px;flex:0 0 8px;border-radius:50%}
+.lulu-announcement-dot[hidden]{display:none!important}
+.lulu-home-tools{margin:26px 0 0}
+.lulu-home-tools h2{font-size:18px;font-weight:700;margin:0 0 12px;color:var(--ink)}
+.lulu-home-tools-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.lulu-tool-card{display:flex;align-items:center;gap:12px;min-height:84px;padding:13px;border:1px solid var(--line);border-radius:var(--radius);background:var(--white);text-decoration:none;color:var(--ink);box-sizing:border-box;min-width:0}
+.lulu-tool-card:hover{border-color:var(--brass);background:var(--card)}
+.lulu-tool-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:10px;background:#E9DFCD;color:#8B704B;flex:0 0 42px}
+.lulu-tool-icon .lulu-ui-icon{width:23px;height:23px}
+.lulu-tool-copy{min-width:0;flex:1}
+.lulu-tool-copy strong{display:block;font-size:15px;line-height:1.45;margin-bottom:3px}
+.lulu-tool-copy small{display:block;font-size:12.5px;color:var(--ink-soft);line-height:1.5;overflow-wrap:anywhere}
+.lulu-tool-card>.lulu-ui-icon{color:#8B704B;width:18px;height:18px}
+.lulu-general-feedback{margin:18px 0 0;padding:17px 18px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card)}
+.lulu-general-feedback h2{margin:0 0 7px;font-size:16px;color:var(--ink);line-height:1.5}
+.lulu-general-feedback p{margin:0 0 12px;color:var(--ink-soft);font-size:13px;line-height:1.7}
+.lulu-general-feedback-cta{display:inline-flex;align-items:center;gap:7px;justify-content:center;min-height:44px;padding:9px 14px;background:var(--white);border:1px solid var(--brass);border-radius:999px;color:#73522E;font-size:13px;font-weight:700;text-decoration:none;text-align:center}
+.lulu-general-feedback-cta:hover{background:var(--paper-deep)}
+.lulu-trip-feedback{display:inline-flex;align-items:center;gap:5px;padding:7px 0;min-height:36px;font-size:12px;font-weight:650;color:#73522E;text-decoration:none}
+.lulu-trip-feedback .lulu-ui-icon{width:15px;height:15px}
+.lulu-trip-feedback:hover{text-decoration:underline}
+.lulu-announcement-trigger:focus-visible,.lulu-tool-card:focus-visible,.lulu-general-feedback-cta:focus-visible,.lulu-trip-feedback:focus-visible,#lulu-announcement-dialog button:focus-visible,#lulu-announcement-dialog a:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+#lulu-announcement-dialog{width:min(510px,calc(100% - 24px));max-height:calc(100% - 28px);max-height:calc(100dvh - 28px);padding:0;border:1px solid var(--line);border-radius:18px;color:var(--ink);background:var(--card);box-shadow:0 12px 38px rgba(27,42,74,.20);box-sizing:border-box;overflow:auto}
+#lulu-announcement-dialog::backdrop{background:rgba(27,42,74,.53)}
+.lulu-announcement-heading{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 18px;border-bottom:1px solid var(--line);background:var(--card)}
+.lulu-announcement-heading h2{display:flex;align-items:center;gap:8px;font-size:19px;margin:0}
+.lulu-announcement-heading h2 .lulu-ui-icon{color:#8B704B}
+.lulu-announcement-close{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;background:var(--white);color:var(--ink-soft);border:1px solid var(--line);border-radius:50%;cursor:pointer}
+.lulu-announcement-close:hover{background:var(--paper-deep)}
+.lulu-announcement-body{padding:0 18px 8px}
+.lulu-announcement-item{padding:17px 0 19px;border-bottom:1px solid var(--line)}
+.lulu-announcement-item:last-child{border-bottom:0}
+.lulu-announcement-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.lulu-announcement-category{font-size:12px;font-weight:650;color:#73522E;background:#E9DFCD;border-radius:7px;padding:4px 9px}
+.lulu-announcement-meta time{font-size:12px;color:var(--ink-soft)}
+.lulu-announcement-item h3{margin:12px 0 9px;font-size:18px;line-height:1.4;overflow-wrap:anywhere}
+.lulu-announcement-description{font-size:14px;line-height:1.75;color:var(--ink-soft);margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.lulu-announcement-action{display:flex;align-items:center;justify-content:center;gap:6px;box-sizing:border-box;width:100%;min-height:44px;margin-top:16px;padding:10px 14px;border:1px solid #8B704B;border-radius:10px;background:#8B704B;color:#fff;font:inherit;font-size:14px;font-weight:700;line-height:1.45;text-align:center;text-decoration:none;cursor:pointer}
+.lulu-announcement-action:hover{background:#755C3C;border-color:#755C3C}
+.lulu-announcement-empty{padding:22px 0;text-align:center;font-size:14px;color:var(--ink-soft)}
+@media(max-width:600px){.lulu-home-tools-grid{grid-template-columns:1fr}.lulu-home-tools{margin-top:22px}.lulu-general-feedback{padding:15px}.lulu-announcement-heading{padding:12px 14px}.lulu-announcement-body{padding:0 14px 6px}.lulu-announcement-trigger{padding:7px 10px;font-size:12px}}
+@media(max-width:360px){.brand.lulu-home-brand{gap:8px}.lulu-announcement-trigger{padding:7px 8px;gap:4px}.lulu-home-brand-copy h1{font-size:21px}.lulu-trip-feedback{font-size:11px}}
+</style>
+
 </head>
 <body>
 <div id="app"></div>
 <dialog id="overview-dialog" tabindex="-1" autofocus aria-label="旅行行程設定"><div id="overview-dialog-body"></div></dialog>
 <dialog id="trip-visibility-dialog" aria-labelledby="trip-visibility-heading"></dialog>
+<dialog id="lulu-announcement-dialog" aria-labelledby="lulu-announcement-title"></dialog>
 
 
 <!-- Luluplore Mini Creator Card -->
@@ -4142,9 +4196,12 @@ function renderTripList(){
   `;
 
   return `
-    <div class="brand">
-      <h1>旅行規劃 All in One</h1>
-      <span class="made-by">MADE BY LULUPLORE</span>
+    <div class="brand lulu-home-brand">
+      <div class="lulu-home-brand-copy">
+        <h1>旅行規劃 All in One</h1>
+        <span class="made-by">MADE BY LULUPLORE</span>
+      </div>
+      ${renderAnnouncementTrigger()}
     </div>
     <p class="brand-sub">自助旅行SOP，輕鬆整合所有資訊，隨時掌握旅程訊息！</p>
     <section class="okinawa-home-hero" aria-labelledby="okinawa-home-title">
@@ -4189,6 +4246,8 @@ function renderTripList(){
       ${gridHtml}
       ${addCardHtml}
     </div>
+    ${renderMoreTravelTools()}
+    ${renderGeneralFeedback()}
   `;
 }
 
@@ -4235,6 +4294,7 @@ function renderTripDetail(){
       <div class="th-top-actions">
         <button class="back-btn" onclick="state.view='list';render();">← 返回行程列表</button>
         <div class="th-top-right">
+          ${renderTripFeedbackLink()}
           ${isOwner && currentUser ? `<button class="btn-auth" onclick="openShareModal()">🔗 共用與協作</button>` : ''}
           <button class="trip-delete-lg" onclick="deleteTrip('${trip.id}')">刪除此行程</button>
         </div>
@@ -4581,7 +4641,9 @@ function rewardPickerModal(){
 function rewardPaymentChoices(t,current){let cards=rewardOptions(t);return cards.map(c=>`<option value="${rewardEscape(c.name)}" ${rewardCardPaymentMatches(current,c.name)?'selected':''}>💳 ${rewardEscape(c.name)}</option>`).join('')}
 
 const travelLinks = {
-  flightRadar: 'https://luluplore-flight-radar.vercel.app/?utm_source=travel_planner&utm_medium=referral&utm_campaign=tool_crosslink',
+  flightRadar: 'https://luluplore-flight-radar.vercel.app/',
+  travelEnglish: 'https://luluplore-travel-english.vercel.app/',
+  generalFeedback: 'https://forms.gle/N1qt73VFyZbmxGV4A',
   airportTransfer: 'https://www.klook.com/zh-TW/search/result/',
   tours: 'https://www.klook.com/zh-TW/search/result/',
   klookHome: 'https://www.klook.com/zh-TW/',
@@ -4599,12 +4661,234 @@ function travelLink(url, label){
   return '<a class="travel-link" href="'+escapeAttr(url)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(label)+'</a>';
 }
 
+
+/* ===== Luluplore 工具導流與公告（集中維護區） =====
+   新增公告請只修改 announcements。時間使用 ISO 8601，例如 2027-01-01T23:59:59+08:00。
+   不設開始／截止時間請使用 null。每則公告 ID 必須唯一；重要更新若要重新提醒，請換新 ID。
+*/
+const announcements = [
+  {
+    id: "daily-itinerary-20261219",
+    date: "2026-12-19",
+    category: "功能更新",
+    title: "每日行程功能升級",
+    description: "最近幫旅行規劃工具升級了每日行程功能！\n\n我也準備了一趟沖繩示範旅程\n大家可以直接進去試玩看看～\n\n如果有任何建議，也歡迎跟我分享",
+    buttonText: "體驗沖繩示範旅程",
+    action: "openOkinawaDemo",
+    enabled: true,
+    startAt: null,
+    endAt: null
+  }
+];
+const LULU_TOOL_ACTIONS = Object.freeze({
+  flight_radar: {event:'flight_radar_click',url:travelLinks.flightRadar},
+  travel_english: {event:'travel_english_click',url:travelLinks.travelEnglish},
+  feedback_form: {event:'feedback_click',url:travelLinks.generalFeedback}
+});
+const LULU_ANNOUNCEMENT_READ_KEY = 'luluplore_announcements_read_v1';
+const luluAnnouncementReadMemory = new Set();
+let luluAnnouncementTimer = null;
+const LULU_ICONS = Object.freeze({
+  bell:'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/>',
+  plane:'<path d="M17 2 7 12l-5-1-1 2 6 4 4 6 2-1-1-5L22 7c2-2 2-4 0-5-1-1-3-1-5 0Z"/>',
+  english:'<path d="M3 5V3h11M8 3v2M3 8c2 4 5 7 9 9M12 5c-1 5-4 9-9 12M14 21l4-10 4 10M15.5 18h5"/>',
+  chat:'<path d="M20 11.5a8 8 0 0 1-8 8H5l1.5-3A8 8 0 1 1 20 11.5Z"/>',
+  arrow:'<path d="M7 17 17 7M7 7h10v10"/>',
+  close:'<path d="m6 6 12 12M18 6 6 18"/>'
+});
+function luluIcon(name){
+  return '<svg class="lulu-ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'+(LULU_ICONS[name]||'')+'</svg>';
+}
+function trackedLuluToolLink(destination,position,content,cssClass){
+  const item=LULU_TOOL_ACTIONS[destination];
+  if(!item)return '';
+  // Arguments are static UI markup, never user-entered content.
+  return '<a class="'+escapeAttr(cssClass)+'" href="'+escapeAttr(item.url)+'" target="_blank" rel="noopener noreferrer" data-lulu-tool="'+destination+'" data-lulu-position="'+escapeAttr(position)+'">'+content+'</a>';
+}
+function renderMoreTravelTools(){
+  const cards=[
+    {destination:'flight_radar',icon:'plane',title:'機票價格雷達',text:'參考歷史查票紀錄，判斷機票價格'},
+    {destination:'travel_english',icon:'english',title:'旅行英文',text:'出國常用英文，隨時查詢、練習發音'}
+  ];
+  return '<section class="lulu-home-tools" aria-labelledby="lulu-home-tools-title"><h2 id="lulu-home-tools-title">更多旅行工具</h2><div class="lulu-home-tools-grid">'+cards.map(card=>
+    trackedLuluToolLink(card.destination,'home_tools','<span class="lulu-tool-icon">'+luluIcon(card.icon)+'</span><span class="lulu-tool-copy"><strong>'+escapeHtml(card.title)+'</strong><small>'+escapeHtml(card.text)+'</small></span>'+luluIcon('arrow'),'lulu-tool-card')
+  ).join('')+'</div></section>';
+}
+function renderGeneralFeedback(){
+  return '<section class="lulu-general-feedback" aria-labelledby="lulu-feedback-title"><h2 id="lulu-feedback-title">有什麼功能是你希望 Lulu 增加的嗎？</h2><p>使用上遇到問題，或是有更方便的做法<br>都歡迎跟我分享～</p>'+
+    trackedLuluToolLink('feedback_form','footer',luluIcon('chat')+'功能許願與回饋 ↗','lulu-general-feedback-cta')+'</section>';
+}
+function renderTripFeedbackLink(){
+  return trackedLuluToolLink('feedback_form','trip_header',luluIcon('chat')+'功能許願與回饋 ↗','lulu-trip-feedback');
+}
+function trackLuluAction(name,position,destination,announcement){
+  // Explicit allowlist: no trip data, URL, account information, or user input.
+  const allowed=['flight_radar_click','travel_english_click','feedback_click','announcement_open','announcement_detail_click'];
+  if(!allowed.includes(name))return;
+  const knownPositions=['home_tools','flight_section','footer','trip_header','home_header','announcement'];
+  if(!knownPositions.includes(position))return;
+  const parameters={source_tool:'all_in_one',cta_position:position};
+  if(destination && ['flight_radar','travel_english','feedback_form','okinawa_demo','external_link'].includes(destination))parameters.destination_tool=destination;
+  if(name==='announcement_detail_click'&&announcement){
+    parameters.announcement_id=announcement.id;
+    parameters.announcement_category=announcement.category;
+  }
+  try{if(typeof gtag==='function')gtag('event',name,parameters);}catch{}
+}
+function luluAnnouncementBoundary(value,fallback){
+  if(value===null||value===undefined||value==='')return fallback;
+  return typeof value==='string'?Date.parse(value):NaN;
+}
+function activeAnnouncements(now=Date.now()){
+  const seen=new Set();
+  return announcements.filter(a=>{
+    if(!a||a.enabled!==true||typeof a.id!=='string'||!a.id||seen.has(a.id)||
+       typeof a.date!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(a.date)||
+       typeof a.title!=='string'||typeof a.category!=='string'||typeof a.description!=='string')return false;
+    const start=luluAnnouncementBoundary(a.startAt,-Infinity),end=luluAnnouncementBoundary(a.endAt,Infinity);
+    if(!(start<=now&&now<end))return false;
+    seen.add(a.id);
+    return true;
+  }).sort((a,b)=>b.date.localeCompare(a.date)||a.id.localeCompare(b.id));
+}
+function readLuluAnnouncements(){
+  const ids=new Set(luluAnnouncementReadMemory);
+  try{
+    const stored=JSON.parse(localStorage.getItem(LULU_ANNOUNCEMENT_READ_KEY)||'[]');
+    if(Array.isArray(stored))stored.forEach(id=>{if(typeof id==='string')ids.add(id)});
+  }catch{}
+  return ids;
+}
+function markLuluAnnouncementsRead(items){
+  const ids=readLuluAnnouncements();
+  items.forEach(item=>{ids.add(item.id);luluAnnouncementReadMemory.add(item.id)});
+  try{localStorage.setItem(LULU_ANNOUNCEMENT_READ_KEY,JSON.stringify([...ids]));}catch{}
+}
+function hasUnreadLuluAnnouncements(){
+  const read=readLuluAnnouncements();
+  return activeAnnouncements().some(a=>!read.has(a.id));
+}
+function renderAnnouncementTrigger(){
+  const unread=hasUnreadLuluAnnouncements();
+  return '<button type="button" class="lulu-announcement-trigger" data-lulu-announcement-open aria-haspopup="dialog" aria-label="'+(unread?'最新消息，有未讀公告':'最新消息')+'">'+luluIcon('bell')+'<span>最新消息</span><span class="lulu-announcement-dot" aria-hidden="true" '+(unread?'':'hidden')+'></span></button>';
+}
+function refreshLuluAnnouncementBadge(){
+  const unread=hasUnreadLuluAnnouncements();
+  document.querySelectorAll('[data-lulu-announcement-open]').forEach(button=>{
+    const dot=button.querySelector('.lulu-announcement-dot');
+    if(dot)dot.hidden=!unread;
+    button.setAttribute('aria-label',unread?'最新消息，有未讀公告':'最新消息');
+  });
+}
+function luluAnnouncementAction(a){
+  if(!a.buttonText||typeof a.buttonText!=='string')return null;
+  if(a.action==='openOkinawaDemo')return {destination:'okinawa_demo'};
+  if(a.url&&typeof a.url==='string'){
+    try{
+      const url=new URL(a.url);
+      if(url.protocol!=='https:')return null;
+      const known=Object.entries(LULU_TOOL_ACTIONS).find(([,tool])=>tool.url===url.href);
+      return {url:url.href,destination:known?known[0]:'external_link'};
+    }catch{}
+  }
+  return null;
+}
+function renderLuluAnnouncementPanel(items){
+  const cards=items.map(a=>{
+    const action=luluAnnouncementAction(a),id=escapeAttr(a.id);
+    const button=action?(action.url?
+      '<a class="lulu-announcement-action" href="'+escapeAttr(action.url)+'" target="_blank" rel="noopener noreferrer" data-lulu-announcement-action="'+id+'">'+escapeHtml(a.buttonText)+' '+luluIcon('arrow')+'</a>':
+      '<button type="button" class="lulu-announcement-action" data-lulu-announcement-action="'+id+'">'+escapeHtml(a.buttonText)+' →</button>'):'';
+    return '<article class="lulu-announcement-item"><div class="lulu-announcement-meta"><span class="lulu-announcement-category">'+escapeHtml(a.category)+'</span><time datetime="'+escapeAttr(a.date)+'">'+escapeHtml(a.date.replaceAll('-','/'))+'</time></div><h3>'+escapeHtml(a.title)+'</h3><p class="lulu-announcement-description">'+escapeHtml(a.description)+'</p>'+button+'</article>';
+  }).join('');
+  return '<header class="lulu-announcement-heading"><h2 id="lulu-announcement-title">'+luluIcon('bell')+'最新消息</h2><button type="button" class="lulu-announcement-close" data-lulu-announcement-close aria-label="關閉最新消息">'+luluIcon('close')+'</button></header><div class="lulu-announcement-body">'+(cards||'<p class="lulu-announcement-empty">目前沒有最新消息</p>')+'</div>';
+}
+function openLuluAnnouncements(){
+  const dialog=document.getElementById('lulu-announcement-dialog');
+  if(!dialog||dialog.open||state.view!=='list')return;
+  const items=activeAnnouncements();
+  dialog.innerHTML=renderLuluAnnouncementPanel(items);
+  dialog.dataset.visibleIds=items.map(a=>a.id).join('|');
+  // Same native dialog pattern used by existing itinerary and display settings.
+  try{dialog.showModal()}catch(e){console.warn('無法開啟最新消息',e);return}
+  markLuluAnnouncementsRead(items);
+  refreshLuluAnnouncementBadge();
+  dialog.querySelector('[data-lulu-announcement-close]')?.focus({preventScroll:true});
+  trackLuluAction('announcement_open','home_header');
+}
+function closeLuluAnnouncements(){
+  const dialog=document.getElementById('lulu-announcement-dialog');
+  if(dialog?.open)dialog.close();
+}
+function refreshLuluAnnouncementWindow(){
+  const dialog=document.getElementById('lulu-announcement-dialog');
+  const items=activeAnnouncements();
+  if(dialog?.open){
+    const next=renderLuluAnnouncementPanel(items);
+    // Only replace the dialog contents if a scheduled announcement actually changed.
+    const ids=items.map(a=>a.id).join('|');
+    if(dialog.dataset.visibleIds!==ids){
+      dialog.innerHTML=next;dialog.dataset.visibleIds=ids;
+      markLuluAnnouncementsRead(items);
+      dialog.querySelector('[data-lulu-announcement-close]')?.focus({preventScroll:true});
+    }
+  }
+  refreshLuluAnnouncementBadge();
+  scheduleLuluAnnouncementBoundary();
+}
+function scheduleLuluAnnouncementBoundary(){
+  if(luluAnnouncementTimer!==null)clearTimeout(luluAnnouncementTimer);
+  luluAnnouncementTimer=null;
+  const now=Date.now();
+  const next=announcements.flatMap(a=>a&&a.enabled===true?[a.startAt,a.endAt]:[]).map(v=>luluAnnouncementBoundary(v,Infinity))
+    .filter(t=>Number.isFinite(t)&&t>now).sort((a,b)=>a-b)[0];
+  if(next!==undefined)luluAnnouncementTimer=setTimeout(refreshLuluAnnouncementWindow,Math.min(next-now+5,2147483647));
+}
+function handleLuluToolClick(e){
+  const target=e.target?.closest?.('[data-lulu-announcement-open],[data-lulu-announcement-close],[data-lulu-announcement-action],[data-lulu-tool]');
+  if(!target)return;
+  // Normal activation includes keyboard/touch. Middle click is counted only on external anchors.
+  if(e.type==='auxclick'&&(e.button!==1||target.tagName!=='A'))return;
+  if(target.hasAttribute('data-lulu-announcement-open')){
+    openLuluAnnouncements();return;
+  }
+  if(target.hasAttribute('data-lulu-announcement-close')){
+    closeLuluAnnouncements();return;
+  }
+  if(target.hasAttribute('data-lulu-announcement-action')){
+    const item=activeAnnouncements().find(a=>a.id===target.dataset.luluAnnouncementAction);
+    const action=item&&luluAnnouncementAction(item);
+    if(!action){e.preventDefault();refreshLuluAnnouncementWindow();return}
+    trackLuluAction('announcement_detail_click','announcement',action.destination,item);
+    if(action.url){
+      const tool=LULU_TOOL_ACTIONS[action.destination];
+      if(tool)trackLuluAction(tool.event,'announcement',action.destination);
+      return; // Keep default anchor navigation; GA4 must never block the click.
+    }
+    closeLuluAnnouncements();
+    overviewDemo(); // Existing handler already records okinawa_demo_open.
+    return;
+  }
+  const destination=target.dataset.luluTool,tool=LULU_TOOL_ACTIONS[destination];
+  if(tool)trackLuluAction(tool.event,target.dataset.luluPosition,destination);
+}
+document.addEventListener('click',handleLuluToolClick,true);
+document.addEventListener('auxclick',handleLuluToolClick,true);
+document.getElementById('lulu-announcement-dialog').addEventListener('close',()=>{
+  if(state.view==='list')document.querySelector('[data-lulu-announcement-open]')?.focus({preventScroll:true});
+});
+window.addEventListener('storage',e=>{if(e.key===LULU_ANNOUNCEMENT_READ_KEY||e.key===null)refreshLuluAnnouncementBadge()});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refreshLuluAnnouncementWindow()});
+window.addEventListener('focus',refreshLuluAnnouncementWindow);
+document.addEventListener('DOMContentLoaded',scheduleLuluAnnouncementBoundary);
+/* ===== 工具導流與公告維護區結束 ===== */
+
 function renderFlightRadarCallout(){
-  const link=travelLink(travelLinks.flightRadar,'查看機票雷達 →');
+  const link=trackedLuluToolLink('flight_radar','flight_section','查看機票價格雷達 →','travel-link');
   if(!link)return '';
   return '<aside class="flight-radar-callout" aria-label="機票價格雷達">'+
-    '<strong>還沒買機票嗎？</strong>'+
-    '<p>參考 Lulu 累積的歷史查票紀錄，看看目前的機票價格是否值得入手</p>'+
+    '<strong>還不確定現在的機票價格划不划算？</strong>'+
+    '<p>參考 Lulu 整理的歷史查票紀錄<br>再決定這張機票要不要下手</p>'+
     link+'</aside>';
 }
 
