@@ -5403,7 +5403,7 @@ function renderShoppingCard(trip, cat, item) {
       </div>
       <input type="text" class="shopping-note" value="${escapeAttr(item.quantityColor||'')}" onchange="updateItem('${cat.id}', '${item.id}', 'quantityColor', this.value)" placeholder="數量／顏色">
       <div style="display:flex;gap:4px;">
-        <input type="number" class="item-amount" style="width:100%;font-size:11px;padding:3px 4px;" value="${escapeAttr(item.amount||'')}" onchange="updateItem('${cat.id}', '${item.id}', 'amount', this.value)" placeholder="預估/購買金額">
+        <input type="text" inputmode="text" class="item-amount" style="width:100%;font-size:11px;padding:3px 4px;" value="${escapeAttr(item.amount??'')}" onchange="updateItem('${cat.id}', '${item.id}', 'amount', this.value)" placeholder="預估/購買金額">
       </div>
       <textarea class="shopping-note" rows="2" onchange="updateItem('${cat.id}', '${item.id}', 'note', this.value); render();" placeholder="備註（可貼商品連結）">${escapeHtml(item.note||'')}</textarea>
       ${renderShoppingNoteLinks(item.note)}
