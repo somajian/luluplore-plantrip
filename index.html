@@ -1797,6 +1797,66 @@ Object.defineProperty(globalThis, 'isSyncing', {
 let realtimeChannel = null;
 let isRemoteUpdating = false;
 let lastSyncTriggerTime = 0;
+// 購物金額可自由輸入文字，包含幣別、區間與備註。
+// 僅保護本次尚待同步的金額編輯，以及已開始讀取的雲端快照。
+const pendingShoppingPrices = new Map();
+const shoppingPricePulls = new Set();
+function shoppingPriceKey(userId, tripId, itemId){
+  return JSON.stringify([userId, tripId, itemId]);
+}
+function shoppingPriceItem(trip, itemId){
+  return trip?.categories?.shopping?.items?.find(i => String(i.id) === String(itemId));
+}
+function activeShoppingPrice(){
+  const field = document.activeElement;
+  return field?.matches?.('input[data-shopping-price]') ? field : null;
+}
+function keepShoppingPriceFocus(){
+  const field = activeShoppingPrice();
+  if(!field || state.view !== 'trip') return false;
+  const trip = state.trips.find(t => t.id === state.currentTripId &&
+    String(t.id) === field.dataset.shoppingTrip);
+  return !!shoppingPriceItem(trip, field.dataset.shoppingItem);
+}
+function updateShoppingPrice(field){
+  const trip = state.trips.find(t => t.id === state.currentTripId &&
+    String(t.id) === field.dataset.shoppingTrip);
+  const item = shoppingPriceItem(trip, field.dataset.shoppingItem);
+  if(!item || item.amount === field.value) return;
+  item.amount = field.value;
+  scheduleSave();
+  if(!currentUser) return;
+  const edit = {
+    userId: currentUser.id, tripId: trip.id, itemId: item.id,
+    ownerId: trip.user_id || currentUser.id, value: item.amount
+  };
+  const key = shoppingPriceKey(edit.userId, edit.tripId, edit.itemId);
+  pendingShoppingPrices.set(key, edit);
+  for(const pull of shoppingPricePulls){
+    if(pull.userId === edit.userId) pull.edits.set(key, edit);
+  }
+}
+function mergePendingShoppingPrices(pull, localMap, remoteOwnedMap, remoteSharedMap, mergedMap){
+  if(currentUser?.id !== pull.userId || !shoppingPricePulls.has(pull)) return;
+  for(const [key, edit] of pull.edits){
+    const remote = remoteOwnedMap.get(edit.tripId) || remoteSharedMap.get(edit.tripId);
+    const merged = mergedMap.get(edit.tripId);
+    // 不復活被刪除的商品或已取消協作、失去權限的行程。
+    if(!remote || remote.user_id !== edit.ownerId || !shoppingPriceItem(remote, edit.itemId)){
+      if(pendingShoppingPrices.get(key) === edit && !shoppingPriceItem(merged, edit.itemId))
+        pendingShoppingPrices.delete(key);
+      continue;
+    }
+    const local = localMap.get(edit.tripId);
+    const localItem = shoppingPriceItem(local, edit.itemId);
+    const mergedItem = shoppingPriceItem(merged, edit.itemId);
+    // 只有當前使用者剛修改、仍在本機的那個金額欄位可覆蓋舊快照。
+    if(!localItem || !mergedItem || localItem.amount !== edit.value) continue;
+    mergedItem.amount = edit.value;
+    if(local.updated_at && (!merged.updated_at || Date.parse(local.updated_at) > Date.parse(merged.updated_at)))
+      merged.updated_at = local.updated_at;
+  }
+}
 let remoteUpdatingWatchdog = null;
 // 設定 isRemoteUpdating 的保險機制：只要設成 true，就會同時安排一個
 // 最多 8 秒後自動解鎖的保險計時器。正常情況下，各個存檔/同步函式
@@ -2277,6 +2337,8 @@ async function signOut() {
   }
 
   currentUser = null;
+  pendingShoppingPrices.clear();
+  shoppingPricePulls.clear();
   endSyncing();
   hasLoadedTripsForSession = false;
 
@@ -2380,6 +2442,12 @@ async function syncToSupabase(tripsToSave = state.trips) {
 
     if (payload.length === 0) return true;
 
+    // 只確認此次 payload 中實際包含的購物金額；存檔期間的新輸入不可清掉。
+    const shoppingPricesInPayload = [...pendingShoppingPrices.entries()].filter(([, edit]) =>
+      edit.userId === currentUser.id && payload.some(row =>
+        row.id === edit.tripId && row.user_id === edit.ownerId &&
+        shoppingPriceItem(row, edit.itemId)?.amount === edit.value));
+
     // Owner / 新建立的行程可以走 upsert；
     // 協作者編輯的是「已存在、屬於別人的行程」，只能走 UPDATE。
     // 若協作者也使用 upsert，Postgres 會同時檢查 INSERT policy，
@@ -2435,6 +2503,9 @@ async function syncToSupabase(tripsToSave = state.trips) {
     // 只有成功寫進 Supabase 後，才移除「本機待上傳」旗標。
     // 這樣網路暫時失敗時，新建立的行程仍能留在本機等待下次重試；
     // 但歷史 localStorage 資料不會因為沒有出現在雲端就被重新上傳。
+    for(const [key, edit] of shoppingPricesInPayload){
+      if(pendingShoppingPrices.get(key) === edit) pendingShoppingPrices.delete(key);
+    }
     const savedIds = new Set(tripsToSave.map(t => t.id));
     state.trips.forEach(t => {
       if (savedIds.has(t.id)) delete t._localPending;
@@ -2469,6 +2540,11 @@ async function loadFromSupabase() {
 async function syncFromSupabase(isRealtimeTrigger = false) {
   if (!currentUser) return;
   lastSyncTriggerTime = Date.now();
+  const shoppingPull = {
+    userId: currentUser.id,
+    edits: new Map([...pendingShoppingPrices.entries()].filter(([, edit]) => edit.userId === currentUser.id))
+  };
+  shoppingPricePulls.add(shoppingPull);
 
   if (!isRealtimeTrigger) {
     beginSyncing();
@@ -2578,6 +2654,7 @@ async function syncFromSupabase(isRealtimeTrigger = false) {
       role: collabRoleMap.get(t.id) || (t.user_id === currentUser.id ? 'owner' : 'editor')
     }));
 
+    await fetchAccountTripOrder();
     const localMap = new Map((state.trips || []).map(t => [t.id, t]));
     const remoteOwnedMap = new Map(remoteOwned.map(t => [t.id, t]));
     const remoteSharedMap = new Map(remoteShared.map(t => [t.id, t]));
@@ -2626,7 +2703,7 @@ async function syncFromSupabase(isRealtimeTrigger = false) {
       localOnlyTrips.push(localTrip);
     });
 
-    await fetchAccountTripOrder();
+    mergePendingShoppingPrices(shoppingPull, localMap, remoteOwnedMap, remoteSharedMap, mergedMap);
     state.trips = applySavedTripOrder(Array.from(mergedMap.values()));
 
     // 如果原本正停在一趟已失去權限/已刪除的舊行程，安全回到列表，
@@ -2673,8 +2750,10 @@ async function syncFromSupabase(isRealtimeTrigger = false) {
     // 不然畫面重繪會把正在輸入的欄位整個換掉，手機的鍵盤會因此收起來。
     // state.trips 這時候已經是最新資料了，等使用者打完字、欄位失去焦點，
     // 或是做了其他操作觸發下一次 render()，畫面自然會跟著更新。
+    shoppingPricePulls.delete(shoppingPull);
     const userTyping = isUserBusy();
-    if (!isRealtimeTrigger || !userTyping) {
+    // 一般背景同步也不可中斷購物金額輸入；若商品/行程已失去權限，仍正常重繪。
+    if (!keepShoppingPriceFocus() && (!isRealtimeTrigger || !userTyping || activeShoppingPrice())) {
       render();
     }
   }
@@ -2819,6 +2898,10 @@ let hasLoadedTripsForSession = false;
 
 supabaseClient.auth.onAuthStateChange((event, session) => {
   if (session && session.user) {
+    if(currentUser?.id !== session.user.id){
+      pendingShoppingPrices.clear();
+      shoppingPricePulls.clear();
+    }
     currentUser = session.user;
     captureTripVisibilityMetadata(session.user);
 
@@ -2887,6 +2970,8 @@ supabaseClient.auth.onAuthStateChange((event, session) => {
     if(!isUserBusy()) render();
   } else {
     currentUser = null;
+    pendingShoppingPrices.clear();
+    shoppingPricePulls.clear();
     captureTripVisibilityMetadata(null);
     const visibilityDialog=document.getElementById('trip-visibility-dialog');
     if(visibilityDialog?.open)visibilityDialog.close();
@@ -5403,7 +5488,7 @@ function renderShoppingCard(trip, cat, item) {
       </div>
       <input type="text" class="shopping-note" value="${escapeAttr(item.quantityColor||'')}" onchange="updateItem('${cat.id}', '${item.id}', 'quantityColor', this.value)" placeholder="數量／顏色">
       <div style="display:flex;gap:4px;">
-        <input type="text" inputmode="text" class="item-amount" style="width:100%;font-size:11px;padding:3px 4px;" value="${escapeAttr(item.amount??'')}" onchange="updateItem('${cat.id}', '${item.id}', 'amount', this.value)" placeholder="預估/購買金額">
+        <input type="text" inputmode="text" class="item-amount" style="width:100%;font-size:11px;padding:3px 4px;" value="${escapeAttr(item.amount??'')}" data-shopping-price data-shopping-trip="${escapeAttr(trip.id)}" data-shopping-item="${escapeAttr(item.id)}" oninput="if(!event.isComposing) updateShoppingPrice(this)" oncompositionend="updateShoppingPrice(this)" onchange="updateShoppingPrice(this)" placeholder="預估/購買金額">
       </div>
       <textarea class="shopping-note" rows="2" onchange="updateItem('${cat.id}', '${item.id}', 'note', this.value); render();" placeholder="備註（可貼商品連結）">${escapeHtml(item.note||'')}</textarea>
       ${renderShoppingNoteLinks(item.note)}
