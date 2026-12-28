@@ -1835,6 +1835,7 @@ input,textarea,select{font-family:inherit;}
 .ov .ov-nav.trip-icon-nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
 .ov .ov-nav.trip-icon-nav button{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;min-height:42px;height:auto;padding:7px 5px;white-space:normal;font-size:13px;line-height:1.25;text-align:center}
 .ov .ov-nav.trip-icon-nav button span{min-width:0;overflow-wrap:anywhere}
+.ov .ov-nav.trip-icon-nav button[data-cat="visa"] span{white-space:nowrap;overflow-wrap:normal}
 .ov .ov-nav.trip-icon-nav .trip-nav-icon{width:16px;height:16px}
 .trip-ticket-header button:focus-visible,.trip-ticket-header summary:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
 @media(max-width:720px){
@@ -1846,6 +1847,7 @@ input,textarea,select{font-family:inherit;}
  .ov .ov-nav.trip-icon-nav{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
  .ov .ov-nav.trip-icon-nav button{font-size:12px;gap:4px;min-height:40px;padding:6px 4px}
  .ov .ov-nav.trip-icon-nav .trip-nav-icon{width:15px;height:15px}
+ .ov .ov-nav.trip-icon-nav button[data-cat="visa"]{gap:3px;padding-inline:2px}
 }
 @media(max-width:360px){
  .trip-ticket{padding:12px}
@@ -1857,6 +1859,9 @@ input,textarea,select{font-family:inherit;}
  .trip-prep-settings{font-size:11px}
  .ov .ov-nav.trip-icon-nav button{font-size:11px;gap:3px;padding:6px 3px}
  .ov .ov-nav.trip-icon-nav .trip-nav-icon{width:14px;height:14px}
+}
+@media(max-width:340px){
+ .ov .ov-nav.trip-icon-nav button[data-cat="visa"]{font-size:10px;gap:2px;padding-inline:2px}
 }
 </style>
 
@@ -2022,7 +2027,7 @@ function setRemoteUpdating(val){
 const CATS = [
   {id:'flight', label:'機票', icon:'✈️', type:'checklist', hint:'例：10/1 台北→東京：BR198 長榮 09:00 - 13:25'},
   {id:'stay', label:'住宿', icon:'🏨', type:'checklist', hint:'例：東京大飯店 10/5-10/9 訂單號 123456'},
-  {id:'visa', label:'簽證／電子入境', icon:'🛂', type:'checklist', hint:'例：填寫 Visit Japan Web / 護照影本預備'},
+  {id:'visa', label:'簽證/電子入境', icon:'🛂', type:'checklist', hint:'例：填寫 Visit Japan Web / 護照影本預備'},
   {id:'insurance', label:'保險', icon:'🛡️', type:'checklist', hint:'例：富邦旅平險+不便險（保單號碼）'},
   {id:'sim', label:'手機網路', icon:'📶', type:'checklist', hint:'例：eSIM 每日 2GB / 隨身 WiFi 機'},
   {id:'exchange', label:'換匯', icon:'💱', type:'exchange', hint:'例：台灣銀行提領 50,000 日圓'},
@@ -6844,7 +6849,7 @@ const overviewCollectionOpen=new Map();
 const overviewRestaurantOpen=new Map();
 let overviewPhotoPreviewUrl='';
 function overviewCollectionKey(trip,kind){return JSON.stringify([trip.id,kind]);}
-function overviewFoldOpen(trip,kind){return overviewCollectionOpen.get(overviewCollectionKey(trip,kind))??(kind==='places');}
+function overviewFoldOpen(trip,kind){return overviewCollectionOpen.get(overviewCollectionKey(trip,kind))??false;}
 function overviewOpenCollection(trip,kind,id){
  overviewCollectionOpen.set(overviewCollectionKey(trip,kind),true);
  if(id)overviewRestaurantOpen.set(overviewCollectionKey(trip,id),true);
