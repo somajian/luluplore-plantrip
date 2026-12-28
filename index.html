@@ -228,7 +228,7 @@ input,textarea,select{font-family:inherit;}
 .trip-delete-lg:hover{color:var(--stamp);background:rgba(181,64,46,0.08);}
 
 /* ---------- Category cards ---------- */
-.cats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;}
+.cats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;}
 .cat-card{
   background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
   display:flex;flex-direction:column;max-height:none;overflow:visible;
@@ -942,7 +942,7 @@ input,textarea,select{font-family:inherit;}
 .expense-edit-actions{display:flex;justify-content:space-between;gap:8px;margin-top:8px}
 .expense-edit-actions button{border:1px solid var(--line);background:#fff;border-radius:7px;padding:5px 9px;font-size:10.5px;cursor:pointer}
 .expense-edit-actions .danger{color:var(--stamp);border-color:rgba(181,64,46,.35)}
-.expense-add-fab{position:sticky;bottom:12px;margin:10px 0 4px auto;display:block;z-index:12;background:var(--teal);color:#fff;border:0;border-radius:999px;padding:9px 14px;font-weight:800;font-size:12px;box-shadow:0 5px 16px rgba(27,42,74,.18);cursor:pointer}
+.expense-add-fab{position:sticky;bottom:12px;align-self:flex-end;flex:0 0 auto;margin:10px 12px 8px auto;display:block;max-width:calc(100% - 24px);box-sizing:border-box;min-height:44px;z-index:12;background:var(--teal);color:#fff;border:0;border-radius:999px;padding:9px 14px;font-weight:800;font-size:12px;text-align:center;white-space:normal;box-shadow:0 3px 10px rgba(27,42,74,.16);cursor:pointer}
 .expense-add-overlay{position:fixed;inset:0;background:rgba(27,42,74,.32);z-index:9998;display:flex;align-items:flex-end;justify-content:center}
 .expense-add-sheet{width:min(620px,100%);max-height:88vh;overflow:auto;background:var(--paper);border-radius:18px 18px 0 0;padding:16px;box-shadow:0 -10px 30px rgba(27,42,74,.2)}
 .expense-add-sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
@@ -955,7 +955,7 @@ input,textarea,select{font-family:inherit;}
 .expense-prepaid-compact .amount{font-family:var(--mono);font-size:11.5px;font-weight:800;white-space:nowrap}
 @media(max-width:640px){
   .expense-edit-grid,.expense-add-grid{grid-template-columns:1fr}.expense-edit-grid .wide,.expense-add-grid .wide{grid-column:1}
-  .expense-add-fab{position:sticky;bottom:10px}
+  .expense-add-fab{position:sticky;bottom:10px;margin-right:12px;margin-bottom:8px}
   .expense-summary-amount{min-width:66px}
 }
 
@@ -1716,9 +1716,155 @@ input,textarea,select{font-family:inherit;}
 @media(max-width:360px){.brand.lulu-home-brand{gap:8px}.lulu-announcement-trigger{padding:7px 8px;gap:4px}.lulu-home-brand-copy h1{font-size:21px}.lulu-trip-feedback{font-size:11px}}
 </style>
 
+<style id="lulu-collections-20261228">
+/* Personal collections & scroll shortcut, scoped to new UI */
+.ov-collection>summary,.ov-restaurant-card>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-height:36px}
+.ov-collection>summary::-webkit-details-marker,.ov-restaurant-card>summary::-webkit-details-marker{display:none}
+.ov-collection>summary::after,.ov-restaurant-card>summary::after{content:'▾';margin-left:auto;color:var(--ink-soft);font-weight:700}
+.ov-collection[open]>summary::after,.ov-restaurant-card[open]>summary::after{content:'▴'}
+.ov-collection-content{margin-top:6px}.ov-collection-content>.ov-muted{margin:4px 0 9px}
+.ov-collection-place{border:1px solid var(--line);background:var(--white);border-radius:10px;padding:9px!important;margin:7px 0;display:grid!important;grid-template-columns:auto minmax(0,1fr);align-items:start!important}
+.ov-collection-place:not(:has(.ov-collection-photo)){grid-template-columns:minmax(0,1fr)}
+.ov-collection-place>.ov-my-spots-actions{grid-column:1/-1;width:100%}.ov-collection-place .ov-my-spots-info{min-width:0}
+.ov-collection-note{display:block;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink-soft);font-size:12px;margin:5px 0}
+.ov .ov-collection-photo,#overview-dialog .ov-collection-photo{width:78px;height:78px;max-width:100%;padding:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;flex:none;background:var(--paper-deep);line-height:0}
+.ov-collection-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.ov-collection-map{display:inline-block;color:var(--teal);font-size:12px;margin:4px 0;text-decoration:underline}
+.ov-collection-place .ov-my-spots-info>strong{display:block}
+.ov-collection-place .ov-collection-map{display:table;margin:8px 0 0}
+.ov-place-region{display:inline-block;font-size:11px;font-weight:600;color:#624b30;background:#e9dfcd;border-radius:999px;padding:3px 8px;max-width:100%;overflow-wrap:anywhere;box-sizing:border-box;line-height:1.4;margin:5px 0 0}
+.ov-place-region-filter,#overview-dialog .ov-place-region-filter{display:flex;align-items:center;gap:8px;margin:9px 0 6px;font-size:12px;color:var(--ink-soft);min-width:0}
+.ov-place-region-filter select,#overview-dialog .ov-place-region-filter select{margin:0;min-width:0;width:auto;max-width:100%;flex:1;padding:7px 10px;border:1px solid var(--line);border-radius:9px;background:var(--white);color:var(--ink);font:inherit;min-height:36px}
+.ov-place-region-filter>span{flex:none;white-space:nowrap}
+.ov-collection-place[data-ov-place-region][hidden],#overview-dialog .ov-collection-pick-row[data-ov-place-region][hidden]{display:none!important}
+.ov-collection-pick-row[data-ov-place-region]>div>strong{display:block}.ov-collection-pick-row .ov-place-region{margin-bottom:3px}
+@media(max-width:540px){.ov-place-region-filter,#overview-dialog .ov-place-region-filter{width:100%;box-sizing:border-box}.ov-place-region-filter select,#overview-dialog .ov-place-region-filter select{min-height:44px;font-size:13px}}
+.ov-restaurant-list{margin-top:9px;display:grid;gap:8px}
+.ov-restaurant-card{padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:var(--white);min-width:0}
+.ov-restaurant-card>summary strong{font-size:14px;overflow-wrap:anywhere;min-width:0}
+.ov-restaurant-card>summary small{font-size:11px;color:var(--ink-soft);white-space:normal}
+.ov-restaurant-status{display:inline-block;padding:3px 8px;border-radius:999px;background:#e9dfcd;color:#624b30;font-size:11px;font-weight:700;white-space:nowrap}
+.ov-restaurant-status.booked{background:var(--teal);color:var(--white)}
+.ov-restaurant-body{padding-top:6px;min-width:0}.ov-restaurant-body>small{overflow-wrap:anywhere;display:block}
+.ov-restaurant-dishes{margin:10px 0;border-top:1px solid var(--line);padding-top:9px}
+.ov-dish-head{display:flex;justify-content:space-between;align-items:center;font-size:13px}.ov-dish-head small{color:var(--ink-soft)}
+.ov-dish-row{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);min-width:0}
+.ov-dish-row .ov-collection-photo{width:74px;height:66px}.ov-dish-info{min-width:0;flex:1}
+.ov-dish-check,#overview-dialog .ov-dish-check{display:flex;align-items:center;gap:7px;margin:0;min-width:0;font-size:13px;color:var(--ink);cursor:pointer;overflow-wrap:anywhere}
+.ov-dish-check input,#overview-dialog .ov-dish-check input{appearance:none;-webkit-appearance:none;box-sizing:border-box;width:21px;height:21px;flex:0 0 21px;border:1px solid var(--stamp);border-radius:50%;background:var(--white);margin:0;position:relative;padding:0}
+.ov-dish-check input:checked{background:var(--stamp);border-color:var(--stamp);color:#fff}
+.ov-dish-check input:checked::after{content:'✓';position:absolute;inset:0;display:grid;place-items:center;font-size:12px;font-weight:bold}
+.ov-dish-check input:checked+span{text-decoration:line-through;opacity:.75}
+.ov-dish-actions{display:flex;gap:6px;margin-top:4px}.ov-dish-actions button{font-size:11px!important;min-height:30px!important;padding:3px 8px!important}
+.ov-add-dish{width:100%;margin-top:9px;min-height:36px}
+.ov-restaurant-detail-status{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:13px}
+.ov-collection-pick-row{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line);padding:10px 0;min-width:0}
+.ov-collection-pick-row>div{flex:1;min-width:0;overflow-wrap:anywhere}.ov-collection-pick-row small{display:block;color:var(--ink-soft);font-size:12px;margin-top:3px}
+.ov-collection-pick-row .ov-collection-photo{width:56px;height:56px}
+#overview-dialog [data-ov-collection] textarea,#overview-dialog .ov-note-field textarea{display:block;width:100%;box-sizing:border-box;min-width:0;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--white);color:var(--ink);font:inherit;resize:vertical}
+.ov-photo-preview{display:flex;align-items:center;gap:10px;margin-top:7px}.ov-photo-preview img{width:100px;height:86px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.ov-photo-preview [hidden]{display:none!important}.ov-photo-field small{font-size:11px;color:var(--ink-soft)}
+#overview-dialog .ov-photo-label{margin:7px 0 5px}
+#overview-dialog .ov-photo-field input[type=file][hidden]{display:none!important}
+#overview-dialog .ov-photo-pick{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 18px;border-radius:10px;border:1px solid #d2c2a6;background:#e9dfcd;color:#624b30;font:inherit;font-weight:700;cursor:pointer;max-width:100%;box-sizing:border-box}
+#overview-dialog .ov-photo-pick:hover:not(:disabled){background:#ded0b7;border-color:#b9a580}
+#overview-dialog .ov-photo-pick:disabled{opacity:.55;cursor:default}
+#overview-dialog .ov-photo-preview:has(img[hidden]){margin-top:0}
+#overview-dialog .ov-photo-field>small{display:block;margin-top:5px}
+
+#overview-collection-photo-dialog{padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);max-width:92vw;max-height:92dvh}
+#overview-collection-photo-dialog::backdrop{background:rgba(27,42,74,.7)}
+#overview-collection-photo-dialog img{display:block;max-width:min(85vw,900px);max-height:75dvh;object-fit:contain}
+#overview-collection-photo-dialog button{display:block;margin:8px auto 0;background:var(--ink);color:var(--white);border:0;border-radius:8px;padding:9px 20px}
+#lulu-back-to-top{position:fixed;right:max(15px,env(safe-area-inset-right));bottom:max(18px,calc(env(safe-area-inset-bottom) + 8px));z-index:80;width:46px;height:46px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:var(--ink);color:var(--white);font-size:24px;line-height:1;box-shadow:0 3px 12px #1b2a4a30}
+#lulu-back-to-top[hidden]{display:none}
+.ov .ov-day>.ov-actions>button[data-ov="collection-picker"]{width:100%;min-width:0;box-sizing:border-box;min-height:44px;padding:10px 8px;border-radius:9px;font-weight:700;text-align:center;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:540px){.ov-collection-place{padding:8px!important}.ov-collection-place .ov-my-spots-actions button{flex:1 1 auto;white-space:nowrap}.ov-restaurant-card>summary small{flex:1 0 75%}.ov-restaurant-card>summary::after{position:absolute;right:10px;top:13px}.ov-restaurant-card{position:relative}.ov-restaurant-card>summary{padding-right:20px}.ov-restaurant-body .ov-my-spots-actions button{flex:1 1 auto}.ov-dish-row .ov-collection-photo{width:66px;height:60px}.ov-restaurant-body .ov-collection-map{margin:5px 0}}
+
+</style>
+
+<style id="trip-ticket-refresh">
+/* Trip overview: the approved single-column card at every screen width. */
+.trip-header.trip-ticket-header{background:transparent;border:0;padding:0;margin:0 0 20px;box-shadow:none;font-family:var(--body)}
+.trip-ticket-header .th-top-actions{margin:0 0 10px;gap:8px;flex-wrap:wrap}
+.trip-ticket-header .th-top-right{gap:5px;flex-wrap:nowrap;margin-left:auto}
+.trip-ticket-header .back-btn{min-height:40px;font:400 13px/1.4 var(--body)}
+.trip-ticket-header .trip-share-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:36px;padding:7px 10px;font:400 13px/1.4 var(--body);white-space:nowrap}
+.trip-nav-icon{width:17px;height:17px;flex:0 0 auto;vertical-align:middle}
+.trip-more-menu{position:relative;margin:0}
+.trip-more-menu summary{list-style:none;display:grid;place-items:center;cursor:pointer;width:34px;height:36px;box-sizing:border-box;border:0;border-radius:8px;background:transparent;color:var(--ink)}
+.trip-more-menu summary::-webkit-details-marker{display:none}
+.trip-more-menu summary .trip-nav-icon{width:20px;height:20px}
+.trip-more-menu[open]{z-index:100}
+.trip-more-panel{position:absolute;right:0;top:calc(100% + 5px);width:172px;padding:6px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 20px rgba(44,35,17,.13)}
+.trip-more-panel .lulu-trip-feedback,.trip-more-panel .trip-delete-lg{width:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:flex-start;min-height:40px;padding:8px 10px;text-align:left;font-size:13px;border-radius:6px;white-space:nowrap}
+.trip-more-panel .trip-delete-lg{color:var(--stamp)}
+.trip-ticket{box-sizing:border-box;position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 22px;overflow:hidden;font-family:var(--body)}
+.trip-ticket-heading{display:flex;align-items:center;gap:12px;margin:0 0 10px}
+.trip-ticket-heading .trip-title-input{box-sizing:border-box;flex:1;width:100%;min-width:0;max-width:100%;font:600 21px/1.45 var(--body);letter-spacing:0;padding:0;border:0;border-bottom:1px solid transparent;border-radius:0;color:var(--ink);background:transparent}
+.trip-ticket-heading .trip-title-input:focus{border-bottom-color:var(--brass)}
+.trip-ticket-plane{flex:0 0 auto;display:grid;place-items:center;color:#9b8253;width:24px;height:24px;background:none;border-radius:0}
+.trip-ticket-plane .trip-nav-icon{width:24px;height:24px;transform:none}
+.trip-ticket-body{display:flex;flex-direction:column;gap:14px;min-width:0}
+.trip-ticket-info{min-width:0;border-bottom:1px solid var(--line);padding-bottom:16px}
+.trip-ticket .th-dates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start;max-width:none;width:100%}
+.trip-ticket-date{display:flex;flex-direction:column;min-width:0;align-items:flex-start;gap:2px}
+.trip-ticket-date>span{font-size:13px;line-height:1.5;font-weight:400;color:var(--ink-soft)}
+.trip-ticket .th-dates .ov-return{display:block;box-sizing:border-box;width:auto;max-width:100%;min-width:0;min-height:32px;padding:2px 0;white-space:nowrap;text-align:left;border:0;border-radius:0;border-bottom:1px solid transparent;background:transparent;color:var(--ink);font:500 16px/1.4 var(--body);font-variant-numeric:tabular-nums;letter-spacing:0}
+.trip-ticket .th-dates .ov-return:hover{border-bottom-color:var(--brass)}
+.trip-ticket-duration{font:400 14px/1.5 var(--body);color:#7d715c;margin-top:6px;white-space:nowrap}
+.trip-ticket-countdown{display:flex;align-items:center;justify-content:space-between;gap:8px;box-sizing:border-box;width:100%;min-height:50px;padding:9px 13px;border-radius:12px;font:400 13px/1.4 var(--body)}
+.trip-ticket-countdown-value{white-space:nowrap;display:inline-flex;align-items:baseline;gap:5px;font-size:14px}
+.trip-ticket-countdown strong{font-size:25px;font-weight:500;font-variant-numeric:tabular-nums;line-height:1.1}
+.trip-ticket-countdown.upcoming{background:#eae1c7;color:#75613d}
+.trip-ticket-countdown.traveling{background:#dce9df;color:#28665a}
+.trip-ticket-countdown.ended{background:#e8e5dd;color:#6b655c}
+.trip-prep{min-width:0}
+.trip-prep-top,.trip-prep-bottom{display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap}
+.trip-prep-label{font:400 13px/1.5 var(--body);color:var(--ink-soft)}
+.trip-prep-percent{font:500 16px/1.4 var(--body);color:var(--teal);font-variant-numeric:tabular-nums}
+.trip-prep-track{height:7px;margin:9px 0 5px;border-radius:20px;overflow:hidden;background:#e5dbc0}
+.trip-prep-track span{display:block;height:100%;border-radius:20px;background:var(--teal)}
+.trip-prep-bottom>span{font:400 12px/1.5 var(--body);color:var(--ink-soft)}
+.trip-prep-settings{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:var(--white);color:var(--ink);font:400 12px/1.4 var(--body);min-height:32px;border-radius:999px;padding:5px 9px;cursor:pointer;max-width:100%;box-sizing:border-box}
+.trip-prep-settings .trip-nav-icon{width:14px;height:14px}
+.trip-prep-options{display:grid;gap:0;margin:8px 0 14px}
+#overview-dialog .trip-prep-option{display:grid;grid-template-columns:20px minmax(0,1fr) auto;align-items:center;gap:9px;padding:10px 4px;margin:0;border-bottom:1px solid var(--line);font-size:14px;cursor:pointer}
+#overview-dialog .trip-prep-option input[type="checkbox"]{width:18px;height:18px;margin:0;accent-color:var(--teal)}
+#overview-dialog .trip-prep-option small{color:var(--ink-soft);font-size:11px}
+.ov .ov-nav.trip-icon-nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.ov .ov-nav.trip-icon-nav button{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;min-height:42px;height:auto;padding:7px 5px;white-space:normal;font-size:13px;line-height:1.25;text-align:center}
+.ov .ov-nav.trip-icon-nav button span{min-width:0;overflow-wrap:anywhere}
+.ov .ov-nav.trip-icon-nav .trip-nav-icon{width:16px;height:16px}
+.trip-ticket-header button:focus-visible,.trip-ticket-header summary:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+@media(max-width:720px){
+ .trip-ticket{padding:15px 15px;border-radius:15px}
+ .trip-ticket-heading{margin-bottom:10px}
+ .trip-ticket-heading .trip-title-input{font-size:19px}
+ .trip-ticket-body{gap:13px}
+ .trip-ticket-header .th-top-actions{gap:6px}
+ .ov .ov-nav.trip-icon-nav{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .ov .ov-nav.trip-icon-nav button{font-size:12px;gap:4px;min-height:40px;padding:6px 4px}
+ .ov .ov-nav.trip-icon-nav .trip-nav-icon{width:15px;height:15px}
+}
+@media(max-width:360px){
+ .trip-ticket{padding:12px}
+ .trip-ticket-header .back-btn{font-size:12px}
+ .trip-ticket-header .trip-share-btn{font-size:11px;padding:6px 7px}
+ .trip-ticket-header .trip-share-btn .trip-nav-icon{width:14px}
+ .trip-ticket .th-dates{gap:8px}
+ .trip-ticket .th-dates .ov-return{font-size:15px}
+ .trip-prep-settings{font-size:11px}
+ .ov .ov-nav.trip-icon-nav button{font-size:11px;gap:3px;padding:6px 3px}
+ .ov .ov-nav.trip-icon-nav .trip-nav-icon{width:14px;height:14px}
+}
+</style>
+
 </head>
 <body>
 <div id="app"></div>
+<button type="button" id="lulu-back-to-top" aria-label="回到頁面頂端" title="回到頁面頂端" hidden>↑</button>
+<dialog id="overview-collection-photo-dialog" aria-label="查看照片"><img alt="收藏照片"><button type="button" id="overview-collection-photo-close">關閉</button></dialog>
 <dialog id="overview-dialog" tabindex="-1" autofocus aria-label="旅行行程設定"><div id="overview-dialog-body"></div></dialog>
 <dialog id="trip-visibility-dialog" aria-labelledby="trip-visibility-heading"></dialog>
 <dialog id="lulu-announcement-dialog" aria-labelledby="lulu-announcement-title"></dialog>
@@ -1800,6 +1946,7 @@ let lastSyncTriggerTime = 0;
 // 購物金額可自由輸入文字，包含幣別、區間與備註。
 // 僅保護本次尚待同步的金額編輯，以及已開始讀取的雲端快照。
 const pendingShoppingPrices = new Map();
+const pendingOverviewCollectionEdits = new Map();
 const shoppingPricePulls = new Set();
 function shoppingPriceKey(userId, tripId, itemId){
   return JSON.stringify([userId, tripId, itemId]);
@@ -1889,6 +2036,7 @@ const CATS = [
   {id:'creditCard', label:'信用卡回饋', icon:'💳', type:'checklist', hint:'例：吉鶴卡（海外實體刷卡 3% 回饋無上限）'},
   {id:'expenses', label:'花費與記帳', icon:'💰', type:'expense', hint:'8/25 吃 超商：1500 日幣（現金） → 每一行會自動拆成：日期 類別 項目 金額 幣別 付款方式（冒號、括號都可以加，也可以不加）'},
 ];
+const PREPARATION_IDS = Object.freeze(['flight','stay','visa','insurance','sim','exchange','packing','taiwanTransport','overseasTransport','bookedItinerary']);
 const EXPENSE_CATS = ['吃','住','交通','購物','娛樂','景點門票','其他'];
 const PREPAID_CATEGORY_IDS = ['flight','stay','visa','taiwanTransport','overseasTransport','bookedItinerary','insurance','sim'];
 // 可以附加照片（例如訂單確認信、電子機票）的分類，跟購物清單用一樣的照片元件。
@@ -2078,6 +2226,9 @@ function ensureCategories(cats){
     const seen = new Set();
     base.categoryOrder = cats.categoryOrder.filter(id => validIds.has(id) && !seen.has(id) && seen.add(id));
   }
+  if(Array.isArray(cats.preparationRequired)){
+    base.preparationRequired = PREPARATION_IDS.filter(id=>cats.preparationRequired.includes(id));
+  }
   return base;
 }
 
@@ -2166,7 +2317,7 @@ function isUserBusy(){
   // 剛好被別的自動同步動作插隊，就可能把還沒真正存上雲端的照片蓋掉。
   if(uploadingImageIds.size > 0) return true;
   const activeTag = document.activeElement && document.activeElement.tagName;
-  if(document.querySelector('#trip-visibility-dialog[open], #overview-dialog[open] [data-ov-review], #overview-dialog[open] [data-ov-source-form], #overview-dialog[open] [data-ov-custom-form], #overview-dialog[open] [data-ov-saved-form]') ||
+  if(document.querySelector('#trip-visibility-dialog[open], #overview-dialog[open] [data-ov-review], #overview-dialog[open] [data-ov-source-form], #overview-dialog[open] [data-ov-custom-form], #overview-dialog[open] [data-ov-saved-form], #overview-dialog[open] [data-ov-collection], #overview-dialog[open] [data-ov-prepare-form], #overview-collection-photo-dialog[open]') ||
      document.activeElement?.closest('[data-ov-draft]')) return true;
   if(activeTag === 'INPUT' || activeTag === 'TEXTAREA') return true;
   try{
@@ -2338,6 +2489,7 @@ async function signOut() {
 
   currentUser = null;
   pendingShoppingPrices.clear();
+    pendingOverviewCollectionEdits.clear();
   shoppingPricePulls.clear();
   endSyncing();
   hasLoadedTripsForSession = false;
@@ -2422,6 +2574,12 @@ async function syncToSupabase(tripsToSave = state.trips) {
 
   try {
     const now = new Date().toISOString();
+    const inlineCollections=overviewInlineCollectionPhotos(tripsToSave);
+    if(inlineCollections.length){
+      const userId=currentUser.id;
+      await overviewMigrateInlineCollectionPhotos(inlineCollections,userId);
+      if(currentUser?.id!==userId)return false;
+    }
 
     // 不論是擁有者還是協作者存檔，user_id 永遠沿用這趟行程原本的擁有者，
     // 只有在這趟行程「本來就沒有 user_id」（也就是剛建立、還沒同步過）時，
@@ -2443,6 +2601,8 @@ async function syncToSupabase(tripsToSave = state.trips) {
     if (payload.length === 0) return true;
 
     // 只確認此次 payload 中實際包含的購物金額；存檔期間的新輸入不可清掉。
+    const collectionEditsInPayload=[...pendingOverviewCollectionEdits.entries()].filter(([,edit])=>
+      edit.userId===currentUser.id&&payload.some(row=>row.id===edit.tripId&&row.user_id===edit.ownerId&&overviewCollectionSnapshot(row,edit)===edit.snapshot));
     const shoppingPricesInPayload = [...pendingShoppingPrices.entries()].filter(([, edit]) =>
       edit.userId === currentUser.id && payload.some(row =>
         row.id === edit.tripId && row.user_id === edit.ownerId &&
@@ -2506,6 +2666,9 @@ async function syncToSupabase(tripsToSave = state.trips) {
     for(const [key, edit] of shoppingPricesInPayload){
       if(pendingShoppingPrices.get(key) === edit) pendingShoppingPrices.delete(key);
     }
+    for(const [key,edit] of collectionEditsInPayload){
+      if(pendingOverviewCollectionEdits.get(key)===edit)pendingOverviewCollectionEdits.delete(key);
+    }
     const savedIds = new Set(tripsToSave.map(t => t.id));
     state.trips.forEach(t => {
       if (savedIds.has(t.id)) delete t._localPending;
@@ -2542,7 +2705,8 @@ async function syncFromSupabase(isRealtimeTrigger = false) {
   lastSyncTriggerTime = Date.now();
   const shoppingPull = {
     userId: currentUser.id,
-    edits: new Map([...pendingShoppingPrices.entries()].filter(([, edit]) => edit.userId === currentUser.id))
+    edits: new Map([...pendingShoppingPrices.entries()].filter(([, edit]) => edit.userId === currentUser.id)),
+    collectionEdits: new Map([...pendingOverviewCollectionEdits.entries()].filter(([,edit])=>edit.userId===currentUser.id))
   };
   shoppingPricePulls.add(shoppingPull);
 
@@ -2704,6 +2868,7 @@ async function syncFromSupabase(isRealtimeTrigger = false) {
     });
 
     mergePendingShoppingPrices(shoppingPull, localMap, remoteOwnedMap, remoteSharedMap, mergedMap);
+    overviewMergeCollectionEdits(shoppingPull,localMap,remoteOwnedMap,remoteSharedMap,mergedMap);
     state.trips = applySavedTripOrder(Array.from(mergedMap.values()));
 
     // 如果原本正停在一趟已失去權限/已刪除的舊行程，安全回到列表，
@@ -2900,6 +3065,7 @@ supabaseClient.auth.onAuthStateChange((event, session) => {
   if (session && session.user) {
     if(currentUser?.id !== session.user.id){
       pendingShoppingPrices.clear();
+    pendingOverviewCollectionEdits.clear();
       shoppingPricePulls.clear();
     }
     currentUser = session.user;
@@ -2971,6 +3137,7 @@ supabaseClient.auth.onAuthStateChange((event, session) => {
   } else {
     currentUser = null;
     pendingShoppingPrices.clear();
+    pendingOverviewCollectionEdits.clear();
     shoppingPricePulls.clear();
     captureTripVisibilityMetadata(null);
     const visibilityDialog=document.getElementById('trip-visibility-dialog');
@@ -2994,15 +3161,39 @@ function catProgress(trip, cat){
   const done = items.filter(i=>i.checked).length;
   return {done, total: items.length};
 }
-function overallProgress(trip){
-  let done=0, total=0;
-  CATS.forEach(c=>{
-    if(c.type==='expense') return;
-    const items = (trip.categories[c.id] && trip.categories[c.id].items) || [];
-    done += items.filter(i=>i.checked).length;
-    total += items.length;
-  });
-  return total===0 ? 0 : Math.round(done/total*100);
+// Each applicable preparation category has equal weight. Collections and spending are not preparation tasks.
+function preparationRequired(trip){
+  const saved=trip.categories?.preparationRequired;
+  if(Array.isArray(saved)) return PREPARATION_IDS.filter(id=>saved.includes(id));
+  return PREPARATION_IDS.filter(id=>id!=='bookedItinerary'||(trip.categories?.bookedItinerary?.items||[]).length>0);
+}
+function preparationProgress(trip){
+  const required=preparationRequired(trip);
+  const done=required.filter(id=>{
+    const items=trip.categories?.[id]?.items||[];
+    return items.length>0&&items.every(i=>i.checked);
+  }).length;
+  const total=required.length;
+  return {done,total,pct:total?Math.round(done/total*100):null};
+}
+function overallProgress(trip){return preparationProgress(trip).pct;}
+function renderPreparationProgress(trip){
+  const {done,total,pct}=preparationProgress(trip);
+  const label=total?'已完成 '+done+' / '+total+' 類準備事項':'沒有需準備的類別';
+  return '<div class="trip-prep"><div class="trip-prep-top"><span class="trip-prep-label">旅行準備進度</span><strong class="trip-prep-percent">'+(pct===null?'—':pct+'%')+'</strong></div>'+
+    '<div class="trip-prep-track" '+(total?'role="progressbar" aria-label="旅行準備進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'"':'aria-hidden="true"')+'><span style="width:'+(pct??0)+'%"></span></div>'+
+    '<div class="trip-prep-bottom"><span>'+label+'</span><button type="button" data-ov="preparation" class="trip-prep-settings" aria-haspopup="dialog">'+tripNavIcon('settings')+'<span>自訂旅行準備進度項目</span></button></div></div>';
+}
+function overviewPreparationForm(trip){
+  const required=new Set(preparationRequired(trip));
+  overviewDialogContext={type:'preparation',tripId:trip.id};
+  overviewDialog('<form id="overview-form" data-ov-prepare-form><h2>自訂旅行準備進度項目</h2>'+
+    '<p class="ov-muted">勾選這趟旅行需要準備的類別，不需要的項目可以取消勾選<br>不會刪除資料或隱藏功能</p>'+
+    '<div class="trip-prep-options">'+PREPARATION_IDS.map(id=>{
+      const cat=CATS.find(c=>c.id===id), items=trip.categories?.[id]?.items||[];
+      const status=items.length===0?'尚未新增':items.every(i=>i.checked)?'已完成':'尚未完成';
+      return '<label class="trip-prep-option"><input type="checkbox" name="prepare" value="'+id+'" '+(required.has(id)?'checked':'')+'><span>'+escapeHtml(cat.label)+'</span><small>'+status+'</small></label>';
+    }).join('')+'</div><div class="ov-actions"><button class="ov-primary" type="submit">儲存設定</button><button type="button" data-ov="close">取消</button></div></form>');
 }
 function expenseTotalsByCurrency(trip){
   const map = {};
@@ -4273,8 +4464,8 @@ function renderTripList(){
           <div class="trip-dates">${dateStr}</div>
         </div>
         <div class="trip-card-stub">
-          <span class="stub-progress">${pct}%</span>
-          <span class="stub-label">READY</span>
+          <span class="stub-progress">${pct===null?'—':pct+'%'}</span>
+          <span class="stub-label">準備進度</span>
         </div>
         <div class="trip-order-controls" onclick="event.stopPropagation()">
           <button type="button" title="行程上移" aria-label="行程上移" ${idx===0?'disabled':''} onclick="moveTripByArrow(${idx},-1,event)">↑</button>
@@ -4357,7 +4548,6 @@ function renderTripDetail(){
   const trip = state.trips.find(t=>t.id===state.currentTripId);
   if(!trip) return '';
 
-  const pct = overallProgress(trip);
   const isOwner = !trip.user_id || (currentUser && trip.user_id === currentUser.id);
 
   let catsHtml = '';
@@ -4392,30 +4582,37 @@ function renderTripDetail(){
     <datalist id="payment-list">
       ${paymentSuggestions(trip).map(p=>`<option value="${escapeAttr(p)}">`).join('')}
     </datalist>
-    <div class="trip-header">
+    <div class="trip-header trip-ticket-header">
       <div class="th-top-actions">
-        <button class="back-btn" onclick="state.view='list';render();">← 返回行程列表</button>
+        <button type="button" class="back-btn" onclick="state.view='list';render();">← 行程列表</button>
         <div class="th-top-right">
-          ${renderTripFeedbackLink()}
-          ${isOwner && currentUser ? `<button class="btn-auth" onclick="openShareModal()">🔗 共用與協作</button>` : ''}
-          <button class="trip-delete-lg" onclick="deleteTrip('${trip.id}')">刪除此行程</button>
+          ${isOwner && currentUser ? `<button type="button" class="btn-auth trip-share-btn" onclick="openShareModal()">${tripNavIcon('share')}共用與協作</button>` : ''}
+          <details class="trip-more-menu">
+            <summary aria-label="更多行程選項">${tripNavIcon('more')}</summary>
+            <div class="trip-more-panel">
+              ${renderTripFeedbackLink()}
+              <button type="button" class="trip-delete-lg" onclick="deleteTrip('${trip.id}')">刪除此行程</button>
+            </div>
+          </details>
         </div>
       </div>
-      <div class="ov-hero">
-      <div class="th-row">
-        <input type="text" class="trip-title-input" value="${escapeAttr(trip.destination)}" 
-               onchange="updateTripTitle('${trip.id}', this.value)" placeholder="行程名稱">
-        <div class="th-dates">
-          <button type="button" class="ov-return" data-ov="return-calendar" data-edge="start" aria-haspopup="dialog" aria-label="選擇去程日期">${trip.startDate?overviewDate(trip.startDate):'選去程日期'}</button>
-          <span>-</span>
-          <button type="button" class="ov-return" data-ov="return-calendar" aria-haspopup="dialog" aria-label="選擇回程日期">${trip.endDate?overviewDate(trip.endDate):'選回程日期'}</button>
+      <div class="trip-ticket">
+        <div class="trip-ticket-heading">
+          <input type="text" class="trip-title-input" value="${escapeAttr(trip.destination)}"
+                 onchange="updateTripTitle('${trip.id}', this.value)" placeholder="行程名稱" aria-label="行程名稱" title="${escapeAttr(trip.destination)}">
+          <span class="trip-ticket-plane" aria-hidden="true">${tripNavIcon('flight')}</span>
         </div>
-        <div class="overall-progress">
-          <div class="overall-pct">${pct}%</div>
-          <div class="overall-label">OVERALL PROGRESS</div>
+        <div class="trip-ticket-body">
+          <div class="trip-ticket-info">
+            <div class="th-dates">
+              <div class="trip-ticket-date"><span>出發日期</span><button type="button" class="ov-return" data-ov="return-calendar" data-edge="start" aria-haspopup="dialog" aria-label="選擇出發日期">${trip.startDate?overviewDate(trip.startDate):'選擇日期'}</button></div>
+              <div class="trip-ticket-date"><span>回程日期</span><button type="button" class="ov-return" data-ov="return-calendar" aria-haspopup="dialog" aria-label="選擇回程日期">${trip.endDate?overviewDate(trip.endDate):'選擇日期'}</button></div>
+            </div>
+            ${renderTripTicketDuration(trip)}
+          </div>
+          ${renderTripTicketStatus(trip)}
+          ${renderPreparationProgress(trip)}
         </div>
-      </div>
-      ${overviewDays(trip).length ? '<small>'+overviewDays(trip).length+'天'+(overviewDays(trip).length-1)+'夜</small><p class="ov-countdown">'+escapeHtml(overviewCountdown(trip))+'</p>' : ''}
       </div>
     </div>
     ${renderDailyOverview(trip)}
@@ -4770,6 +4967,16 @@ function travelLink(url, label){
 */
 const announcements = [
   {
+    "id": "trip-home-preparation-20261228",
+    "date": "2026-12-28",
+    "category": "功能更新",
+    "title": "旅行首頁、景點與餐廳清單全面升級",
+    "description": "旅行首頁換新設計！出發倒數、旅行天數、準備進度一眼就能掌握\n\n準備進度只計算出發前需要準備的類別，購物、景點與餐廳收藏不再影響完成率，不需要準備的項目也能自行取消勾選\n\n我的景點清單：先收藏想去的地方，可加照片、備註、自訂區域與篩選，決定日期再加入每日行程\n\n我的餐廳清單：收藏想去的餐廳、必點美食與照片，記下預約日期與時間就會同步至每日行程，吃過的美食也能勾選\n\n每日行程可直接從景點或餐廳清單加入，支援 Google Maps 分享短連結，滑到下方也能一鍵回到頂端\n\n購物清單金額可填幣別與價格區間，手機與電腦操作也更順手\n\n謝謝大家分享使用心得與許願！所有旅程都能使用這些功能～",
+    "enabled": true,
+    "startAt": null,
+    "endAt": null
+  },
+  {
     id: "custom-display-20261219",
     date: "2026-12-19",
     category: "功能更新",
@@ -5081,6 +5288,13 @@ function renderOkinawaFeedback(){
     button+'</aside>';
 }
 
+// Full examples remain above each category and in the bulk panel.
+const categoryEntryPlaceholders={
+  flight:'航班資訊',stay:'住宿名稱',visa:'入境事項',insurance:'保險資訊',
+  sim:'網路方案',exchange:'換匯紀錄',packing:'行李品項',shopping:'商品名稱',
+  taiwanTransport:'交通資訊',overseasTransport:'交通資訊',bookedItinerary:'預訂項目',
+  creditCard:'信用卡名稱',routePlanning:'新增行程'
+};
 function renderCategoryCard(trip, cat){
   const catData = trip.categories[cat.id] || { items: [] };
   const items = catData.items || [];
@@ -5235,7 +5449,7 @@ function renderCategoryCard(trip, cat){
     addRowHtml = `
       <div class="add-item-row">
         <input type="text" style="flex:0 0 65px;min-width:0;font-family:var(--mono);" placeholder="Day 1" value="${escapeAttr(draft.day||'')}" oninput="setDraftProp('${cat.id}', 'day', this.value)" onkeydown="if(event.key==='Enter') addItem('${cat.id}')">
-        <textarea placeholder="新增行程..." rows="${Math.max(1,(draft.text||'').split('\n').length)}" oninput="setDraftProp('${cat.id}', 'text', this.value); autoGrowTextarea(this);">${escapeHtml(draft.text||'')}</textarea>
+        <textarea placeholder="新增行程" rows="${Math.max(1,(draft.text||'').split('\n').length)}" oninput="setDraftProp('${cat.id}', 'text', this.value); autoGrowTextarea(this);">${escapeHtml(draft.text||'')}</textarea>
         <button onclick="addItem('${cat.id}')">+</button>
       </div>
     `;
@@ -5244,14 +5458,14 @@ function renderCategoryCard(trip, cat){
     
     addRowHtml = `
       <div class="add-group-row">
-        <input type="text" id="new-group-input-${cat.id}" placeholder="新增分類群組名稱..." onkeydown="if(event.key==='Enter') addSubgroup('${cat.id}')">
+        <input type="text" id="new-group-input-${cat.id}" placeholder="分類名稱" onkeydown="if(event.key==='Enter') addSubgroup('${cat.id}')">
         <button onclick="addSubgroup('${cat.id}')">新增群組</button>
       </div>
       <div class="add-item-row">
         <select onchange="setDraftProp('${cat.id}', 'subgroup', this.value)" style="flex:0 0 100px;">
           ${subgroups.map(sg => `<option value="${escapeAttr(sg)}" ${(draft.subgroup || subgroups[0]) === sg ? 'selected' : ''}>${escapeHtml(sg)}</option>`).join('')}
         </select>
-        <input type="text" placeholder="${cat.hint}" value="${escapeAttr(draft.text||'')}" oninput="setDraftProp('${cat.id}', 'text', this.value)" onkeydown="if(event.key==='Enter') addItem('${cat.id}')">
+        <input type="text" placeholder="${categoryEntryPlaceholders[cat.id]||'新增項目'}" value="${escapeAttr(draft.text||'')}" oninput="setDraftProp('${cat.id}', 'text', this.value)" onkeydown="if(event.key==='Enter') addItem('${cat.id}')">
         ${cat.id === 'shopping' ? `
           <input type="text" placeholder="數量／顏色／備註" value="${escapeAttr(draft.note||'')}" oninput="setDraftProp('${cat.id}', 'note', this.value)" onkeydown="if(event.key==='Enter') addItem('${cat.id}')">
         ` : ''}
@@ -5261,7 +5475,7 @@ function renderCategoryCard(trip, cat){
   } else {
     addRowHtml = `
       <div class="add-item-row">
-        <textarea placeholder="${cat.hint}" rows="${Math.max(1,(draft.text||'').split('\n').length)}" oninput="setDraftProp('${cat.id}', 'text', this.value); autoGrowTextarea(this);">${escapeHtml(draft.text||'')}</textarea>
+        <textarea placeholder="${categoryEntryPlaceholders[cat.id]||'新增項目'}" rows="${Math.max(1,(draft.text||'').split('\n').length)}" oninput="setDraftProp('${cat.id}', 'text', this.value); autoGrowTextarea(this);">${escapeHtml(draft.text||'')}</textarea>
         <input type="number" class="amt" placeholder="金額" value="${escapeAttr(draft.amount||'')}" oninput="setDraftProp('${cat.id}', 'amount', this.value)">
         <input type="text" class="cur" list="currency-list" placeholder="幣別" value="${escapeAttr(draft.currency||'')}" oninput="setDraftProp('${cat.id}', 'currency', this.value)">
         <button onclick="addItem('${cat.id}')">+</button>
@@ -6280,7 +6494,7 @@ function overviewReviewItems(trip,rows=overviewEventList(trip)){
  const days=overviewDays(trip);
  const unique=new Map();
  for(const row of rows){
-   if(days.includes(row.date))continue;
+   if(days.includes(row.date)||row.cat==='overviewRestaurant')continue;
    const key=row.cat+'::'+row.id;
    if(unique.has(key))continue;
    const item=overviewItems(trip,row.cat).find(i=>String(i.id)===String(row.id));
@@ -6343,13 +6557,15 @@ function overviewRescheduleRoutes(trip,newStart){
  if(!oldDays.length||!overviewValidDate(newStart))return;
  const items=overviewItems(trip,'routePlanning').map(item=>({item,date:overviewRouteDate(item,trip,oldDays)}))
   .filter(({date})=>oldDays.includes(date));
- if(!items.length)return;
- const move=window.confirm('要將每日行程依照原本的 Day 順序移到新的出發日期嗎？\n\n確定：景點及自訂行程跟著出發日期移動\n取消：保留景點原本的日期（仍會更新旅程日期）\n\n機票、住宿、交通預訂及記帳資料不會變更');
+ const meals=overviewRestaurants(trip).filter(r=>r.status!=='booked'&&oldDays.includes(r.plannedDate));
+ if(!items.length&&!meals.length)return;
+ const move=window.confirm('要將每日行程依照原本的 Day 順序移到新的出發日期嗎？\n\n確定：景點、自訂行程和未預約的餐廳跟著出發日期移動\n取消：保留原本的日期（仍會更新旅程日期）\n\n機票、住宿、交通預訂、已預約餐廳及記帳資料不會變更');
  for(const {item,date} of items){
    const offset=oldDays.indexOf(date);
    item.date=move?overviewDayOffset(newStart,offset):date;
    if(move)item.day='Day '+(offset+1);
  }
+ if(move)for(const r of meals){r.plannedDate=overviewDayOffset(newStart,oldDays.indexOf(r.plannedDate));overviewTrackCollectionEdit(trip,'restaurants',r.id);}
 }
 function overviewEventList(trip){
   const days=overviewDays(trip), rows=[];
@@ -6366,7 +6582,13 @@ function overviewEventList(trip){
   }
   for(const item of overviewItems(trip,'routePlanning')){
     const date=overviewRouteDate(item,trip,days);
-    rows.push({cat:'routePlanning',id:item.id,date,time:overviewClock(item.overviewTime),title:item.text,link:item.link,slot:item.overviewSlot,warning:item.overviewWarning,spot:item.overviewSpot,transport:item.overviewTransport,address:item.overviewAddress,mapUrl:item.overviewMapUrl});
+    rows.push({cat:'routePlanning',id:item.id,date,time:overviewClock(item.overviewTime),title:item.text,link:item.link,slot:item.overviewSlot,warning:item.overviewWarning,spot:item.overviewSpot,transport:item.overviewTransport,address:item.overviewAddress,mapUrl:item.overviewMapUrl,savedId:item.overviewSavedPlaceId});
+  }
+  for(const restaurant of overviewRestaurants(trip)){
+    const plan=overviewRestaurantSchedule(restaurant);
+    if(!plan.date)continue;
+    rows.push({cat:'overviewRestaurant',id:restaurant.id,date:plan.date,time:plan.time,title:restaurant.title,
+      mapUrl:restaurant.mapUrl,address:restaurant.address,booked:plan.booked});
   }
   return rows.sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999')||(a.time||'99:99').localeCompare(b.time||'99:99'));
 }
@@ -6382,6 +6604,8 @@ function overviewCountdown(trip){
 function overviewIsOkinawa(trip){return /沖繩|冲绳|okinawa|那霸|naha/i.test(trip.destination);}
 function overviewActions(date,okinawa){
  return '<div class="ov-actions">'+(okinawa?'<button type="button" data-ov="spots" data-date="'+date+'">+ 選景點</button>':'')+
+ '<button type="button" data-ov="collection-picker" data-kind="places" data-date="'+date+'">+ 從景點清單加入</button>'+
+ '<button type="button" data-ov="collection-picker" data-kind="restaurants" data-date="'+date+'">+ 從餐廳清單加入</button>'+
  '<button type="button" data-ov="custom" data-date="'+date+'">+ 自訂行程</button></div>';
 }
 function overviewMethodText(method,trip){
@@ -6393,7 +6617,7 @@ const overviewNahaOrigin={label:'那霸市區（估算起點）',query:'國際�
 function overviewRouteNode(row,trip){
  const spot=Number.isInteger(row.spot)?overviewCatalog[row.spot]:null;
  const title=row.title||'';
- if(row.cat==='routePlanning'){
+ if(row.cat==='routePlanning'||row.cat==='overviewRestaurant'){
    // A pasted map URL is not a verified coordinate; do not invent a route or travel time.
    if(overviewMapLink(row.mapUrl)&&!row.address)return null;
    const matches=spot&&!overviewMapLink(row.mapUrl)&&(!row.address||row.address===spot.address)&&title===spot.title;
@@ -6422,6 +6646,11 @@ function overviewTravelEstimate(from,to,mode){
  return '約 '+low+'–'+high+' 分';
 }
 function overviewRow(row,trip,moves){
+ if(row.cat==='overviewRestaurant'){
+   const r=overviewRestaurant(trip,row.id);if(!r)return '';
+   return '<div class="ov-row"><span>'+escapeHtml(row.time||'待定')+'</span><div><button class="ov-title" type="button" data-ov="restaurant-detail" data-id="'+escapeAttr(r.id)+'">'+escapeHtml(r.title)+'</button> '+overviewRestaurantStatus(r)+
+   (r.note?'<small class="ov-collection-note">'+escapeHtml(r.note)+'</small>':'')+overviewCollectionMapLink(r)+'</div></div>';
+ }
  const key=escapeAttr(row.cat),id=escapeAttr(row.id), title=escapeHtml(row.title||'未命名');
  const route=row.cat==='routePlanning';
  const spot=Number.isInteger(row.spot)?overviewCatalog[row.spot]:null;
@@ -6438,6 +6667,7 @@ function overviewRow(row,trip,moves){
    return '<button type="button" data-ov="move-stop" data-date="'+escapeAttr(row.date)+'" data-id="'+id+'" data-direction="'+direction+'" aria-label="'+escapeAttr(label+' '+row.title)+'" '+(moves.includes(direction)?'':'disabled')+'>'+label+'</button>';
  }).join('')+'</div>':'')+
  (links?'<div class="ov-place-links">'+links+'</div>':'')+
+ (row.savedId&&overviewSavedPlace(trip,row.savedId)?'<button type="button" data-ov="saved-place-edit" data-id="'+escapeAttr(row.savedId)+'">查看收藏</button>':'')+
  '</div></div>';
 }
 function overviewDayTransport(trip,date){
@@ -6486,7 +6716,7 @@ function overviewDayRows(rows,trip,okinawa){
  return rows.map(row=>{
    const content=overviewRow(row,trip,moves.get(row.id));
    if(!okinawa)return content;
-   const route=row.cat==='routePlanning';
+   const route=row.cat==='routePlanning'||row.cat==='overviewRestaurant';
    if(!row.time&&!route)return content;
    const node=overviewRouteNode(row,trip);
    if(!node){
@@ -6524,6 +6754,9 @@ function overviewMapLink(value){
  try{
    const u=new URL(text),host=u.hostname.toLowerCase(),path=u.pathname;
    if(u.protocol!=='https:'||u.username||u.password||u.port)return '';
+   // Google Search / Maps can both generate share.google short links through Share.
+   // Keep the original URL; no request to resolve it or scrape Google is needed.
+   if(host==='share.google'&&/^\/[A-Za-z0-9_-]+\/?$/.test(path))return text;
    if(host==='maps.app.goo.gl'&&path.length>1)return text;
    if(host==='goo.gl'&&path.startsWith('/maps/')&&path.length>6)return text;
    const google=/^(?:(?:www|maps)\.)?google\.(?:com|com\.tw|co\.jp|co\.kr|com\.hk|com\.sg|com\.au|co\.uk|ca|de|fr|it|es|co\.nz|co\.th|co\.in|com\.my|com\.ph|com\.vn)$/;
@@ -6545,6 +6778,40 @@ function overviewSavedPlaces(trip){
  return Array.isArray(places)?places.filter(p=>p&&typeof p.id==='string'&&typeof p.title==='string'):[];
 }
 function overviewSavedPlace(trip,id){return overviewSavedPlaces(trip).find(p=>p.id===id);}
+const overviewPlaceRegionFilters=new Map();
+function overviewPlaceRegion(value){return typeof value==='string'?value.trim().replace(/\s+/g,' ').slice(0,60):'';}
+function overviewPlaceRegionKey(value){const region=overviewPlaceRegion(value);return region?'r:'+region.normalize('NFKC').toLocaleLowerCase():'none';}
+function overviewPlaceRegions(list){
+ const regions=new Map();
+ for(const p of list){const name=overviewPlaceRegion(p.region),key=overviewPlaceRegionKey(name);if(name&&!regions.has(key))regions.set(key,name);}
+ return [...regions].map(([key,name])=>({key,name}));
+}
+function overviewPlaceRegionBadge(p){const name=overviewPlaceRegion(p.region);return name?'<span class="ov-place-region">'+escapeHtml(name)+'</span>':'';}
+function overviewPlaceRegionField(trip,value){
+ const regions=overviewPlaceRegions(overviewSavedPlaces(trip));
+ return '<label>區域（選填）<input type="text" name="region" maxlength="60" list="ov-place-region-options" value="'+escapeAttr(overviewPlaceRegion(value))+'" placeholder="例如：福岡、由布院" autocomplete="off"></label><datalist id="ov-place-region-options">'+regions.map(r=>'<option value="'+escapeAttr(r.name)+'"></option>').join('')+'</datalist>';
+}
+function overviewPlaceRegionView(trip,list,scope){
+ const regions=overviewPlaceRegions(list),key=JSON.stringify([trip.id,scope]);
+ const options=[{key:'',name:'全部區域'},...regions];
+ if(list.some(p=>!overviewPlaceRegion(p.region)))options.push({key:'none',name:'未分類'});
+ const stored=overviewPlaceRegionFilters.get(key)||'';
+ const selected=regions.length&&options.some(o=>o.key===stored)?stored:'';
+ if(stored!==selected)overviewPlaceRegionFilters.delete(key);
+ const html=regions.length?'<label class="ov-place-region-filter"><span>區域篩選</span><select data-ov-place-region-filter data-ov-region-key="'+escapeAttr(key)+'" aria-label="區域篩選">'+options.map(o=>'<option value="'+escapeAttr(o.key)+'" '+(o.key===selected?'selected':'')+'>'+escapeHtml(o.name)+'</option>').join('')+'</select></label>':'';
+ return {html,attrs(p){const region=overviewPlaceRegionKey(p.region);return ' data-ov-place-region="'+escapeAttr(region)+'"'+(selected&&selected!==region?' hidden':'');}};
+}
+function overviewRevealSavedPlaceRegion(trip,region){
+ const key=JSON.stringify([trip.id,'list']),selected=overviewPlaceRegionFilters.get(key);
+ if(selected&&selected!==overviewPlaceRegionKey(region))overviewPlaceRegionFilters.delete(key);
+}
+function overviewFilterPlaceRegion(select){
+ const root=select.closest('[data-ov-place-region-scope]');
+ if(!root)return;
+ const selected=select.value,key=select.dataset.ovRegionKey;
+ if(key){if(selected)overviewPlaceRegionFilters.set(key,selected);else overviewPlaceRegionFilters.delete(key);}
+ root.querySelectorAll('[data-ov-place-region]').forEach(row=>row.hidden=Boolean(selected&&row.dataset.ovPlaceRegion!==selected));
+}
 function overviewSavedDuplicate(places,entry,exceptId){
  const norm=s=>String(s||'').normalize('NFKC').trim().toLowerCase().replace(/\s+/g,' ');
  const key=url=>{try{return new URL(url).href;}catch(e){return '';}};
@@ -6572,42 +6839,478 @@ function overviewParseSavedBulk(raw){
  }
  return {entries:entries.map(({number,...entry})=>entry)};
 }
-function renderOverviewSavedPlaces(trip){
- const list=overviewSavedPlaces(trip);
- const picked=overviewTabs.get(trip.id)||'';
+// Each trip owns its collections under routePlanning; existing category and cloud schema remain unchanged.
+const overviewCollectionOpen=new Map();
+const overviewRestaurantOpen=new Map();
+let overviewPhotoPreviewUrl='';
+function overviewCollectionKey(trip,kind){return JSON.stringify([trip.id,kind]);}
+function overviewFoldOpen(trip,kind){return overviewCollectionOpen.get(overviewCollectionKey(trip,kind))??(kind==='places');}
+function overviewOpenCollection(trip,kind,id){
+ overviewCollectionOpen.set(overviewCollectionKey(trip,kind),true);
+ if(id)overviewRestaurantOpen.set(overviewCollectionKey(trip,id),true);
+}
+function overviewRestaurants(trip){
+ const list=trip?.categories?.routePlanning?.overviewRestaurants;
+ return Array.isArray(list)?list.filter(r=>r&&typeof r.id==='string'&&typeof r.title==='string'):[];
+}
+function overviewRestaurant(trip,id){return overviewRestaurants(trip).find(r=>r.id===id);}
+function overviewDishes(r){return Array.isArray(r?.dishes)?r.dishes.filter(d=>d&&typeof d.id==='string'&&typeof d.title==='string'):[];}
+function overviewRestaurantSchedule(r){
+ const booked=r.status==='booked';
+ const date=booked?r.reservationDate:r.plannedDate;
+ const time=booked?r.reservationTime:r.plannedTime;
+ return {booked,date:overviewValidDate(date)?date:'',time:overviewClock(time)};
+}
+function overviewRestaurantSetSchedule(r,status,date,time){
+ if(status!=='booked'&&status!=='wanted')return '請選擇餐廳狀態';
+ if(date&&!overviewValidDate(date))return '請選擇有效日期';
+ if(time&&!overviewClock(time))return '請輸入有效時間';
+ if(status==='booked'&&(!date||!time))return '已預約的餐廳請填寫預約日期與時間';
+ if(time&&!date)return '有填時間也請選擇日期';
+ Object.assign(r,{status,reservationDate:status==='booked'?date:'',reservationTime:status==='booked'?time:'',
+   plannedDate:status==='wanted'?date:'',plannedTime:status==='wanted'?time:''});
+ return '';
+}
+function overviewRestaurantDayText(trip,r){
+ const p=overviewRestaurantSchedule(r);
+ if(!p.date)return '尚未安排日期';
+ const idx=overviewDays(trip).indexOf(p.date);
+ return (idx>=0?'Day '+(idx+1)+' · ':'旅程外 · ')+overviewDate(p.date)+(p.time?' '+p.time:'');
+}
+function overviewCollectionMap(p){
+ return overviewMapLink(p.mapUrl)||(p.address?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.address):'');
+}
+function overviewCollectionMapLink(p){
+ const map=overviewCollectionMap(p);
+ return map?'<a class="ov-collection-map" href="'+escapeAttr(map)+'" target="_blank" rel="noopener noreferrer">查看地圖</a>':'';
+}
+function overviewSafePhoto(src){
+ const value=String(src||'');
+ if(/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(value)&&value.length<500000)return value;
+ try{const url=new URL(value);return url.protocol==='https:'&&!url.username&&!url.password?url.href:'';}catch{return '';}
+}
+function overviewPhotoThumb(src,title,large=false){
+ const url=overviewSafePhoto(src);
+ return url?'<button type="button" class="ov-collection-photo'+(large?' ov-photo-large':'')+'" data-ov="collection-photo-view" aria-label="放大 '+escapeAttr(title)+' 的照片"><img src="'+escapeAttr(url)+'" loading="lazy" decoding="async" alt="'+escapeAttr(title)+'"></button>':'';
+}
+function overviewCollectionPhotoView(src){
+ const url=overviewSafePhoto(src);
+ if(!url)return;
+ const dialog=document.getElementById('overview-collection-photo-dialog');
+ const img=dialog.querySelector('img');
+ img.src=url;
+ if(!dialog.open)dialog.showModal();
+}
+function overviewReleasePhotoPreview(){
+ if(overviewPhotoPreviewUrl){URL.revokeObjectURL(overviewPhotoPreviewUrl);overviewPhotoPreviewUrl='';}
+}
+function overviewPhotoFields(item,label){
+ const image=overviewSafePhoto(item?.image);
+ return '<div class="ov-photo-field"><div class="ov-photo-label">'+escapeHtml(label)+'（選填）</div>'+
+ '<input type="file" name="photo" accept="image/*" data-ov-photo-input hidden>'+
+ '<button type="button" class="ov-photo-pick" data-ov="collection-photo-pick">'+(image?'更換照片':'選擇照片')+'</button>'+
+ '<input type="hidden" name="removePhoto" value="0"><div class="ov-photo-preview">'+
+ '<img data-ov-photo-preview data-original="'+escapeAttr(image)+'" '+(image?'src="'+escapeAttr(image)+'"':'hidden')+' alt="照片預覽">'+
+ '<button type="button" data-ov="collection-photo-clear" '+(image?'':'hidden')+'>移除照片</button></div>'+
+ '<small>照片會先縮小再儲存，每筆可放一張</small></div>';
+}
+function overviewPhotoChange(input){
+ const form=input.form, file=input.files?.[0], img=form.querySelector('[data-ov-photo-preview]');
+ const pick=form.querySelector('[data-ov="collection-photo-pick"]');
+ if(!file)return;
+ if(file.size>25*1024*1024){
+   input.value='';overviewReleasePhotoPreview();const original=img.dataset.original; if(original&&form.querySelector('[name=removePhoto]').value!=='1'){img.src=original;img.hidden=false;}else{img.removeAttribute('src');img.hidden=true;form.querySelector('[data-ov=collection-photo-clear]').hidden=true;}if(pick)pick.textContent=img.hidden?'選擇照片':'更換照片';form.querySelector('[role=alert]').textContent='照片太大，請選擇 25MB 以下的圖片';return;
+ }
+ form.querySelector('[name=removePhoto]').value='0';
+ form.querySelector('[role=alert]').textContent='';
+ overviewReleasePhotoPreview();
+ overviewPhotoPreviewUrl=URL.createObjectURL(file);
+ img.src=overviewPhotoPreviewUrl;img.hidden=false;
+ if(pick)pick.textContent='更換照片';
+ form.querySelector('[data-ov="collection-photo-clear"]').hidden=false;
+}
+function overviewPhotoClear(form){
+ overviewReleasePhotoPreview();
+ form.querySelector('[name=photo]').value='';
+ form.querySelector('[name=removePhoto]').value='1';
+ const preview=form.querySelector('[data-ov-photo-preview]');
+ preview.removeAttribute('src');preview.hidden=true;
+ const pick=form.querySelector('[data-ov="collection-photo-pick"]');
+ if(pick)pick.textContent='選擇照片';
+ form.querySelector('[data-ov="collection-photo-clear"]').hidden=true;
+}
+async function overviewCompressPhoto(file){
+ if(!file||file.size>25*1024*1024)throw new Error('請選擇 25MB 以下的圖片');
+ const url=URL.createObjectURL(file);
+ try{
+   const img=await new Promise((resolve,reject)=>{
+     const image=new Image();
+     image.onload=()=>resolve(image);image.onerror=()=>reject(new Error('無法讀取這張照片，請改用 JPG、PNG 或其他手機支援的圖片'));image.src=url;
+   });
+   const w=img.naturalWidth||img.width,h=img.naturalHeight||img.height;
+   if(!w||!h)throw new Error('照片尺寸無效');
+   const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
+   if(!ctx)throw new Error('瀏覽器無法壓縮照片');
+   // Start with exactly the shopping-list settings; shrink further only if still large.
+   let dim=900,quality=.72;
+   for(let attempt=0;attempt<8;attempt++){
+     const ratio=Math.min(1,dim/Math.max(w,h));
+     canvas.width=Math.max(1,Math.round(w*ratio));canvas.height=Math.max(1,Math.round(h*ratio));
+     ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);
+     const blob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('照片壓縮失敗')),'image/jpeg',quality));
+     if(blob.type==='image/jpeg'&&blob.size<=200*1024)return blob;
+     if(quality>.50)quality-=.11;else dim=Math.round(dim*.78);
+   }
+   throw new Error('照片壓縮後仍太大，請改選其他圖片');
+ }finally{URL.revokeObjectURL(url);}
+}
+function overviewPhotoDataUrl(blob){
+ return new Promise((resolve,reject)=>{
+   const reader=new FileReader();reader.onload=()=>resolve(String(reader.result));reader.onerror=()=>reject(new Error('照片轉換失敗'));reader.readAsDataURL(blob);
+ });
+}
+async function overviewUploadCollectionPhoto(blob,userId){
+ if(!currentUser||currentUser.id!==userId)throw new Error('登入狀態已變更，請重新操作');
+ const path=userId+'/collection-'+uid()+'.jpg';
+ const bucket=supabaseClient.storage.from('trip-photos');
+ const {error}=await bucket.upload(path,blob,{contentType:'image/jpeg',upsert:false});
+ if(error)throw new Error('照片上傳失敗，請確認網路後再試一次');
+ const {data}=bucket.getPublicUrl(path);
+ const image=overviewSafePhoto(data?.publicUrl);
+ if(!image)throw new Error('無法取得照片網址，請再試一次');
+ return {image,path};
+}
+// Guest backups may contain compressed images; move them to Storage before authenticated cloud writes.
+function overviewInlineCollectionPhotos(trips){
+ const rows=[];
+ for(const trip of trips||[]){
+   for(const p of overviewSavedPlaces(trip))if(/^data:image\//.test(String(p.image||'')))rows.push(p);
+   for(const r of overviewRestaurants(trip))for(const d of overviewDishes(r))if(/^data:image\//.test(String(d.image||'')))rows.push(d);
+ }
+ return rows;
+}
+async function overviewMigrateInlineCollectionPhotos(rows,userId){
+ const completed=new Map();
+ for(const item of rows){
+   const old=item.image;
+   if(!/^data:image\//.test(String(old||'')))continue;
+   let url=completed.get(old);
+   if(!url){
+     const blob=await (await fetch(old)).blob();
+     const compressed=blob.type==='image/jpeg'&&blob.size<=200*1024?blob:await overviewCompressPhoto(blob);
+     url=(await overviewUploadCollectionPhoto(compressed,userId)).image;
+     completed.set(old,url);
+   }
+   if(item.image===old)item.image=url;
+ }
+}
+function overviewCollectionPhotoFile(form){return form.querySelector('[name=photo]')?.files?.[0]||null;}
+async function overviewPrepareCollectionPhoto(form,ctx){
+ const file=overviewCollectionPhotoFile(form);
+ if(!file)return {clear:form.querySelector('[name=removePhoto]')?.value==='1'};
+ const account=currentUser?.id||null;
+ const blob=await overviewCompressPhoto(file);
+ if((currentUser?.id||null)!==account||overviewDialogContext!==ctx||!document.getElementById('overview-dialog').open)throw new Error('行程或登入狀態已變更，請重新操作');
+ if(account)return await overviewUploadCollectionPhoto(blob,account);
+ return {image:await overviewPhotoDataUrl(blob)};
+}
+function overviewApplyPhoto(item,result){
+ if(result.image)item.image=result.image;
+ else if(result.clear)delete item.image;
+}
+function overviewNoteField(item,label='備註（選填）'){
+ return '<label>'+escapeHtml(label)+'<textarea name="note" rows="3" maxlength="2000" placeholder="補充備註或提醒">'+escapeHtml(item?.note||'')+'</textarea></label>';
+}
+function overviewRestaurantStatus(r){
+ const p=overviewRestaurantSchedule(r);
+ return '<span class="ov-restaurant-status'+(p.booked?' booked':'')+'">'+(p.booked?'已預約':'想去')+'</span>';
+}
+function overviewRestaurantDishes(r,detail=false){
+ const dishes=overviewDishes(r),id=escapeAttr(r.id);
+ return '<div class="ov-restaurant-dishes"><div class="ov-dish-head"><strong>必點美食</strong><small>'+dishes.filter(d=>d.checked).length+'/'+dishes.length+'</small></div>'+
+ (dishes.length?dishes.map(d=>'<div class="ov-dish-row">'+overviewPhotoThumb(d.image,d.title)+
+ '<div class="ov-dish-info"><label class="ov-dish-check"><input type="checkbox" data-ov-dish-check data-id="'+id+'" data-dish="'+escapeAttr(d.id)+'" '+(d.checked?'checked':'')+'><span>'+escapeHtml(d.title)+'</span></label>'+
+ (d.note?'<small class="ov-collection-note">'+escapeHtml(d.note)+'</small>':'')+
+ '<div class="ov-dish-actions"><button type="button" data-ov="dish-edit" data-id="'+id+'" data-dish="'+escapeAttr(d.id)+'" data-detail="'+(detail?'1':'0')+'">編輯</button><button type="button" data-ov="dish-remove" data-id="'+id+'" data-dish="'+escapeAttr(d.id)+'" data-detail="'+(detail?'1':'0')+'">移除</button></div></div></div>').join(''):'<p class="ov-muted">還沒有收藏餐點</p>')+
+ '<button class="ov-add-dish" type="button" data-ov="dish-add" data-id="'+id+'" data-detail="'+(detail?'1':'0')+'">+ 新增美食</button></div>';
+}
+function overviewRestaurantCard(trip,r){
+ const id=escapeAttr(r.id),p=overviewRestaurantSchedule(r);
+ return '<details class="ov-restaurant-card" data-ov-restaurant-fold="'+id+'" data-ov-trip="'+escapeAttr(trip.id)+'" '+(overviewRestaurantOpen.get(overviewCollectionKey(trip,r.id))?'open':'')+'>'+
+ '<summary><strong>'+escapeHtml(r.title)+'</strong>'+overviewRestaurantStatus(r)+(p.date?'<small>'+escapeHtml(overviewRestaurantDayText(trip,r))+'</small>':'')+'</summary>'+
+ '<div class="ov-restaurant-body">'+(r.address?'<small>'+escapeHtml(r.address)+'</small>':'')+overviewCollectionMapLink(r)+
+ (r.note?'<small class="ov-collection-note">備註：'+escapeHtml(r.note)+'</small>':'')+
+ overviewRestaurantDishes(r)+
+ '<div class="ov-my-spots-actions">'+
+ (!p.booked?'<button class="ov-primary" type="button" data-ov="restaurant-assign" data-id="'+id+'" data-date="'+escapeAttr(overviewTabs.get(trip.id)||'')+'">'+(p.date?'調整行程':'加入每日行程')+'</button>':'<button class="ov-primary" type="button" data-ov="restaurant-edit" data-id="'+id+'">修改預約</button>')+
+ (!p.booked?'<button type="button" data-ov="restaurant-edit" data-id="'+id+'">編輯</button>':'')+'<button type="button" data-ov="restaurant-remove" data-id="'+id+'">移除</button></div></div></details>';
+}
+function renderOverviewRestaurants(trip){
+ const list=overviewRestaurants(trip);
+ return '<details class="ov-my-spots ov-collection" data-ov-collection-fold="restaurants" data-ov-trip="'+escapeAttr(trip.id)+'" '+(overviewFoldOpen(trip,'restaurants')?'open':'')+'>'+
+ '<summary><strong>我的餐廳清單（'+list.length+'）</strong></summary><div class="ov-collection-content"><p class="ov-muted">先收藏想吃的餐廳，已預約的日期與時間會自動同步至每日行程</p>'+
+ '<div class="ov-my-spots-actions"><button class="ov-primary" type="button" data-ov="restaurant-add">+ 新增餐廳</button></div>'+
+ '<div class="ov-restaurant-list">'+(list.length?list.map(r=>overviewRestaurantCard(trip,r)).join(''):'<p class="ov-my-spots-empty">把想吃的美食一起收藏起來</p>')+'</div></div></details>';
+}
+function overviewRestaurantForm(trip,id){
+ const r=id?overviewRestaurant(trip,id):null;
+ if(id&&!r)return;
+ const p=overviewRestaurantSchedule(r||{});
+ overviewDialogContext={type:'restaurant',tripId:trip.id,id};
+ overviewDialog('<form id="overview-form" data-ov-collection><h2>'+(id?'編輯餐廳':'新增餐廳')+'</h2>'+
+ overviewInput('餐廳名稱','title','text',r?.title,true)+overviewInput('Google Maps 分享連結（選填）','mapUrl','text',r?.mapUrl)+
+ '<p class="ov-muted">Google Maps 點「分享」再複製連結</p>'+overviewInput('地址（選填）','address','text',r?.address)+
+ '<label>餐廳狀態<select name="status" data-ov-restaurant-status><option value="wanted" '+(!p.booked?'selected':'')+'>想去</option><option value="booked" '+(p.booked?'selected':'')+'>已預約</option></select></label>'+
+ '<p class="ov-muted" data-ov-status-hint>'+(p.booked?'填寫預約日期與時間，儲存後自動同步至每日行程':'可先收藏，不必選擇日期；也可直接安排到每日行程')+'</p>'+
+ '<div class="ov-source-grid">'+overviewDateField(trip,'日期','date',p.date)+overviewTimeField('時間','time',p.time)+'</div>'+
+ overviewNoteField(r)+'<div role="alert" class="ov-warn"></div><div class="ov-actions"><button class="ov-primary" type="submit">儲存餐廳</button>'+overviewClose+'</div></form>');
+}
+function overviewRestaurantAssignForm(trip,id,date){
+ const r=overviewRestaurant(trip,id);if(!r)return;
+ const p=overviewRestaurantSchedule(r);
+ if(p.booked){overviewRestaurantDetail(trip,id);return;}
+ overviewDialogContext={type:'restaurant-assign',tripId:trip.id,id};
+ overviewDialog('<form id="overview-form" data-ov-collection><h2>加入每日行程</h2><p><strong>'+escapeHtml(r.title)+'</strong></p>'+
+ (p.date?'<p class="ov-muted">原本安排：'+escapeHtml(overviewRestaurantDayText(trip,r))+'，儲存後會移到新日期</p>':'')+
+ '<div class="ov-source-grid">'+overviewDateField(trip,'日期','date',date||p.date,true)+overviewTimeField('時間（選填）','time',p.time)+'</div>'+
+ '<div role="alert" class="ov-warn"></div><div class="ov-actions"><button type="submit" class="ov-primary">儲存行程</button>'+overviewClose+'</div></form>');
+}
+function overviewRestaurantDetail(trip,id){
+ const r=overviewRestaurant(trip,id);if(!r)return;
+ const p=overviewRestaurantSchedule(r);
+ overviewDialogContext={type:'restaurant-detail',tripId:trip.id,id};
+ overviewDialog('<div data-ov-collection><h2>'+escapeHtml(r.title)+'</h2><div class="ov-restaurant-detail-status">'+overviewRestaurantStatus(r)+' <strong>'+escapeHtml(overviewRestaurantDayText(trip,r))+'</strong></div>'+
+ (p.date&&!overviewDays(trip).includes(p.date)?'<p class="ov-warn">日期不在本次旅程範圍內，可修改日期</p>':'')+
+ (r.address?'<p class="ov-muted">'+escapeHtml(r.address)+'</p>':'')+overviewCollectionMapLink(r)+(r.note?'<p class="ov-collection-note">備註：'+escapeHtml(r.note)+'</p>':'')+
+ overviewRestaurantDishes(r,true)+'<div class="ov-actions"><button type="button" class="ov-primary" data-ov="restaurant-edit" data-id="'+escapeAttr(id)+'">編輯餐廳</button>'+
+ (p.date?'<button type="button" data-ov="restaurant-unassign" data-id="'+escapeAttr(id)+'">移除行程（保留收藏）</button>':'')+'<button type="button" data-ov="close">關閉</button></div></div>');
+}
+function overviewDishForm(trip,id,dishId,detail){
+ const r=overviewRestaurant(trip,id),dish=dishId?overviewDishes(r).find(d=>d.id===dishId):null;
+ if(!r||dishId&&!dish)return;
+ overviewDialogContext={type:'dish',tripId:trip.id,id,dishId,detail};
+ overviewDialog('<form id="overview-form" data-ov-collection><h2>'+(dish?'編輯美食':'新增美食')+'</h2><p class="ov-muted">'+escapeHtml(r.title)+'</p>'+
+ overviewInput('美食名稱','title','text',dish?.title,true)+overviewPhotoFields(dish,'美食照片')+overviewNoteField(dish)+
+ '<div role="alert" class="ov-warn"></div><div class="ov-actions"><button type="submit" class="ov-primary">儲存美食</button>'+overviewClose+'</div></form>');
+}
+function overviewCollectionPicker(trip,date,kind){
+ const places=kind==='places',list=places?overviewSavedPlaces(trip):overviewRestaurants(trip);
+ overviewDialogContext={type:'collection-picker',tripId:trip.id,date,kind};
+ const regionView=places?overviewPlaceRegionView(trip,list,'picker'):null;
  const rows=list.map(p=>{
-   const id=escapeAttr(p.id),link=overviewMapLink(p.mapUrl);
-   const address=String(p.address||'');
-   const map=link||(address?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(address):'');
-   return '<div class="ov-my-spots-row"><div class="ov-my-spots-info"><strong>'+escapeHtml(p.title)+'</strong>'+
-    (address?'<small>'+escapeHtml(address)+'</small>':'')+
-    (map?'<a href="'+escapeAttr(map)+'" target="_blank" rel="noopener noreferrer">查看地圖</a>':'')+
+   const existing=places?overviewItems(trip,'routePlanning').some(i=>i.overviewSavedPlaceId===p.id&&overviewRouteDate(i,trip)===date):overviewRestaurantSchedule(p).date===date;
+   const booked=!places&&overviewRestaurantSchedule(p).booked;
+   const disabled=existing||booked;
+   return '<div class="ov-collection-pick-row"'+(regionView?regionView.attrs(p):'')+'>'+(places?overviewPhotoThumb(p.image,p.title):'')+'<div><strong>'+escapeHtml(p.title)+'</strong>'+
+    (places?overviewPlaceRegionBadge(p):'')+(!places?'<small>'+escapeHtml(overviewRestaurantDayText(trip,p))+'</small>':'')+(p.note?'<small>'+escapeHtml(p.note)+'</small>':'')+'</div>'+
+    '<button type="button" class="ov-primary" data-ov="'+(places?'saved-place-assign':'restaurant-assign')+'" data-id="'+escapeAttr(p.id)+'" data-date="'+escapeAttr(date)+'" '+(disabled?'disabled':'')+'>'+(existing?'已加入':booked?'已預約':'選擇')+'</button></div>';
+ }).join('');
+ overviewDialog('<div data-ov-collection'+(places?' data-ov-place-region-scope':'')+'><h2>從我的'+(places?'景點':'餐廳')+'清單加入</h2><p class="ov-muted">'+escapeHtml(overviewDate(date))+'</p>'+
+ (regionView?regionView.html:'')+(rows||'<p>清單還沒有收藏，先新增一筆吧</p><button type="button" class="ov-primary" data-ov="'+(places?'saved-place-add':'restaurant-add')+'">+ 新增'+(places?'景點':'餐廳')+'</button>')+
+ '<div class="ov-actions"><button type="button" data-ov="close">關閉</button></div></div>');
+}
+function overviewCollectionAfterChange(trip,kind,id,detail){
+ overviewOpenCollection(trip,kind,id);
+ overviewSave();
+ if(detail&&id)overviewRestaurantDetail(trip,id);
+}
+function overviewBackToTopUpdate(){
+ const button=document.getElementById('lulu-back-to-top');
+ if(button)button.hidden=(window.scrollY||document.documentElement.scrollTop||0)<450;
+}
+function overviewCollectionRecords(trip,kind){return kind==='places'?overviewSavedPlaces(trip):overviewRestaurants(trip);}
+function overviewSetCollectionRecords(trip,kind,rows){trip.categories.routePlanning[kind==='places'?'overviewSavedPlaces':'overviewRestaurants']=rows;}
+function overviewCollectionRecord(trip,kind,id){return trip?overviewCollectionRecords(trip,kind).find(r=>r.id===id):null;}
+function overviewTrackCollectionEdit(trip,kind,id,created=false){
+ if(!currentUser)return;
+ const key=JSON.stringify([currentUser.id,trip.id,kind,id]);
+ const record=overviewCollectionRecord(trip,kind,id);
+ const edit={userId:currentUser.id,ownerId:trip.user_id||currentUser.id,tripId:trip.id,kind,id,
+   created:created||pendingOverviewCollectionEdits.get(key)?.created===true,
+   snapshot:record?JSON.stringify(record):null};
+ pendingOverviewCollectionEdits.set(key,edit);
+ for(const pull of shoppingPricePulls)if(pull.userId===edit.userId){
+   pull.collectionEdits.set(key,{...edit,created:edit.created||pull.collectionEdits.get(key)?.created===true});
+ }
+}
+function overviewCollectionSnapshot(trip,edit){
+ const r=overviewCollectionRecord(trip,edit.kind,edit.id);
+ return r?JSON.stringify(r):null;
+}
+function overviewMergeCollectionEdits(pull,localMap,remoteOwnedMap,remoteSharedMap,mergedMap){
+ if(currentUser?.id!==pull.userId||!shoppingPricePulls.has(pull))return;
+ for(const [key,edit] of pull.collectionEdits){
+   const remote=remoteOwnedMap.get(edit.tripId)||remoteSharedMap.get(edit.tripId);
+   const merged=mergedMap.get(edit.tripId),local=localMap.get(edit.tripId);
+   if(!merged||!remote||remote.user_id!==edit.ownerId||!local){
+     if(!merged)pendingOverviewCollectionEdits.delete(key);
+     continue;
+   }
+   if(overviewCollectionSnapshot(local,edit)!==edit.snapshot)continue;
+   const rows=overviewCollectionRecords(merged,edit.kind).slice(),index=rows.findIndex(r=>r.id===edit.id);
+   if(edit.snapshot===null){if(index>=0)rows.splice(index,1);else continue;}
+   else {
+     // Existing records deleted remotely are never recreated by an edit.
+     if(!edit.created&&!overviewCollectionRecord(remote,edit.kind,edit.id))continue;
+     const value=JSON.parse(edit.snapshot);
+     if(index>=0)rows[index]=value;else rows.push(value);
+   }
+   overviewSetCollectionRecords(merged,edit.kind,rows);
+   if(local.updated_at&&(!merged.updated_at||Date.parse(local.updated_at)>Date.parse(merged.updated_at)))merged.updated_at=local.updated_at;
+ }
+}
+async function overviewSubmitCollection(ctx,formEl,trip){
+ const form=new FormData(formEl),get=name=>String(form.get(name)||'').trim();
+ const alert=formEl.querySelector('[role=alert]');
+ const error=msg=>{alert.textContent=msg;return false;};
+ if(ctx.busy)return false;
+ let kind=ctx.type==='saved-place'?'places':'restaurants';
+ let id=ctx.id||uid(),entry=null,photoTarget=null;
+ if(ctx.type==='saved-place'||ctx.type==='restaurant'){
+   const mapUrl=overviewMapLink(get('mapUrl'));
+   if(get('mapUrl')&&!mapUrl)return error('請貼上有效的 Google Maps 分享連結');
+   const title=get('title')||(ctx.type==='saved-place'?(overviewMapName(mapUrl)||(mapUrl?'未命名景點':'')):'');
+   if(!title)return error(ctx.type==='saved-place'?'請填寫景點名稱或 Google Maps 連結':'請填寫餐廳名稱');
+   if(title.length>200)return error('名稱最多 200 字');
+   entry={title,mapUrl,address:get('address'),note:get('note').slice(0,2000)};
+   if(overviewSavedDuplicate(overviewCollectionRecords(trip,kind),entry,ctx.id))return error('這個'+(kind==='places'?'景點':'餐廳')+'已在清單中');
+   if(ctx.type==='restaurant'){
+     const problem=overviewRestaurantSetSchedule(entry,get('status'),get('date'),get('time'));
+     if(problem)return error(problem);
+   }else{entry.region=overviewPlaceRegion(get('region'));photoTarget=true;}
+ }else if(ctx.type==='restaurant-assign'){
+   const r=overviewRestaurant(trip,ctx.id);
+   if(!r||r.status==='booked')return error('這間餐廳的狀態已更新，請重新開啟');
+   if(!get('date'))return error('請選擇日期');
+   entry={};
+   const problem=overviewRestaurantSetSchedule(entry,'wanted',get('date'),get('time'));
+   if(problem)return error(problem);
+ }else if(ctx.type==='dish'){
+   if(!get('title'))return error('請填寫美食名稱');
+   if(get('title').length>200)return error('美食名稱最多 200 字');
+   entry={title:get('title'),note:get('note').slice(0,2000)};
+   photoTarget=true;
+ }
+ const account=currentUser?.id||null;
+ let committed=false,photo={},uploadId='collection:'+id+':'+(ctx.dishId||'new');
+ const controls=Array.from(formEl.querySelectorAll('button,input,select,textarea')).filter(x=>!x.disabled);
+ try{
+   if(photoTarget&&overviewCollectionPhotoFile(formEl)){
+     ctx.busy=true;uploadingImageIds.add(uploadId);controls.forEach(x=>x.disabled=true);
+     alert.textContent='正在壓縮並儲存照片，請稍候…';
+     photo=await overviewPrepareCollectionPhoto(formEl,ctx);
+   }else if(photoTarget)photo={clear:get('removePhoto')==='1'};
+   const latest=overviewTrip();
+   if(!latest||latest.id!==ctx.tripId||(currentUser?.id||null)!==account||overviewDialogContext!==ctx)
+     throw new Error('行程或登入狀態已變更，請重新操作');
+   if(ctx.type==='saved-place'||ctx.type==='restaurant'){
+     const list=overviewCollectionRecords(latest,kind),old=ctx.id?list.find(x=>x.id===ctx.id):null;
+     if(ctx.id&&!old)throw new Error('這筆收藏已被移除，請重新開啟清單');
+     if(overviewSavedDuplicate(list,entry,ctx.id))throw new Error('這筆收藏已存在');
+     const record=old||{id,...(kind==='restaurants'?{dishes:[]}:{})};
+     Object.assign(record,entry);
+     if(photoTarget)overviewApplyPhoto(record,photo);
+     if(!old)overviewSetCollectionRecords(latest,kind,[...list,record]);
+     if(kind==='places')overviewRevealSavedPlaceRegion(latest,record.region);
+   }else if(ctx.type==='restaurant-assign'){
+     const r=overviewRestaurant(latest,id);
+     if(!r||r.status==='booked')throw new Error('這間餐廳的狀態已更新，請重新開啟');
+     Object.assign(r,entry);
+   }else if(ctx.type==='dish'){
+     const r=overviewRestaurant(latest,id);
+     if(!r)throw new Error('餐廳已被移除，請重新開啟清單');
+     const list=overviewDishes(r),old=ctx.dishId?list.find(d=>d.id===ctx.dishId):null;
+     if(ctx.dishId&&!old)throw new Error('這道美食已被移除');
+     const dish=old||{id:uid(),checked:false};
+     Object.assign(dish,entry);overviewApplyPhoto(dish,photo);
+     if(!old)r.dishes=[...list,dish];
+   }
+   committed=true;
+   overviewTrackCollectionEdit(latest,kind,id,(!ctx.id&&(ctx.type==='saved-place'||ctx.type==='restaurant')));
+   overviewOpenCollection(latest,kind,kind==='restaurants'?id:null);
+   ctx.busy=false;
+   uploadingImageIds.delete(uploadId);
+   if(ctx.type==='dish'&&ctx.detail){overviewSave();overviewRestaurantDetail(latest,id);}
+   else{document.getElementById('overview-dialog').close();overviewSave();}
+   return true;
+ }catch(e){
+   // Only clean up a freshly uploaded, not-yet-linked image; never remove a previously saved photo.
+   if(!committed&&photo.path&&account&&currentUser?.id===account){
+     try{await supabaseClient.storage.from('trip-photos').remove([photo.path]);}catch{}
+   }
+   return error(e.message||'無法儲存，請再試一次');
+ }finally{ctx.busy=false;uploadingImageIds.delete(uploadId);controls.forEach(x=>x.disabled=false);}
+}
+
+function renderOverviewSavedPlaces(trip){
+ const list=overviewSavedPlaces(trip),picked=overviewTabs.get(trip.id)||'',regionView=overviewPlaceRegionView(trip,list,'list');
+ const rows=list.map(p=>{
+   const id=escapeAttr(p.id);
+   return '<div class="ov-my-spots-row ov-collection-place"'+regionView.attrs(p)+'>'+overviewPhotoThumb(p.image,p.title)+'<div class="ov-my-spots-info"><strong>'+escapeHtml(p.title)+'</strong>'+
+    overviewPlaceRegionBadge(p)+(p.address?'<small>'+escapeHtml(p.address)+'</small>':'')+
+    (p.note?'<small class="ov-collection-note">備註：'+escapeHtml(p.note)+'</small>':'')+overviewCollectionMapLink(p)+
     '</div><div class="ov-my-spots-actions"><button type="button" class="ov-primary" data-ov="saved-place-assign" data-id="'+id+'" data-date="'+escapeAttr(picked)+'">加入每日行程</button>'+
     '<button type="button" data-ov="saved-place-edit" data-id="'+id+'">編輯</button><button type="button" data-ov="saved-place-remove" data-id="'+id+'">移除</button></div></div>';
  }).join('');
- return '<section class="ov-my-spots" aria-label="我的景點清單"><div class="ov-my-spots-head"><div><strong>我的景點清單'+(list.length?'（'+list.length+'）':'')+'</strong>'+
-  '<small>先收藏想去的地方，再安排到旅行中的任一天</small></div><div class="ov-my-spots-actions">'+
+ return '<details class="ov-my-spots ov-collection" data-ov-collection-fold="places" data-ov-trip="'+escapeAttr(trip.id)+'" '+(overviewFoldOpen(trip,'places')?'open':'')+'>'+
+  '<summary><strong>我的景點清單（'+list.length+'）</strong></summary><div class="ov-collection-content" data-ov-place-region-scope><div class="ov-my-spots-head"><div><small>先收藏想去的地方，不必立即排進每日行程</small></div><div class="ov-my-spots-actions">'+
   '<button class="ov-primary" type="button" data-ov="saved-place-add">+ 新增景點</button><button type="button" data-ov="saved-place-bulk">批次貼上</button></div></div>'+
-  (rows?'<div class="ov-my-spots-list" tabindex="0" aria-label="已收藏的景點">'+rows+'</div>':'<p class="ov-my-spots-empty">可直接貼上單一景點的 Google Maps 分享連結，也可以只輸入名稱</p>')+'</section>';
+  regionView.html+(rows?'<div class="ov-my-spots-list" tabindex="0" aria-label="已收藏的景點">'+rows+'</div>':'<p class="ov-my-spots-empty">可直接貼上單一景點的 Google Maps 分享連結，也可以只輸入名稱</p>')+'</div></details>';
 }
 function overviewSavedPlaceForm(trip,id){
  const item=id?overviewSavedPlace(trip,id):null;
  if(id&&!item)return;
  overviewDialogContext={type:'saved-place',tripId:trip.id,id};
- overviewDialog('<form id="overview-form" data-ov-saved-form><h2>'+(id?'編輯景點':'新增景點')+'</h2>'+
-  overviewInput('景點名稱（選填）','title','text',item?.title)+
+ overviewDialog('<form id="overview-form" data-ov-saved-form data-ov-collection><h2>'+(id?'編輯景點':'新增景點')+'</h2>'+
+  overviewInput('景點名稱（選填）','title','text',item?.title)+overviewPlaceRegionField(trip,item?.region)+
   overviewInput('Google Maps 分享連結（選填）','mapUrl','text',item?.mapUrl)+
-  '<p class="ov-muted">支援長網址及分享短網址，可直接從 Google Maps 複製<br>短網址不會自動取得景點名稱，請自行填寫或稍後編輯</p>'+
-  overviewInput('地址（選填）','address','text',item?.address)+
+  '<p class="ov-muted">Google Maps 點「分享」再複製連結<br>短網址請自行填寫景點名稱</p>'+
+  overviewInput('地址（選填）','address','text',item?.address)+overviewPhotoFields(item,'景點照片')+overviewNoteField(item)+
   '<div role="alert" class="ov-warn"></div><div class="ov-actions"><button class="ov-primary" type="submit">儲存景點</button>'+overviewClose+'</div></form>');
 }
 function overviewSavedBulkForm(trip){
  overviewDialogContext={type:'saved-bulk',tripId:trip.id};
  overviewDialog('<form id="overview-form" data-ov-saved-form><h2>批次貼上景點</h2><p class="ov-muted">每行一個景點，可貼上名稱、連結，或「名稱 + 連結」<br>名稱與連結也可分成相鄰兩行<br>請貼上單一景點的 Google Maps 分享連結，整份收藏清單不會自動拆開</p>'+
-  '<label>景點資料<textarea name="places" rows="7" required placeholder="美麗海水族館 https://maps.app.goo.gl/…\n國際通\n美國村"></textarea></label>'+
+  overviewPlaceRegionField(trip,'')+'<label>景點資料<textarea name="places" rows="7" required placeholder="美麗海水族館 https://maps.app.goo.gl/…\n國際通\n美國村"></textarea></label>'+
   '<div role="alert" class="ov-warn"></div><div class="ov-actions"><button class="ov-primary" type="submit">加入景點清單</button>'+overviewClose+'</div></form>');
 }
 
+const TRIP_NAV_ICON_PATHS=Object.freeze({
+ overview:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 15h2M14 15h2"/>',
+ flight:'<path transform="rotate(40 12 12)" d="M12 2c1.1 0 2 .9 2 2v5l7 5v2l-7-2.5V18l3 2v2l-5-2-5 2v-2l3-2v-4.5L3 16v-2l7-5V4c0-1.1.9-2 2-2Z"/>',
+ stay:'<path d="M3 18V7m0 8h18m0 3v-7a2 2 0 0 0-2-2h-8v6M3 18v2m18-2v2"/><path d="M3 11h6a2 2 0 0 1 2 2v2"/>',
+ visa:'<rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="11" r="4"/><path d="M8 11h8m-4-4c-1.5 1.5-1.5 6.5 0 8m0-8c1.5 1.5 1.5 6.5 0 8m-3 3h6"/>',
+ insurance:'<path d="M12 3l8 3v6c0 4-3 7-8 9-5-2-8-5-8-9V6l8-3z"/><path d="m9 12 2 2 4-4"/>',
+ sim:'<path d="M3 9a14 14 0 0 1 18 0M6 13a9 9 0 0 1 12 0M9 17a4 4 0 0 1 6 0"/><path d="M12 20h.01"/>',
+ exchange:'<path d="M3 8h17m-4-4 4 4-4 4M21 16H4m4-4-4 4 4 4"/>',
+ packing:'<rect x="5" y="7" width="14" height="14" rx="2"/><path d="M9 7V4h6v3M9 11v6m6-6v6"/>',
+ shopping:'<path d="M5 8h14l1 13H4L5 8z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/>',
+ taiwanTransport:'<rect x="4" y="4" width="16" height="14" rx="3"/><path d="M4 12h16m-12 6v2m8-2v2M8 15h.01M16 15h.01"/>',
+ overseasTransport:'<path d="m5 11 2-6h10l2 6M5 11h14l2 3v4H3v-4l2-3zM5 18v2m14-2v2M7 15h.01M17 15h.01"/>',
+ bookedItinerary:'<path d="M3 7h18v4a2 2 0 0 0 0 4v2H3v-2a2 2 0 0 0 0-4V7zM15 7v2m0 3v2m0 3h0"/>',
+ routePlanning:'<circle cx="6" cy="6" r="2"/><circle cx="18" cy="18" r="2"/><path d="M8 6h7a4 4 0 0 1 0 8H9a2 2 0 0 0 0 4h7"/>',
+ creditCard:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/>',
+ expenses:'<path d="M5 6h14a2 2 0 0 1 2 2v11H5a2 2 0 0 1-2-2V7a3 3 0 0 1 3-3h12"/><path d="M21 11h-5a2 2 0 0 0 0 4h5"/>',
+ settings:'<path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2" fill="var(--card)"/><circle cx="15" cy="17" r="2" fill="var(--card)"/>',
+ share:'<circle cx="9" cy="7" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 4a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5v2"/>',
+ more:'<circle cx="5" cy="12" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="19" cy="12" r="1" fill="currentColor"/>'
+});
+function tripNavIcon(id){
+ return '<svg class="trip-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+(TRIP_NAV_ICON_PATHS[id]||'')+'</svg>';
+}
+function renderTripTicketDuration(trip){
+ const days=overviewDays(trip);
+ return days.length?'<div class="trip-ticket-duration">'+days.length+' 天 '+(days.length-1)+' 夜</div>':'';
+}
+function renderTripTicketStatus(trip){
+ if(!overviewValidDate(trip.startDate))return '';
+ const today=overviewToday(),remaining=Math.round((Date.parse(trip.startDate)-Date.parse(today))/86400000);
+ if(remaining>0)return '<div class="trip-ticket-countdown upcoming"><span>距離出發還有</span><span class="trip-ticket-countdown-value"><strong>'+remaining+'</strong> 天</span></div>';
+ if(remaining===0)return '<div class="trip-ticket-countdown upcoming"><span>距離出發還有</span><span class="trip-ticket-countdown-value"><strong>0</strong> 天</span></div>';
+ if(!overviewValidDate(trip.endDate))return '';
+ const status=today<=trip.endDate?'traveling':'ended';
+ return '<div class="trip-ticket-countdown '+status+'"><span>'+(status==='traveling'?'旅行中':'旅程已結束')+'</span></div>';
+}
 function renderDailyOverview(trip){
  const days=overviewDays(trip),rows=overviewEventList(trip),okinawa=overviewIsOkinawa(trip),picked=overviewTabs.get(trip.id)||'';
  const tabs='<nav class="ov-days" aria-label="行程日期"><button type="button" data-ov="day" data-date="" aria-pressed="'+(!picked)+'">行程總覽</button>'+days.map((d,i)=>'<button type="button" data-ov="day" data-date="'+d+'" aria-pressed="'+(d===picked)+'">Day '+(i+1)+' · '+d.slice(5).replace('-','/')+'</button>').join('')+'</nav>';
@@ -6622,17 +7325,18 @@ function renderDailyOverview(trip){
  const pendingCount=overviewReviewItems(trip,rows).length;
  return '<section id="daily-overview" class="ov" aria-label="每日行程">'+
  renderTripVisibilityBar(trip)+
- '<nav class="ov-nav" aria-label="旅行功能"><button type="button" data-ov="overview">每日行程</button>'+visibleTripCategories(trip).map(c=>'<button type="button" data-ov="category" data-cat="'+c.id+'">'+escapeHtml(c.label)+'</button>').join('')+'</nav>'+
+ '<nav class="ov-nav trip-icon-nav" aria-label="旅行功能"><button type="button" data-ov="overview">'+tripNavIcon('overview')+'<span>每日行程</span></button>'+visibleTripCategories(trip).map(c=>'<button type="button" data-ov="category" data-cat="'+c.id+'">'+tripNavIcon(c.id)+'<span>'+escapeHtml(c.label)+'</span></button>').join('')+'</nav>'+
  (okinawa?'<div class="ov-feature"><div><strong>用 Lulu 的路線快速排</strong><small>三趟實旅行程可以逐日參考。</small></div><button type="button" class="ov-primary" data-ov="references">看三趟實旅行程</button></div>':'')+
  (trip.categories.routePlanning?.okinawaSample&&!trip.categories.routePlanning?.okinawaBlankSample&&(!trip.user_id||currentUser?.id===trip.user_id)?'<div class="ov-feature"><div><strong>想重新規劃沖繩旅程？</strong><small>建立新的空白旅程，原有紀錄會完整保留</small></div><button type="button" data-ov="blank-demo">建立空白沖繩旅程</button></div>':'')+
- renderOverviewSavedPlaces(trip)+
+ renderOverviewSavedPlaces(trip)+renderOverviewRestaurants(trip)+
  (pendingCount?'<div class="ov-review-callout"><small>有 '+pendingCount+' 筆紀錄尚未安排或日期在旅程外</small><button type="button" class="ov-primary" data-ov="review">確認並分配日期</button></div>':'')+
  (days.length?tabs+'<div class="ov-board">'+cards.join('')+'</div>'+(okinawa?'<p class="ov-leg-note">車程為規劃粗估，實際依路況、候車與班次為準</p>':''):'<p class="ov-empty">先在旅程封面設定出發和回程日期。</p>')+
- (pending.length?'<details class="ov-pending"><summary>待安排或日期在旅程外（'+pending.length+'）</summary><div class="ov-actions"><button type="button" data-ov="review">確認並分配日期</button></div>'+pending.map(r=>overviewRow(r,trip)).join('')+'</details>':'')+
+ (pending.length?'<details class="ov-pending"><summary>待安排或日期在旅程外（'+pending.length+'）</summary>'+(pendingCount?'<div class="ov-actions"><button type="button" data-ov="review">確認並分配日期</button></div>':'')+pending.map(r=>overviewRow(r,trip)).join('')+'</details>':'')+
  (okinawa?renderOkinawaFeedback():'')+
  '</section>';
 }
 function overviewDialog(html){
+ overviewReleasePhotoPreview();
  const dialog=document.getElementById('overview-dialog');
  document.getElementById('overview-dialog-body').innerHTML=html;
  if(!dialog.open){dialog.showModal();dialog.focus({preventScroll:true});}
@@ -6683,7 +7387,7 @@ function overviewCustomForm(trip,date,id,savedId){
  overviewInput('地點或事項','title','text',item?.text||saved?.title,true)+
  '<div class="ov-source-grid">'+overviewDateField(trip,'日期','date',date||item?.date,true)+overviewTimeField('時間（選填）','time',item?.overviewTime)+'</div>'+
  overviewInput('Google Maps 分享連結（選填）','mapUrl','text',item?.overviewMapUrl||saved?.mapUrl)+
- '<p class="ov-muted">可直接貼上景點的長網址或分享短網址</p>'+
+ '<p class="ov-muted">Google Maps 點「分享」再複製連結</p>'+
  overviewInput('地址（選填）','address','text',item?.overviewAddress||saved?.address)+
  '<div role="alert" class="ov-warn"></div><div class="ov-actions"><button class="ov-primary" type="submit">儲存行程</button>'+overviewClose+(id?'<button type="button" data-ov="remove-route" data-id="'+escapeAttr(id)+'">移除</button>':'')+'</div></form>');
 }
@@ -6786,8 +7490,44 @@ document.addEventListener('click',e=>{
  const {ov,date,id,cat,index,region}=b.dataset,trip=overviewTrip();
  if(ov==='demo'){overviewDemo();return;}
  const dialog=document.getElementById('overview-dialog');
- if(ov==='close'){dialog.close();return;}
+ if(ov==='close'){if(!overviewDialogContext?.busy)dialog.close();return;}
  if(!trip)return;
+ if(overviewDialogContext?.busy)return;
+ if(ov==='preparation'){overviewPreparationForm(trip);return;}
+ if(ov==='collection-photo-view'){overviewCollectionPhotoView(b.querySelector('img')?.getAttribute('src'));return;}
+ if(ov==='collection-photo-pick'){
+   b.closest('form')?.querySelector('[data-ov-photo-input]')?.click();return;
+ }
+ if(ov==='collection-photo-clear'){overviewPhotoClear(b.closest('form'));return;}
+ if(ov==='collection-picker'){overviewCollectionPicker(trip,date,b.dataset.kind);return;}
+ if(ov==='restaurant-add'||ov==='restaurant-edit'){overviewRestaurantForm(trip,id);return;}
+ if(ov==='restaurant-detail'){overviewRestaurantDetail(trip,id);return;}
+ if(ov==='restaurant-assign'){overviewRestaurantAssignForm(trip,id,date);return;}
+ if(ov==='dish-add'||ov==='dish-edit'){overviewDishForm(trip,id,b.dataset.dish,b.dataset.detail==='1');return;}
+ if(ov==='dish-remove'){
+   const r=overviewRestaurant(trip,id),d=overviewDishes(r).find(x=>x.id===b.dataset.dish);
+   if(d&&window.confirm('移除「'+d.title+'」？')){
+     r.dishes=overviewDishes(r).filter(x=>x.id!==d.id);
+     overviewTrackCollectionEdit(trip,'restaurants',id);
+     overviewCollectionAfterChange(trip,'restaurants',id,b.dataset.detail==='1');
+   }return;
+ }
+ if(ov==='restaurant-remove'){
+   const r=overviewRestaurant(trip,id);
+   if(r&&window.confirm('移除「'+r.title+'」與收藏美食？每日行程中的這筆餐廳紀錄也會移除')){
+     overviewSetCollectionRecords(trip,'restaurants',overviewRestaurants(trip).filter(x=>x.id!==id));
+     overviewTrackCollectionEdit(trip,'restaurants',id);
+     overviewCollectionAfterChange(trip,'restaurants');
+   }return;
+ }
+ if(ov==='restaurant-unassign'){
+   const r=overviewRestaurant(trip,id);
+   if(r&&window.confirm('從每日行程移除這筆餐廳紀錄？餐廳與美食收藏會保留，已預約狀態將改為想去（不會取消實際訂位）')){
+     overviewRestaurantSetSchedule(r,'wanted','','');
+     overviewTrackCollectionEdit(trip,'restaurants',id);
+     dialog.close();overviewCollectionAfterChange(trip,'restaurants',id);
+   }return;
+ }
  if(ov==='blank-demo'){overviewDemo(true);return;}
  if(ov==='saved-place-add'||ov==='saved-place-edit'){overviewSavedPlaceForm(trip,id);return;}
  if(ov==='saved-place-bulk'){overviewSavedBulkForm(trip);return;}
@@ -6796,6 +7536,7 @@ document.addEventListener('click',e=>{
    const item=overviewSavedPlace(trip,id);
    if(item&&window.confirm('移除「'+item.title+'」？已加入每日行程的紀錄不會被刪除')){
      trip.categories.routePlanning.overviewSavedPlaces=overviewSavedPlaces(trip).filter(p=>p.id!==id);
+     overviewTrackCollectionEdit(trip,'places',id);
      overviewSave();
    }
    return;
@@ -6830,6 +7571,21 @@ document.addEventListener('input',e=>{
  if(e.target.matches('[data-ov-review] input[type="date"],[data-ov-review] input[type="time"]'))overviewMarkReview(e.target);
 });
 document.addEventListener('change',e=>{
+ if(e.target.matches('[data-ov-place-region-filter]')){overviewFilterPlaceRegion(e.target);return;}
+ if(e.target.matches('[data-ov-photo-input]')){overviewPhotoChange(e.target);return;}
+ if(e.target.matches('[data-ov-dish-check]')){
+   const trip=overviewTrip(),r=trip&&overviewRestaurant(trip,e.target.dataset.id),dish=overviewDishes(r).find(d=>d.id===e.target.dataset.dish);
+   if(dish){dish.checked=e.target.checked;overviewTrackCollectionEdit(trip,'restaurants',r.id);
+     overviewCollectionAfterChange(trip,'restaurants',r.id,overviewDialogContext?.type==='restaurant-detail'&&document.getElementById('overview-dialog').open);}
+   return;
+ }
+ if(e.target.matches('[data-ov-restaurant-status]')){
+   const form=e.target.form,booked=e.target.value==='booked';
+   form.querySelector('[data-ov-status-hint]').textContent=booked?'填寫預約日期與時間，儲存後自動同步至每日行程':'可先收藏，不必選擇日期；也可直接安排到每日行程';
+   if(!booked){const picker=form.querySelector('[data-ov-date-pick]'),date=form.querySelector('[name=date]');
+     picker.value='';date.value='';date.hidden=true;form.querySelector('[name=time]').value='';}
+   return;
+ }
  if(e.target.matches('[data-ov-date-pick]')){
    const picker=e.target,input=picker.closest('[data-ov-date-field]').querySelector('[data-ov-date-value]');
    if(picker.value==='__other'){input.hidden=false;input.value='';input.focus();}
@@ -6865,14 +7621,20 @@ document.addEventListener('change',e=>{
 document.addEventListener('error',e=>{
  if(e.target.matches?.('.ov-thumb img'))e.target.hidden=true;
 },true);
-document.addEventListener('submit',e=>{
+document.addEventListener('submit',async e=>{
  if(e.target.id!=='overview-form')return;
  e.preventDefault();
  const ctx=overviewDialogContext, trip=overviewTrip();
  if(!ctx||!trip||trip.id!==ctx.tripId)return;
  const form=new FormData(e.target), get=name=>String(form.get(name)||'').trim();
  const alert=e.target.querySelector('[role=alert]');
- if(ctx.type==='review'){
+ if(['saved-place','restaurant','restaurant-assign','dish'].includes(ctx.type)){
+   await overviewSubmitCollection(ctx,e.target,trip);return;
+ }
+ if(ctx.type==='preparation'){
+   const selected=form.getAll('prepare');
+   trip.categories.preparationRequired=PREPARATION_IDS.filter(id=>selected.includes(id));
+ }else if(ctx.type==='review'){
    if(!overviewApplyReview(e.target,trip,ctx))return;
  }else if(ctx.type==='source'){
    const old=overviewItems(trip,ctx.cat).find(i=>String(i.id)===ctx.id);
@@ -6895,22 +7657,11 @@ document.addEventListener('submit',e=>{
    if(get('mapUrl')&&!mapUrl){alert.textContent='請貼上有效的 Google Maps 分享連結';return;}
    const old=overviewItems(trip,'routePlanning').find(i=>String(i.id)===ctx.id);
    if(ctx.id&&!old)return;
+   if(ctx.savedId&&!overviewSavedPlace(trip,ctx.savedId)){alert.textContent='這個收藏已被移除，請重新選擇';return;}
+   if(ctx.savedId&&overviewItems(trip,'routePlanning').some(i=>i.overviewSavedPlaceId===ctx.savedId&&overviewRouteDate(i,trip)===date)){alert.textContent='這個景點已加入當天行程，可直接在每日行程編輯';return;}
    const i=overviewDays(trip).indexOf(date);
    const attributes={text:title,date,day:i>=0?'Day '+(i+1):date,overviewTime:get('time'),overviewAddress:get('address'),overviewMapUrl:mapUrl,overviewSlot:'',overviewWarning:''};
-   if(old)Object.assign(old,attributes);else overviewAddRoute(trip,{...attributes,...(ctx.savedId?{overviewSavedPlaceId:ctx.savedId}:{})});
- }else if(ctx.type==='saved-place'){
-   const mapUrl=overviewMapLink(get('mapUrl'));
-   if(get('mapUrl')&&!mapUrl){alert.textContent='請貼上有效的 Google Maps 分享連結';return;}
-   const title=get('title')||overviewMapName(mapUrl)||(mapUrl?'未命名景點':'');
-   if(!title){alert.textContent='請填寫景點名稱或貼上 Google Maps 連結';return;}
-   if(title.length>200){alert.textContent='景點名稱最多 200 字';return;}
-   const places=overviewSavedPlaces(trip);
-   const old=ctx.id?overviewSavedPlace(trip,ctx.id):null;
-   if(ctx.id&&!old)return;
-   const entry={title,mapUrl,address:get('address')};
-   if(overviewSavedDuplicate(places,entry,ctx.id)){alert.textContent='這個景點已在清單中';return;}
-   if(old)Object.assign(old,entry);
-   else trip.categories.routePlanning.overviewSavedPlaces=[...places,{id:uid(),...entry}];
+   if(old)Object.assign(old,attributes);else overviewAddRoute(trip,{...attributes,...(ctx.savedId?{overviewSavedPlaceId:ctx.savedId,note:overviewSavedPlace(trip,ctx.savedId)?.note||''}:{})});
  }else if(ctx.type==='saved-bulk'){
    const parsed=overviewParseSavedBulk(get('places'));
    if(parsed.error){alert.textContent=parsed.error;return;}
@@ -6918,10 +7669,14 @@ document.addEventListener('submit',e=>{
    let added=0,duplicates=0;
    for(const entry of parsed.entries){
      if(overviewSavedDuplicate(places,entry)){duplicates++;continue;}
-     places.push({id:uid(),...entry});added++;
+     places.push({id:uid(),...entry,region:overviewPlaceRegion(get('region'))});added++;
    }
    if(!added){alert.textContent='這些景點已在清單中，沒有新增重複紀錄';return;}
+   const addedIds=places.filter(p=>!overviewSavedPlace(trip,p.id)).map(p=>p.id);
    trip.categories.routePlanning.overviewSavedPlaces=places;
+   addedIds.forEach(id=>overviewTrackCollectionEdit(trip,'places',id,true));
+   overviewRevealSavedPlaceRegion(trip,get('region'));
+   overviewOpenCollection(trip,'places');
    document.getElementById('overview-dialog').close();
    scheduleSave();
    showToast('已加入 '+added+' 個景點'+(duplicates?'，略過 '+duplicates+' 個重複景點':''));
@@ -6947,10 +7702,26 @@ document.addEventListener('submit',e=>{
  overviewSave();
 });
 
+// Keep section and restaurant expansion states through the existing app re-render.
+document.addEventListener('toggle',e=>{
+ const el=e.target;
+ if(!el.isConnected||!el.dataset?.ovTrip)return;
+ const trip=state.trips.find(t=>String(t.id)===el.dataset.ovTrip);if(!trip)return;
+ if(el.dataset.ovCollectionFold)overviewCollectionOpen.set(overviewCollectionKey(trip,el.dataset.ovCollectionFold),el.open);
+ if(el.dataset.ovRestaurantFold)overviewRestaurantOpen.set(overviewCollectionKey(trip,el.dataset.ovRestaurantFold),el.open);
+},true);
+document.getElementById('overview-dialog').addEventListener('cancel',e=>{if(overviewDialogContext?.busy)e.preventDefault();});
+document.getElementById('overview-dialog').addEventListener('close',()=>{overviewReleasePhotoPreview();overviewDialogContext=null;});
+document.getElementById('overview-collection-photo-close').addEventListener('click',()=>document.getElementById('overview-collection-photo-dialog').close());
+document.getElementById('overview-collection-photo-dialog').addEventListener('close',e=>e.target.querySelector('img').removeAttribute('src'));
+window.addEventListener('scroll',overviewBackToTopUpdate,{passive:true});
+document.getElementById('lulu-back-to-top').addEventListener('click',()=>window.scrollTo({top:0,behavior:window.matchMedia?.('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
+
 /* 程式進入點 */
 document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('import-input').addEventListener('change', importJSON);
   render();
+  overviewBackToTopUpdate();
 });
 </script>
 </body>
